@@ -730,6 +730,6 @@ add_action( 'admin_notices', function () {
 	$st = get_option( 'nzm_install_state', array() );
 	if ( ! $st ) { return; }
 	$log = isset( $st['log'] ) ? array_slice( $st['log'], -14 ) : array();
-	echo '<div class="notice notice-info"><p id="nzm-report">NZMREPORT ' . esc_html( $st['version'] . ' step=' . $st['step'] . ' | ' . implode( ' | ', $log ) ) . '</p></div>';
+	echo '<div class="notice notice-info"><p id="nzm-report">NZMREPORT loaded=' . NZM_INSTALL_VERSION . ' state=' . esc_html( $st['version'] . ' step=' . $st['step'] . ' | ' . implode( ' | ', $log ) ) . '</p></div>';
 } );
 }

@@ -373,3 +373,18 @@ iframe { max-width: 100%; }
 	.wp-block-columns.nzm-stack-reverse { flex-direction: column-reverse; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Phone refinements ---------- */
+.nzm-nav .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container { display: none !important; }
+.nzm-nav .wp-block-navigation__responsive-container.is-menu-open { padding-left: 24px !important; padding-right: 24px !important; }
+@media (max-width: 781px) {
+	.nzm-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; margin-right: calc(-1 * clamp(18px, 4vw, 32px)); scrollbar-width: none; }
+	.nzm-chips::-webkit-scrollbar { display: none; }
+	.nzm-chip { flex: 0 0 auto; }
+}
+@media (max-width: 600px) {
+	.nzm-doc-grid, .nzm-dept-layout .nzm-doc-grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
+	.nzm-doc__body { padding: .75rem .8rem .9rem; }
+	.nzm-doc__body strong { font-size: .92rem; }
+	.nzm-doc__job { font-size: .8rem; }
+}

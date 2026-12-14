@@ -221,7 +221,7 @@ a { text-underline-offset: 3px; }
 .nzm-pagehero { background: linear-gradient(180deg, var(--nzm-sky) 0%, var(--nzm-sky-2) 100%); border-bottom: 1px solid var(--nzm-line); position: relative; overflow: hidden; }
 .nzm-pagehero::after { content: ""; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; border: 70px solid rgba(39, 71, 157, .05); pointer-events: none; }
 .nzm-pagehero .wp-block-post-title { font-size: clamp(2rem, 4.4vw, 3.2rem) !important; margin-top: 0 !important; margin-bottom: 0 !important; }
-.nzm-pagehero:not(.wp-block-cover) > * { max-width: var(--nzm-max) !important; margin-left: max(0px, calc((100% - var(--nzm-max)) / 2)) !important; margin-right: 0 !important; }
+.nzm-pagehero:not(.wp-block-cover) { padding-left: max(clamp(18px, 4vw, 32px), calc((100% - var(--nzm-max)) / 2)) !important; padding-right: max(clamp(18px, 4vw, 32px), calc((100% - var(--nzm-max)) / 2)) !important; }
 .nzm-hero .wp-block-cover__inner-container > *, .nzm-pagehero--image .wp-block-cover__inner-container > * { margin-left: 0 !important; margin-right: 0 !important; }
 .nzm-pagehero__tag { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--nzm-muted); margin-top: .9rem !important; margin-bottom: 0 !important; max-width: 640px; }
 .nzm-pagehero--image { background: var(--nzm-navy); border-bottom: 0; }

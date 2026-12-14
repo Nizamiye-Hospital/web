@@ -370,7 +370,7 @@ function nzm_home_markup( $reviews = '' ) {
 	};
 
 	ob_start(); ?>
-<!-- wp:cover {"url":"<?php echo $hero; ?>","dimRatio":100,"customGradient":"linear-gradient(95deg,rgba(17,31,69,0.94) 0%,rgba(17,31,69,0.82) 42%,rgba(17,31,69,0.25) 100%)","minHeight":660,"contentPosition":"center left","isDark":true,"align":"full","className":"nzm-hero","style":{"spacing":{"padding":{"top":"6rem","bottom":"8rem"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<!-- wp:cover {"url":"<?php echo $hero; ?>","dimRatio":100,"customGradient":"linear-gradient(95deg,rgba(17,31,69,0.94) 0%,rgba(17,31,69,0.82) 42%,rgba(17,31,69,0.25) 100%)","minHeight":660,"contentPosition":"center left","isDark":true,"align":"full","className":"nzm-hero","style":{"spacing":{"padding":{"top":"6rem","bottom":"8rem"}}},"layout":{"type":"default"}} -->
 <div class="wp-block-cover alignfull is-dark has-custom-content-position is-position-center-left nzm-hero" style="padding-top:6rem;padding-bottom:8rem;min-height:660px"><img class="wp-block-cover__image-background" alt="Surgeons at work in a Nizamiye Hospital operating theatre" src="<?php echo $hero; ?>" style="object-position:70% 50%" data-object-fit="cover" data-object-position="70% 50%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(95deg,rgba(17,31,69,0.94) 0%,rgba(17,31,69,0.82) 42%,rgba(17,31,69,0.25) 100%)"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph {"className":"nzm-eyebrow"} -->
 <p class="nzm-eyebrow">Nizamiye Hospital · Abuja</p>
 <!-- /wp:paragraph -->

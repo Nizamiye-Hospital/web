@@ -568,7 +568,7 @@ if ( ! function_exists( 'wp_strip' ) ) { function wp_strip( $s ) { return trim( 
 
 /* NZM installer: writes the theme, converts Enfold pages, seeds doctors, builds menus + home. Runs once per version. */
 if ( ! defined( 'NZM_INSTALL_VERSION' ) ) {
-define( 'NZM_INSTALL_VERSION', '1.0.0' );
+define( 'NZM_INSTALL_VERSION', '1.0.1' );
 
 if ( ! class_exists( 'NZM_Installer' ) ) :
 class NZM_Installer {
@@ -601,33 +601,71 @@ class NZM_Installer {
 'theme.json' => 'ewogICIkc2NoZW1hIjogImh0dHBzOi8vc2NoZW1hcy53cC5vcmcvdHJ1bmsvdGhlbWUuanNvbiIsCiAgInZlcnNpb24iOiAzLAogICJzZXR0aW5ncyI6IHsKICAgICJhcHBlYXJhbmNlVG9vbHMiOiB0cnVlLAogICAgInVzZVJvb3RQYWRkaW5nQXdhcmVBbGlnbm1lbnRzIjogdHJ1ZSwKICAgICJsYXlvdXQiOiB7ICJjb250ZW50U2l6ZSI6ICI3ODBweCIsICJ3aWRlU2l6ZSI6ICIxMjAwcHgiIH0sCiAgICAiY29sb3IiOiB7CiAgICAgICJkZWZhdWx0UGFsZXR0ZSI6IGZhbHNlLAogICAgICAiZGVmYXVsdEdyYWRpZW50cyI6IGZhbHNlLAogICAgICAicGFsZXR0ZSI6IFsKICAgICAgICB7ICJzbHVnIjogImJsdWUiLCAiY29sb3IiOiAiIzI3NDc5RCIsICJuYW1lIjogIk5pemFtaXllIEJsdWUiIH0sCiAgICAgICAgeyAic2x1ZyI6ICJibHVlLWRhcmsiLCAiY29sb3IiOiAiIzFDMzU3NyIsICJuYW1lIjogIkRlZXAgQmx1ZSIgfSwKICAgICAgICB7ICJzbHVnIjogIm5hdnkiLCAiY29sb3IiOiAiIzExMUY0NSIsICJuYW1lIjogIk5hdnkiIH0sCiAgICAgICAgeyAic2x1ZyI6ICJhY2NlbnQiLCAiY29sb3IiOiAiIzRCQTZEQyIsICJuYW1lIjogIlNreSBBY2NlbnQiIH0sCiAgICAgICAgeyAic2x1ZyI6ICJza3kiLCAiY29sb3IiOiAiI0VFRjNGQyIsICJuYW1lIjogIkxpZ2h0IFNreSIgfSwKICAgICAgICB7ICJzbHVnIjogInNreS0yIiwgImNvbG9yIjogIiNGNkY5RkUiLCAibmFtZSI6ICJQYWxlIFNreSIgfSwKICAgICAgICB7ICJzbHVnIjogImxpbmUiLCAiY29sb3IiOiAiI0RDRTRGMyIsICJuYW1lIjogIkxpbmUiIH0sCiAgICAgICAgeyAic2x1ZyI6ICJpbmsiLCAiY29sb3IiOiAiIzE1MjAzRCIsICJuYW1lIjogIkluayIgfSwKICAgICAgICB7ICJzbHVnIjogIm11dGVkIiwgImNvbG9yIjogIiM1NjYxN0UiLCAibmFtZSI6ICJNdXRlZCIgfSwKICAgICAgICB7ICJzbHVnIjogIndoaXRlIiwgImNvbG9yIjogIiNGRkZGRkYiLCAibmFtZSI6ICJXaGl0ZSIgfQogICAgICBdLAogICAgICAiZ3JhZGllbnRzIjogWwogICAgICAgIHsgInNsdWciOiAiaGVybyIsICJncmFkaWVudCI6ICJsaW5lYXItZ3JhZGllbnQoMTgwZGVnLCNGNkY5RkUgMCUsI0ZGRkZGRiAxMDAlKSIsICJuYW1lIjogIkhlcm8iIH0sCiAgICAgICAgeyAic2x1ZyI6ICJkZWVwIiwgImdyYWRpZW50IjogImxpbmVhci1ncmFkaWVudCgxMzVkZWcsIzExMUY0NSAwJSwjMjc0NzlEIDgwJSkiLCAibmFtZSI6ICJEZWVwIiB9CiAgICAgIF0KICAgIH0sCiAgICAidHlwb2dyYXBoeSI6IHsKICAgICAgImRlZmF1bHRGb250U2l6ZXMiOiBmYWxzZSwKICAgICAgImZsdWlkIjogdHJ1ZSwKICAgICAgImZvbnRGYW1pbGllcyI6IFsKICAgICAgICB7ICJzbHVnIjogImJvZHkiLCAibmFtZSI6ICJETSBTYW5zIiwgImZvbnRGYW1pbHkiOiAiXCJETSBTYW5zXCIsIHN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgXCJTZWdvZSBVSVwiLCBSb2JvdG8sIEFyaWFsLCBzYW5zLXNlcmlmIiB9CiAgICAgIF0sCiAgICAgICJmb250U2l6ZXMiOiBbCiAgICAgICAgeyAic2x1ZyI6ICJzbWFsbCIsICJzaXplIjogIjAuODc1cmVtIiwgIm5hbWUiOiAiU21hbGwiIH0sCiAgICAgICAgeyAic2x1ZyI6ICJtZWRpdW0iLCAic2l6ZSI6ICIxLjA2MjVyZW0iLCAibmFtZSI6ICJNZWRpdW0iIH0sCiAgICAgICAgeyAic2x1ZyI6ICJsYXJnZSIsICJzaXplIjogIjEuMjVyZW0iLCAibmFtZSI6ICJMYXJnZSIsICJmbHVpZCI6IHsgIm1pbiI6ICIxLjEyNXJlbSIsICJtYXgiOiAiMS4yNXJlbSIgfSB9LAogICAgICAgIHsgInNsdWciOiAieC1sYXJnZSIsICJzaXplIjogIjEuNzVyZW0iLCAibmFtZSI6ICJFeHRyYSBMYXJnZSIsICJmbHVpZCI6IHsgIm1pbiI6ICIxLjRyZW0iLCAibWF4IjogIjEuNzVyZW0iIH0gfSwKICAgICAgICB7ICJzbHVnIjogInh4LWxhcmdlIiwgInNpemUiOiAiMi43NXJlbSIsICJuYW1lIjogIkh1Z2UiLCAiZmx1aWQiOiB7ICJtaW4iOiAiMnJlbSIsICJtYXgiOiAiMi43NXJlbSIgfSB9LAogICAgICAgIHsgInNsdWciOiAiZGlzcGxheSIsICJzaXplIjogIjMuNnJlbSIsICJuYW1lIjogIkRpc3BsYXkiLCAiZmx1aWQiOiB7ICJtaW4iOiAiMi4zcmVtIiwgIm1heCI6ICIzLjZyZW0iIH0gfQogICAgICBdCiAgICB9LAogICAgInNwYWNpbmciOiB7CiAgICAgICJ1bml0cyI6IFsicHgiLCAicmVtIiwgIiUiLCAidnciXSwKICAgICAgInNwYWNpbmdTaXplcyI6IFsKICAgICAgICB7ICJzbHVnIjogIjIwIiwgInNpemUiOiAiMC41cmVtIiwgIm5hbWUiOiAiWFMiIH0sCiAgICAgICAgeyAic2x1ZyI6ICIzMCIsICJzaXplIjogIjFyZW0iLCAibmFtZSI6ICJTIiB9LAogICAgICAgIHsgInNsdWciOiAiNDAiLCAic2l6ZSI6ICIxLjVyZW0iLCAibmFtZSI6ICJNIiB9LAogICAgICAgIHsgInNsdWciOiAiNTAiLCAic2l6ZSI6ICJjbGFtcCgycmVtLDR2dywzcmVtKSIsICJuYW1lIjogIkwiIH0sCiAgICAgICAgeyAic2x1ZyI6ICI2MCIsICJzaXplIjogImNsYW1wKDNyZW0sN3Z3LDZyZW0pIiwgIm5hbWUiOiAiWEwiIH0KICAgICAgXQogICAgfSwKICAgICJjdXN0b20iOiB7ICJyYWRpdXMiOiAiMjJweCIsICJzaGFkb3ciOiAiMCAxOHB4IDUwcHggLTI0cHggcmdiYSgyMyw0NSwxMTAsLjM1KSIgfQogIH0sCiAgInN0eWxlcyI6IHsKICAgICJjb2xvciI6IHsgImJhY2tncm91bmQiOiAidmFyKC0td3AtLXByZXNldC0tY29sb3ItLXdoaXRlKSIsICJ0ZXh0IjogInZhcigtLXdwLS1wcmVzZXQtLWNvbG9yLS1pbmspIiB9LAogICAgInR5cG9ncmFwaHkiOiB7ICJmb250RmFtaWx5IjogInZhcigtLXdwLS1wcmVzZXQtLWZvbnQtZmFtaWx5LS1ib2R5KSIsICJmb250U2l6ZSI6ICJ2YXIoLS13cC0tcHJlc2V0LS1mb250LXNpemUtLW1lZGl1bSkiLCAibGluZUhlaWdodCI6ICIxLjY1IiB9LAogICAgInNwYWNpbmciOiB7CiAgICAgICJwYWRkaW5nIjogeyAibGVmdCI6ICJjbGFtcCgxOHB4LDR2dywzMnB4KSIsICJyaWdodCI6ICJjbGFtcCgxOHB4LDR2dywzMnB4KSIsICJ0b3AiOiAiMCIsICJib3R0b20iOiAiMCIgfSwKICAgICAgImJsb2NrR2FwIjogIjEuMjVyZW0iCiAgICB9LAogICAgImVsZW1lbnRzIjogewogICAgICAibGluayI6IHsgImNvbG9yIjogeyAidGV4dCI6ICJ2YXIoLS13cC0tcHJlc2V0LS1jb2xvci0tYmx1ZSkiIH0sICI6aG92ZXIiOiB7ICJjb2xvciI6IHsgInRleHQiOiAidmFyKC0td3AtLXByZXNldC0tY29sb3ItLWJsdWUtZGFyaykiIH0gfSB9LAogICAgICAiaGVhZGluZyI6IHsgInR5cG9ncmFwaHkiOiB7ICJmb250V2VpZ2h0IjogIjcwMCIsICJsaW5lSGVpZ2h0IjogIjEuMTUiLCAibGV0dGVyU3BhY2luZyI6ICItMC4wMmVtIiB9LCAiY29sb3IiOiB7ICJ0ZXh0IjogInZhcigtLXdwLS1wcmVzZXQtLWNvbG9yLS1pbmspIiB9IH0sCiAgICAgICJoMSI6IHsgInR5cG9ncmFwaHkiOiB7ICJmb250U2l6ZSI6ICJ2YXIoLS13cC0tcHJlc2V0LS1mb250LXNpemUtLWRpc3BsYXkpIiB9IH0sCiAgICAgICJoMiI6IHsgInR5cG9ncmFwaHkiOiB7ICJmb250U2l6ZSI6ICJ2YXIoLS13cC0tcHJlc2V0LS1mb250LXNpemUtLXh4LWxhcmdlKSIgfSB9LAogICAgICAiaDMiOiB7ICJ0eXBvZ3JhcGh5IjogeyAiZm9udFNpemUiOiAidmFyKC0td3AtLXByZXNldC0tZm9udC1zaXplLS14LWxhcmdlKSIgfSB9LAogICAgICAiaDQiOiB7ICJ0eXBvZ3JhcGh5IjogeyAiZm9udFNpemUiOiAidmFyKC0td3AtLXByZXNldC0tZm9udC1zaXplLS1sYXJnZSkiIH0gfSwKICAgICAgImJ1dHRvbiI6IHsKICAgICAgICAiY29sb3IiOiB7ICJiYWNrZ3JvdW5kIjogInZhcigtLXdwLS1wcmVzZXQtLWNvbG9yLS1ibHVlKSIsICJ0ZXh0IjogIiNmZmZmZmYiIH0sCiAgICAgICAgImJvcmRlciI6IHsgInJhZGl1cyI6ICI5OTlweCIgfSwKICAgICAgICAic3BhY2luZyI6IHsgInBhZGRpbmciOiB7ICJ0b3AiOiAiMC44NXJlbSIsICJib3R0b20iOiAiMC44NXJlbSIsICJsZWZ0IjogIjEuNnJlbSIsICJyaWdodCI6ICIxLjZyZW0iIH0gfSwKICAgICAgICAidHlwb2dyYXBoeSI6IHsgImZvbnRXZWlnaHQiOiAiNjAwIiwgImZvbnRTaXplIjogIjFyZW0iIH0sCiAgICAgICAgIjpob3ZlciI6IHsgImNvbG9yIjogeyAiYmFja2dyb3VuZCI6ICJ2YXIoLS13cC0tcHJlc2V0LS1jb2xvci0tYmx1ZS1kYXJrKSIsICJ0ZXh0IjogIiNmZmZmZmYiIH0gfQogICAgICB9CiAgICB9LAogICAgImJsb2NrcyI6IHsKICAgICAgImNvcmUvc2VwYXJhdG9yIjogeyAiY29sb3IiOiB7ICJ0ZXh0IjogInZhcigtLXdwLS1wcmVzZXQtLWNvbG9yLS1saW5lKSIgfSB9LAogICAgICAiY29yZS9xdW90ZSI6IHsgImJvcmRlciI6IHsgImxlZnQiOiB7ICJjb2xvciI6ICJ2YXIoLS13cC0tcHJlc2V0LS1jb2xvci0tYmx1ZSkiLCAid2lkdGgiOiAiNHB4IiB9IH0sICJzcGFjaW5nIjogeyAicGFkZGluZyI6IHsgImxlZnQiOiAiMS4yNXJlbSIgfSB9IH0KICAgIH0KICB9LAogICJ0ZW1wbGF0ZVBhcnRzIjogWwogICAgeyAibmFtZSI6ICJoZWFkZXIiLCAidGl0bGUiOiAiSGVhZGVyIiwgImFyZWEiOiAiaGVhZGVyIiB9LAogICAgeyAibmFtZSI6ICJmb290ZXIiLCAidGl0bGUiOiAiRm9vdGVyIiwgImFyZWEiOiAiZm9vdGVyIiB9LAogICAgeyAibmFtZSI6ICJwYWdlLWhlcm8iLCAidGl0bGUiOiAiUGFnZSBIZXJvIiwgImFyZWEiOiAidW5jYXRlZ29yaXplZCIgfSwKICAgIHsgIm5hbWUiOiAiZGVwYXJ0bWVudC1zaWRlYmFyIiwgInRpdGxlIjogIkRlcGFydG1lbnQgU2lkZWJhciIsICJhcmVhIjogInVuY2F0ZWdvcml6ZWQiIH0KICBdLAogICJjdXN0b21UZW1wbGF0ZXMiOiBbCiAgICB7ICJuYW1lIjogImRlcGFydG1lbnQiLCAidGl0bGUiOiAiRGVwYXJ0bWVudCBQYWdlIiwgInBvc3RUeXBlcyI6IFsicGFnZSJdIH0sCiAgICB7ICJuYW1lIjogImRvY3RvcnMiLCAidGl0bGUiOiAiRG9jdG9ycyBEaXJlY3RvcnkiLCAicG9zdFR5cGVzIjogWyJwYWdlIl0gfSwKICAgIHsgIm5hbWUiOiAiZnVsbC13aWR0aCIsICJ0aXRsZSI6ICJGdWxsIFdpZHRoIChubyB0aXRsZSkiLCAicG9zdFR5cGVzIjogWyJwYWdlIl0gfQogIF0KfQo=',
 ); }
 
-	function say( $m ) { $this->log[] = $m; }
+	function say( $m ) {
+		$this->log[] = $m;
+		$st = get_option( 'nzm_install_state', array() );
+		$st['log'][] = $m;
+		update_option( 'nzm_install_state', $st, false );
+	}
+	function state() { return get_option( 'nzm_install_state', array() ); }
+	function set_state( $k, $v ) { $st = $this->state(); $st[ $k ] = $v; update_option( 'nzm_install_state', $st, false ); }
 
+	/* Runs in short steps; each admin page load continues where the last one stopped. */
 	function run() {
-		@set_time_limit( 900 );
-		@ini_set( 'memory_limit', '512M' );
+		@set_time_limit( 120 );
+		$t0 = microtime( true );
 		$this->theme_dir = WP_CONTENT_DIR . '/themes/nizamiye';
-		$this->write_theme();
-		$this->load_depts();
-		$this->register_types();
-		$nav = $this->build_navigation();
-		$this->patch_header( $nav );
-		$form = $this->cf7_shortcode();
-		$doctors = $this->convert_all( $form );
-		$this->seed_doctors( $doctors );
-		$this->special_pages( $form );
+		$st = $this->state();
+		if ( empty( $st['version'] ) || $st['version'] !== NZM_INSTALL_VERSION ) {
+			$st = array( 'version' => NZM_INSTALL_VERSION, 'step' => 'theme', 'offset' => 0, 'log' => array() );
+			update_option( 'nzm_install_state', $st, false );
+			delete_option( 'nzm_install_doctors' );
+		}
+		while ( microtime( true ) - $t0 < 18 ) {
+			$st   = $this->state();
+			$step = $st['step'];
+			$this->set_state( 'current', $step . ' @' . $st['offset'] );
+			if ( 'theme' === $step ) {
+				$this->write_theme();
+				$this->set_state( 'step', 'nav' );
+			} elseif ( 'nav' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$this->patch_header( $this->build_navigation() );
+				$this->set_state( 'step', 'convert' );
+			} elseif ( 'convert' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$done = $this->convert_batch( $this->cf7_shortcode(), (int) $st['offset'], 8 );
+				if ( $done ) { $this->set_state( 'step', 'doctors' ); } else { $this->set_state( 'offset', (int) $st['offset'] + 8 ); }
+			} elseif ( 'doctors' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$this->seed_doctors( get_option( 'nzm_install_doctors', array() ) );
+				$this->set_state( 'step', 'special' );
+			} elseif ( 'special' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$this->special_pages( $this->cf7_shortcode() );
+				$this->set_state( 'step', 'finish' );
+			} elseif ( 'finish' === $step ) {
+				$this->finish();
+				$this->set_state( 'step', 'done' );
+			} else {
+				break;
+			}
+		}
+	}
+
+	function finish() {
 		if ( 'nizamiye' !== get_stylesheet() ) {
 			switch_theme( 'nizamiye' );
 			$this->say( 'Theme switched to Nizamiye Hospital (Enfold is still installed).' );
 		}
-		// remove any site-editor overrides of our parts so file changes show up
 		foreach ( get_posts( array( 'post_type' => array( 'wp_template_part', 'wp_template' ), 'numberposts' => -1, 'post_status' => 'any', 'tax_query' => array( array( 'taxonomy' => 'wp_theme', 'field' => 'name', 'terms' => 'nizamiye' ) ) ) ) as $p ) {
-			if ( ! get_post_meta( $p->ID, '_nzm_keep', true ) ) { wp_delete_post( $p->ID, true ); }
+			wp_delete_post( $p->ID, true );
 		}
+		$this->register_types();
 		flush_rewrite_rules();
 		if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
 		if ( function_exists( 'wp_cache_flush' ) ) { wp_cache_flush(); }
-		do_action( 'litespeed_purge_all' );
+		$this->say( 'Finished.' );
 	}
 
 	/* ---------- theme files ---------- */
@@ -732,10 +770,12 @@ class NZM_Installer {
 		return '';
 	}
 
-	function convert_all( $form ) {
-		$pages   = get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => array( 'publish', 'draft', 'private', 'pending', 'future' ), 'numberposts' => -1 ) );
-		$doctors = array();
+	function convert_batch( $form, $offset, $limit ) {
+		$pages   = get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => array( 'publish', 'draft', 'private', 'pending', 'future' ), 'numberposts' => $limit, 'offset' => $offset, 'orderby' => 'ID', 'order' => 'ASC' ) );
+		if ( ! $pages ) { return true; }
+		$doctors = get_option( 'nzm_install_doctors', array() );
 		$count   = 0; $unknown = array();
+		if ( ! defined( 'WP_POST_REVISIONS' ) ) { /* keep revisions: they are the restore point */ }
 		$front   = (int) get_option( 'page_on_front' );
 		foreach ( $pages as $p ) {
 			if ( 0 === strpos( $p->post_title, 'NZMPAY' ) ) { continue; }
@@ -745,7 +785,7 @@ class NZM_Installer {
 			$c->is_department  = (bool) $dslug;
 			$c->form_shortcode = $form;
 			$new = false !== strpos( $src, '[av_' ) ? $c->convert( $src ) : $src;
-			if ( $p->ID === $front ) { $this->old_home = $src; }
+			if ( $p->ID === $front && preg_match( '/\[trustindex[^\]]*\]/', $src, $tm ) ) { update_option( 'nzm_install_reviews', $tm[0], false ); }
 			if ( $new !== $p->post_content ) {
 				wp_update_post( array( 'ID' => $p->ID, 'post_content' => wp_slash( $new ) ) );
 				$count++;
@@ -762,15 +802,15 @@ class NZM_Installer {
 			}
 			foreach ( $c->doctors as $d ) { $d['dept'] = $dslug; $d['page'] = $p->post_name; $doctors[] = $d; }
 		}
-		$this->say( "Pages/posts converted to blocks: $count (originals saved in each page's Revisions and in _nzm_enfold_backup)" );
+		update_option( 'nzm_install_doctors', $doctors, false );
+		$this->say( "Converted $count of " . count( $pages ) . " pages (from #" . ( $offset + 1 ) . ")" );
 		if ( $unknown ) {
 			$u = array();
 			foreach ( $unknown as $t => $ps ) { $u[] = $t . ' (' . implode( ', ', array_slice( array_unique( $ps ), 0, 4 ) ) . ')'; }
 			$this->say( 'Enfold elements converted generically: ' . implode( '; ', $u ) );
 		}
-		return $doctors;
+		return false;
 	}
-	public $old_home = '';
 
 	/* ---------- doctors ---------- */
 	static function name_key( $n ) {
@@ -838,7 +878,8 @@ class NZM_Installer {
 		$front = (int) get_option( 'page_on_front' );
 		if ( $front ) {
 			$reviews = '';
-			if ( preg_match( '/\[trustindex[^\]]*\]/', $this->old_home . get_post_meta( $front, '_nzm_enfold_backup', true ), $m ) ) { $reviews = $m[0]; }
+			$reviews = get_option( 'nzm_install_reviews', '' );
+			if ( ! $reviews && preg_match( '/\[trustindex[^\]]*\]/', get_post_meta( $front, '_nzm_enfold_backup', true ), $m ) ) { $reviews = $m[0]; }
 			$this->set_page( $front, nzm_home_markup( $reviews ), '' );
 			$this->say( 'Home page rebuilt (page ID ' . $front . ')' . ( $reviews ? ' with Google reviews' : '' ) );
 		}
@@ -846,7 +887,8 @@ class NZM_Installer {
 		$this->set_page( '/all-departments/',
 			$B::para( 'Nizamiye Hospital brings more than twenty medical specialties together under one roof, supported by modern diagnostics, operating theatres and 24/7 emergency care. Choose a department to learn more and meet its specialists.', 'nzm-lead' )
 			. $B::block( 'shortcode', null, '[nzm_departments grouped="1"]' ), '' );
-		update_post_meta( $this->page_by_url( '/all-departments/' )->ID, 'nzm_tagline', 'Specialist care for every stage of life.' );
+		$ad = $this->page_by_url( '/all-departments/' );
+		if ( $ad ) { update_post_meta( $ad->ID, 'nzm_tagline', 'Specialist care for every stage of life.' ); }
 		// Doctors
 		$intro = $B::para( 'Search our specialists by name or filter by department. To book an appointment with any of our doctors, message us on <a href="https://api.whatsapp.com/send?phone=2348056339444">WhatsApp</a> or call <a href="tel:+2348056339444">+234 805 633 9444</a>.', 'nzm-lead' );
 		$d = $this->set_page( '/doctors/', $intro, 'doctors', 'Our Doctors' );
@@ -1250,17 +1292,24 @@ function nzm_contact_markup( $form ) {
 endif;
 
 /* ---------------- trigger ---------------- */
+register_shutdown_function( function () {
+	$e = error_get_last();
+	if ( $e && in_array( $e['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR ), true ) && function_exists( 'update_option' ) ) {
+		$st = get_option( 'nzm_install_state', array() );
+		$st['log'][] = 'FATAL: ' . $e['message'] . ' line ' . $e['line'];
+		update_option( 'nzm_install_state', $st, false );
+	}
+} );
 $nzm_go = function () {
 	if ( ! is_admin() || wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) { return; }
-	if ( get_option( 'nzm_install_version' ) === NZM_INSTALL_VERSION ) { return; }
-	update_option( 'nzm_install_version', NZM_INSTALL_VERSION, false );
 	$i = new NZM_Installer();
-	try { $i->run(); } catch ( \Throwable $e ) { $i->say( 'ERROR: ' . $e->getMessage() . ' @' . $e->getLine() ); }
-	update_option( 'nzm_install_report', 'NZM install ' . NZM_INSTALL_VERSION . ' — ' . implode( ' | ', $i->log ), false );
+	try { $i->run(); } catch ( \Throwable $e ) { $i->say( 'ERROR: ' . $e->getMessage() . ' line ' . $e->getLine() ); }
 };
 if ( did_action( 'wp_loaded' ) ) { $nzm_go(); } else { add_action( 'wp_loaded', $nzm_go, 99 ); }
 add_action( 'admin_notices', function () {
-	$r = get_option( 'nzm_install_report' );
-	if ( $r ) { echo '<div class="notice notice-success"><p id="nzm-report">' . esc_html( $r ) . '</p></div>'; }
+	$st = get_option( 'nzm_install_state', array() );
+	if ( ! $st ) { return; }
+	$log = isset( $st['log'] ) ? array_slice( $st['log'], -14 ) : array();
+	echo '<div class="notice notice-info"><p id="nzm-report">NZMREPORT ' . esc_html( $st['version'] . ' step=' . $st['step'] . ' | ' . implode( ' | ', $log ) ) . '</p></div>';
 } );
 }

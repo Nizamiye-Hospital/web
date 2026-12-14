@@ -11,33 +11,71 @@ class NZM_Installer {
 
 	static function files() { return __FILES__; }
 
-	function say( $m ) { $this->log[] = $m; }
+	function say( $m ) {
+		$this->log[] = $m;
+		$st = get_option( 'nzm_install_state', array() );
+		$st['log'][] = $m;
+		update_option( 'nzm_install_state', $st, false );
+	}
+	function state() { return get_option( 'nzm_install_state', array() ); }
+	function set_state( $k, $v ) { $st = $this->state(); $st[ $k ] = $v; update_option( 'nzm_install_state', $st, false ); }
 
+	/* Runs in short steps; each admin page load continues where the last one stopped. */
 	function run() {
-		@set_time_limit( 900 );
-		@ini_set( 'memory_limit', '512M' );
+		@set_time_limit( 120 );
+		$t0 = microtime( true );
 		$this->theme_dir = WP_CONTENT_DIR . '/themes/nizamiye';
-		$this->write_theme();
-		$this->load_depts();
-		$this->register_types();
-		$nav = $this->build_navigation();
-		$this->patch_header( $nav );
-		$form = $this->cf7_shortcode();
-		$doctors = $this->convert_all( $form );
-		$this->seed_doctors( $doctors );
-		$this->special_pages( $form );
+		$st = $this->state();
+		if ( empty( $st['version'] ) || $st['version'] !== NZM_INSTALL_VERSION ) {
+			$st = array( 'version' => NZM_INSTALL_VERSION, 'step' => 'theme', 'offset' => 0, 'log' => array() );
+			update_option( 'nzm_install_state', $st, false );
+			delete_option( 'nzm_install_doctors' );
+		}
+		while ( microtime( true ) - $t0 < 18 ) {
+			$st   = $this->state();
+			$step = $st['step'];
+			$this->set_state( 'current', $step . ' @' . $st['offset'] );
+			if ( 'theme' === $step ) {
+				$this->write_theme();
+				$this->set_state( 'step', 'nav' );
+			} elseif ( 'nav' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$this->patch_header( $this->build_navigation() );
+				$this->set_state( 'step', 'convert' );
+			} elseif ( 'convert' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$done = $this->convert_batch( $this->cf7_shortcode(), (int) $st['offset'], 8 );
+				if ( $done ) { $this->set_state( 'step', 'doctors' ); } else { $this->set_state( 'offset', (int) $st['offset'] + 8 ); }
+			} elseif ( 'doctors' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$this->seed_doctors( get_option( 'nzm_install_doctors', array() ) );
+				$this->set_state( 'step', 'special' );
+			} elseif ( 'special' === $step ) {
+				$this->load_depts(); $this->register_types();
+				$this->special_pages( $this->cf7_shortcode() );
+				$this->set_state( 'step', 'finish' );
+			} elseif ( 'finish' === $step ) {
+				$this->finish();
+				$this->set_state( 'step', 'done' );
+			} else {
+				break;
+			}
+		}
+	}
+
+	function finish() {
 		if ( 'nizamiye' !== get_stylesheet() ) {
 			switch_theme( 'nizamiye' );
 			$this->say( 'Theme switched to Nizamiye Hospital (Enfold is still installed).' );
 		}
-		// remove any site-editor overrides of our parts so file changes show up
 		foreach ( get_posts( array( 'post_type' => array( 'wp_template_part', 'wp_template' ), 'numberposts' => -1, 'post_status' => 'any', 'tax_query' => array( array( 'taxonomy' => 'wp_theme', 'field' => 'name', 'terms' => 'nizamiye' ) ) ) ) as $p ) {
-			if ( ! get_post_meta( $p->ID, '_nzm_keep', true ) ) { wp_delete_post( $p->ID, true ); }
+			wp_delete_post( $p->ID, true );
 		}
+		$this->register_types();
 		flush_rewrite_rules();
 		if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
 		if ( function_exists( 'wp_cache_flush' ) ) { wp_cache_flush(); }
-		do_action( 'litespeed_purge_all' );
+		$this->say( 'Finished.' );
 	}
 
 	/* ---------- theme files ---------- */
@@ -142,10 +180,12 @@ class NZM_Installer {
 		return '';
 	}
 
-	function convert_all( $form ) {
-		$pages   = get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => array( 'publish', 'draft', 'private', 'pending', 'future' ), 'numberposts' => -1 ) );
-		$doctors = array();
+	function convert_batch( $form, $offset, $limit ) {
+		$pages   = get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => array( 'publish', 'draft', 'private', 'pending', 'future' ), 'numberposts' => $limit, 'offset' => $offset, 'orderby' => 'ID', 'order' => 'ASC' ) );
+		if ( ! $pages ) { return true; }
+		$doctors = get_option( 'nzm_install_doctors', array() );
 		$count   = 0; $unknown = array();
+		if ( ! defined( 'WP_POST_REVISIONS' ) ) { /* keep revisions: they are the restore point */ }
 		$front   = (int) get_option( 'page_on_front' );
 		foreach ( $pages as $p ) {
 			if ( 0 === strpos( $p->post_title, 'NZMPAY' ) ) { continue; }
@@ -155,7 +195,7 @@ class NZM_Installer {
 			$c->is_department  = (bool) $dslug;
 			$c->form_shortcode = $form;
 			$new = false !== strpos( $src, '[av_' ) ? $c->convert( $src ) : $src;
-			if ( $p->ID === $front ) { $this->old_home = $src; }
+			if ( $p->ID === $front && preg_match( '/\[trustindex[^\]]*\]/', $src, $tm ) ) { update_option( 'nzm_install_reviews', $tm[0], false ); }
 			if ( $new !== $p->post_content ) {
 				wp_update_post( array( 'ID' => $p->ID, 'post_content' => wp_slash( $new ) ) );
 				$count++;
@@ -172,15 +212,15 @@ class NZM_Installer {
 			}
 			foreach ( $c->doctors as $d ) { $d['dept'] = $dslug; $d['page'] = $p->post_name; $doctors[] = $d; }
 		}
-		$this->say( "Pages/posts converted to blocks: $count (originals saved in each page's Revisions and in _nzm_enfold_backup)" );
+		update_option( 'nzm_install_doctors', $doctors, false );
+		$this->say( "Converted $count of " . count( $pages ) . " pages (from #" . ( $offset + 1 ) . ")" );
 		if ( $unknown ) {
 			$u = array();
 			foreach ( $unknown as $t => $ps ) { $u[] = $t . ' (' . implode( ', ', array_slice( array_unique( $ps ), 0, 4 ) ) . ')'; }
 			$this->say( 'Enfold elements converted generically: ' . implode( '; ', $u ) );
 		}
-		return $doctors;
+		return false;
 	}
-	public $old_home = '';
 
 	/* ---------- doctors ---------- */
 	static function name_key( $n ) {
@@ -248,7 +288,8 @@ class NZM_Installer {
 		$front = (int) get_option( 'page_on_front' );
 		if ( $front ) {
 			$reviews = '';
-			if ( preg_match( '/\[trustindex[^\]]*\]/', $this->old_home . get_post_meta( $front, '_nzm_enfold_backup', true ), $m ) ) { $reviews = $m[0]; }
+			$reviews = get_option( 'nzm_install_reviews', '' );
+			if ( ! $reviews && preg_match( '/\[trustindex[^\]]*\]/', get_post_meta( $front, '_nzm_enfold_backup', true ), $m ) ) { $reviews = $m[0]; }
 			$this->set_page( $front, nzm_home_markup( $reviews ), '' );
 			$this->say( 'Home page rebuilt (page ID ' . $front . ')' . ( $reviews ? ' with Google reviews' : '' ) );
 		}
@@ -256,7 +297,8 @@ class NZM_Installer {
 		$this->set_page( '/all-departments/',
 			$B::para( 'Nizamiye Hospital brings more than twenty medical specialties together under one roof, supported by modern diagnostics, operating theatres and 24/7 emergency care. Choose a department to learn more and meet its specialists.', 'nzm-lead' )
 			. $B::block( 'shortcode', null, '[nzm_departments grouped="1"]' ), '' );
-		update_post_meta( $this->page_by_url( '/all-departments/' )->ID, 'nzm_tagline', 'Specialist care for every stage of life.' );
+		$ad = $this->page_by_url( '/all-departments/' );
+		if ( $ad ) { update_post_meta( $ad->ID, 'nzm_tagline', 'Specialist care for every stage of life.' ); }
 		// Doctors
 		$intro = $B::para( 'Search our specialists by name or filter by department. To book an appointment with any of our doctors, message us on <a href="https://api.whatsapp.com/send?phone=2348056339444">WhatsApp</a> or call <a href="tel:+2348056339444">+234 805 633 9444</a>.', 'nzm-lead' );
 		$d = $this->set_page( '/doctors/', $intro, 'doctors', 'Our Doctors' );
@@ -660,17 +702,24 @@ function nzm_contact_markup( $form ) {
 endif;
 
 /* ---------------- trigger ---------------- */
+register_shutdown_function( function () {
+	$e = error_get_last();
+	if ( $e && in_array( $e['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR ), true ) && function_exists( 'update_option' ) ) {
+		$st = get_option( 'nzm_install_state', array() );
+		$st['log'][] = 'FATAL: ' . $e['message'] . ' line ' . $e['line'];
+		update_option( 'nzm_install_state', $st, false );
+	}
+} );
 $nzm_go = function () {
 	if ( ! is_admin() || wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) { return; }
-	if ( get_option( 'nzm_install_version' ) === NZM_INSTALL_VERSION ) { return; }
-	update_option( 'nzm_install_version', NZM_INSTALL_VERSION, false );
 	$i = new NZM_Installer();
-	try { $i->run(); } catch ( \Throwable $e ) { $i->say( 'ERROR: ' . $e->getMessage() . ' @' . $e->getLine() ); }
-	update_option( 'nzm_install_report', 'NZM install ' . NZM_INSTALL_VERSION . ' — ' . implode( ' | ', $i->log ), false );
+	try { $i->run(); } catch ( \Throwable $e ) { $i->say( 'ERROR: ' . $e->getMessage() . ' line ' . $e->getLine() ); }
 };
 if ( did_action( 'wp_loaded' ) ) { $nzm_go(); } else { add_action( 'wp_loaded', $nzm_go, 99 ); }
 add_action( 'admin_notices', function () {
-	$r = get_option( 'nzm_install_report' );
-	if ( $r ) { echo '<div class="notice notice-success"><p id="nzm-report">' . esc_html( $r ) . '</p></div>'; }
+	$st = get_option( 'nzm_install_state', array() );
+	if ( ! $st ) { return; }
+	$log = isset( $st['log'] ) ? array_slice( $st['log'], -14 ) : array();
+	echo '<div class="notice notice-info"><p id="nzm-report">NZMREPORT ' . esc_html( $st['version'] . ' step=' . $st['step'] . ' | ' . implode( ' | ', $log ) ) . '</p></div>';
 } );
 }

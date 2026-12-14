@@ -139,7 +139,16 @@ a { text-underline-offset: 3px; }
 .nzm-quick__item strong { display: block; font-size: 1.02rem; margin-bottom: .15rem; }
 .nzm-quick__item small { color: var(--nzm-muted); font-size: .88rem; line-height: 1.45; display: block; }
 @media (max-width: 960px) { .nzm-quick__grid { grid-template-columns: 1fr 1fr; } .nzm-quick__item:nth-child(2) { border-right: 0; } .nzm-quick__item:nth-child(-n+2) { border-bottom: 1px solid var(--nzm-line); } }
-@media (max-width: 560px) { .nzm-quick { margin-top: -36px !important; } .nzm-quick__grid { grid-template-columns: 1fr; } .nzm-quick__item { border-right: 0; border-bottom: 1px solid var(--nzm-line); padding: 1.1rem 1.2rem; } .nzm-quick__item:last-child { border-bottom: 0; } }
+@media (max-width: 600px) {
+	/* phones: one set of actions only – the hero shows the message, the tiles below carry the actions */
+	.nzm-hero .wp-block-buttons { display: none !important; }
+	.nzm-hero { min-height: 0 !important; padding-top: 3.5rem !important; padding-bottom: 5rem !important; }
+	.nzm-quick { margin-top: -40px !important; }
+	.nzm-quick__item { flex-direction: column; gap: .55rem; padding: 1rem; }
+	.nzm-quick__icon { flex: 0 0 auto; width: 42px; height: 42px; }
+	.nzm-quick__item small { display: none; }
+	.nzm-quick__item strong { font-size: .95rem; line-height: 1.25; }
+}
 
 /* ---------- Stats ---------- */
 .nzm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
@@ -164,7 +173,10 @@ a { text-underline-offset: 3px; }
 .nzm-dept-group__title { font-size: 1.35rem !important; margin: 0 0 1rem !important; padding-bottom: .65rem; border-bottom: 1px solid var(--nzm-line); }
 
 /* ---------- Feature cards / generic cards ---------- */
-.nzm-card { background: #fff; border: 1px solid var(--nzm-line); border-radius: var(--nzm-radius); padding: clamp(1.4rem, 3vw, 2rem) !important; height: 100%; }
+.nzm-card { background: #fff; border: 1px solid var(--nzm-line); border-radius: var(--nzm-radius); padding: clamp(1.4rem, 3vw, 2rem) !important; }
+.wp-block-column:has(> .nzm-card) { display: flex; flex-direction: column; gap: 1rem; }
+.wp-block-column > .nzm-card { flex: 1 1 auto; margin: 0 !important; }
+.wp-block-column > .nzm-card + .wp-block-buttons { margin-top: 0 !important; }
 .nzm-card h3 { font-size: 1.2rem !important; margin: .9rem 0 .4rem !important; }
 .nzm-card p { color: var(--nzm-muted); margin: 0; font-size: .98rem; }
 .nzm-card--sky { background: var(--nzm-sky-2); }
@@ -172,8 +184,6 @@ a { text-underline-offset: 3px; }
 .nzm-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .nzm-ico--dark { background: rgba(255, 255, 255, .1); color: #9FD3F2; }
 .nzm-grid-cards { gap: 1.25rem !important; }
-.nzm-grid-cards > .wp-block-column { display: flex; }
-.nzm-grid-cards > .wp-block-column > * { width: 100%; }
 
 .nzm-img-rounded img, .nzm-img-rounded { border-radius: var(--nzm-radius); overflow: hidden; }
 .nzm-img-rounded img { width: 100%; object-fit: cover; }

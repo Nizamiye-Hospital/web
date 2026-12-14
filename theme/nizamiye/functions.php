@@ -192,6 +192,10 @@ add_action( 'save_post_doctor', function ( $post_id ) {
 } );
 
 function nzm_doctor_photo( $id, $size = 'nzm-doctor' ) {
+	$url = get_post_meta( $id, 'nzm_photo', true );
+	if ( $url && ! has_post_thumbnail( $id ) ) {
+		return '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( get_the_title( $id ) ) . '" loading="lazy" onerror="this.remove()">';
+	}
 	if ( has_post_thumbnail( $id ) ) {
 		return get_the_post_thumbnail( $id, $size, array( 'loading' => 'lazy', 'alt' => get_the_title( $id ) ) );
 	}

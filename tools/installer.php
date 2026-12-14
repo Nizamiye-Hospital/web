@@ -258,7 +258,7 @@ class NZM_Installer {
 			if ( ! get_post_meta( $id, 'nzm_job', true ) && $d['job'] ) { update_post_meta( $id, 'nzm_job', $d['job'] ); }
 			$img_id = ! empty( $d['img_id'] ) ? (int) $d['img_id'] : ( $d['img'] ? attachment_url_to_postid( preg_replace( '/-\d+x\d+(\.[a-z0-9]+)$/i', '$1', $d['img'] ) ) : 0 );
 			if ( $img_id && ! has_post_thumbnail( $id ) ) { set_post_thumbnail( $id, $img_id ); }
-			if ( $d['img'] ) { update_post_meta( $id, 'nzm_photo', preg_replace( '/-\d+x\d+(\.[a-z0-9]+)$/i', '$1', $d['img'] ) ); }
+			if ( $d['img'] ) { update_post_meta( $id, 'nzm_photo', $d['img'] ); }
 			$terms = array();
 			foreach ( array_keys( $d['depts'] ) as $slug ) {
 				$t = term_exists( $slug, 'doctor_department' );
@@ -494,7 +494,7 @@ function nzm_home_markup( $reviews = '' ) {
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:html -->
 <div class="nzm-why" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem"><?php
-	echo str_replace( 'nzm-ico"', 'nzm-ico nzm-ico--dark"', $card( 'users', 'Experienced specialists', 'Consultants with training and experience from leading hospitals in Nigeria and abroad.' ) );
+	echo str_replace( 'nzm-ico"', 'nzm-ico nzm-ico--dark"', $card( 'users', 'Experienced specialists', 'Consultants and specialists with years of experience across a wide range of fields.' ) );
 	echo str_replace( 'nzm-ico"', 'nzm-ico nzm-ico--dark"', $card( 'cpu', 'Modern technology', 'Advanced imaging, laboratory and cath lab equipment for fast, accurate diagnosis.' ) );
 	echo str_replace( 'nzm-ico"', 'nzm-ico nzm-ico--dark"', $card( 'heart', 'Patient-centred care', 'Clear explanations, respect and comfort at every step of your treatment.' ) );
 	echo str_replace( 'nzm-ico"', 'nzm-ico nzm-ico--dark"', $card( 'shield', 'Quality and safety', 'Clinical protocols and a quality policy that put patient safety first.' ) );
@@ -619,7 +619,7 @@ function nzm_home_markup( $reviews = '' ) {
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Our patient team will help you choose the right doctor and book a time that suits you – usually within the same week.</p>
+<p>Our patient team will help you choose the right doctor and book a time that suits you.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"1.75rem"},"blockGap":"0.75rem"}}} -->

@@ -36,7 +36,7 @@ class NZM_Enfold_Converter {
 		$this->src = $src;
 		$root      = array( 'tag' => '#root', 'atts' => array(), 'children' => array(), 'inner' => $src );
 		$stack     = array( &$root );
-		$re        = '/\[(\/?)(av_[a-z0-9_]+)((?:[^\[\]"\']|"[^"]*"|\'[^\']*\')*)\]/i';
+		$re        = '/\[(\/?)(av(?:ia)?_[a-z0-9_]+)((?:[^\[\]"\']|"[^"]*"|\'[^\']*\')*)\]/i';
 		preg_match_all( $re, $src, $mm, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
 		$pos = 0;
 		foreach ( $mm as $m ) {
@@ -171,7 +171,7 @@ class NZM_Enfold_Converter {
 
 	/* ---------------- HTML fragment -> blocks ---------------- */
 	function html_to_blocks( $html ) {
-		$html = trim( preg_replace( '/\[\/?av_[^\]]*\]/i', '', $html ) );
+		$html = trim( preg_replace( '/\[\/?av(?:ia)?_[^\]]*\]/i', '', $html ) );
 		if ( '' === $html ) { return ''; }
 		$html = function_exists( 'wpautop' ) ? wpautop( $html ) : preg_replace( '/\n\s*\n/', "\n<br><br>\n", $html );
 		if ( ! class_exists( 'DOMDocument' ) ) { return self::html_block( $html ); }
@@ -282,7 +282,8 @@ class NZM_Enfold_Converter {
 	function convert( $src ) {
 		$tree = $this->parse( $src );
 		$out  = $this->render_children( $tree['children'] );
-		$out  = preg_replace( '/\[\/?av_[^\]]*\]/i', '', $out );
+		$out  = preg_replace( '/\[\/?av(?:ia)?_[^\]]*\]/i', '', $out );
+		if ( $this->is_department ) { $out = preg_replace( '#<!-- wp:heading(?: \{[^}]*\})? -->\s*<h\d[^>]*>\s*(meet\s+(the|our)\s+(team|doctors?|specialists?)|our\s+(team|doctors|specialists))\s*</h\d>\s*<!-- /wp:heading -->\s*#i', '', $out ); }
 		return preg_replace( "/\n{3,}/", "\n\n", trim( $out ) ) . "\n";
 	}
 
@@ -295,7 +296,13 @@ class NZM_Enfold_Converter {
 		$out = ''; $row = array(); $sum = 0;
 		$flush = function () use ( &$row, &$sum, &$out ) {
 			if ( ! $row ) { return; }
-			$filled = array_filter( $row, function ( $c ) { return '' !== trim( $c['html'] ); } );
+			$row = array_values( array_filter( $row, function ( $c ) {
+				$t = preg_replace( '#<!-- wp:(heading|separator|spacer)[^>]*-->.*?<!-- /wp:\1 -->#s', '', $c['html'] );
+				$t = preg_replace( '#<!-- wp:(separator|spacer)[^>]*/-->#', '', $t );
+				return '' !== trim( $t );
+			} ) );
+			if ( ! $row ) { $sum = 0; return; }
+			$filled = $row;
 			if ( count( $row ) === 1 || count( $filled ) <= 1 ) {
 				foreach ( $row as $c ) { $out .= $c['html']; }
 			} else {
@@ -516,12 +523,14 @@ class NZM_Enfold_Converter {
 				return $this->gallery( $imgs, 4 );
 
 			case 'av_blog': case 'av_postslider': case 'av_magazine': case 'av_masonry_entries': case 'av_portfolio':
+				if ( $this->is_department ) { return ''; }
 				return self::block( 'latest-posts', array( 'postsToShow' => 9, 'displayPostDate' => true, 'displayFeaturedImage' => true, 'featuredImageSizeSlug' => 'large', 'postLayout' => 'grid', 'columns' => 3, 'displayPostContent' => true, 'excerptLength' => 22 ), '' ) ;
 
 			case 'av_font_icon': case 'av_social_share': case 'av_sidebar': case 'av_comments_list': case 'av_search': case 'av_countdown': case 'av_progress': case 'av_player': case 'av_audio_player': case 'av_post_meta': case 'av_breadcrumbs': case 'av_team_icon': case 'av_layerslider': case 'av_revolutionslider': case 'av_headline_rotator': case 'av_rotator_item':
 				return '';
 
 			default:
+				if ( 0 === strpos( $tag, 'avia_' ) ) { return ''; }
 				$this->unknown[ $tag ] = true;
 				if ( $n['children'] && $this->has_tags( $n['children'] ) ) { return $this->render_children( $n['children'] ); }
 				$t = self::dec( $get( 'title', $get( 'heading' ) ) );

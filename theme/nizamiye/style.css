@@ -246,6 +246,9 @@ a { text-underline-offset: 3px; }
 .nzm-content li { margin: .3rem 0; }
 .nzm-content ul li::marker { color: var(--nzm-blue); }
 .nzm-content figure.wp-block-image img { border-radius: var(--nzm-radius-sm); }
+.nzm-content .wp-block-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nzm-content .wp-block-table table:has(tr > :nth-child(4)) { min-width: 640px; }
+.nzm-tick { color: #1FAF5A; font-weight: 700; font-size: 1.1rem; }
 .nzm-content .wp-block-table table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--nzm-line); border-radius: var(--nzm-radius-sm); overflow: hidden; width: 100%; }
 .nzm-content .wp-block-table td, .nzm-content .wp-block-table th { border: 0; border-bottom: 1px solid var(--nzm-line); padding: .75rem 1rem; text-align: left; vertical-align: top; }
 .nzm-content .wp-block-table tr:last-child td { border-bottom: 0; }

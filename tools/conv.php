@@ -415,7 +415,7 @@ class NZM_Enfold_Converter {
 					$cells = '';
 					foreach ( $r['children'] as $c ) {
 						if ( empty( $c['tag'] ) || 'av_cell' !== $c['tag'] ) { continue; }
-						$ct = trim( $c['inner'] );
+						$ct = trim( preg_replace( '/\[av_font_icon[^\]]*\](\s*\[\/av_font_icon\])?/i', '<span class="nzm-tick" aria-label="Included">✓</span>', $c['inner'] ) );
 						$ct = preg_replace( '/^<p>(.*)<\/p>$/s', '$1', $ct );
 						$t  = $head ? 'th' : 'td';
 						$cells .= "<$t>$ct</$t>";

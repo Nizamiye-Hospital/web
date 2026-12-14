@@ -216,6 +216,10 @@ class NZM_Installer {
 				update_post_meta( $p->ID, '_wp_page_template', 'department' );
 				$s = $c->slides ? $c->slides[0] : null;
 				if ( $s && $s['id'] && ! has_post_thumbnail( $p->ID ) ) { set_post_thumbnail( $p->ID, $s['id'] ); }
+				if ( ! has_post_thumbnail( $p->ID ) ) {
+					$def = attachment_url_to_postid( home_url( '/wp-content/uploads/2026/04/Main-Slider-3.avif' ) );
+					if ( $def ) { set_post_thumbnail( $p->ID, $def ); }
+				}
 				$tag = '';
 				foreach ( $c->slides as $sl ) { if ( $sl['title'] ) { $tag = $sl['title']; break; } if ( $sl['text'] ) { $tag = $sl['text']; break; } }
 				update_post_meta( $p->ID, 'nzm_tagline', $tag ?: $this->depts[ $dslug ]['desc'] );

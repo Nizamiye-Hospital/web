@@ -28,7 +28,8 @@ Text Domain: nizamiye
 }
 
 html { scroll-behavior: smooth; }
-body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 img { max-width: 100%; height: auto; }
 :where(.wp-site-blocks) > * { margin-block-start: 0; }
 .wp-site-blocks { padding-top: 0; padding-bottom: 0; }
@@ -114,7 +115,7 @@ a { text-underline-offset: 3px; }
 /* ---------- Home hero ---------- */
 .nzm-hero, .nzm-pagehero--image { padding-left: clamp(18px, 4vw, 32px) !important; padding-right: clamp(18px, 4vw, 32px) !important; }
 .nzm-hero { position: relative; overflow: hidden; }
-.nzm-hero .wp-block-cover__inner-container { max-width: var(--nzm-max) !important; width: 100%; }
+.nzm-hero .wp-block-cover__inner-container, .nzm-pagehero--image .wp-block-cover__inner-container { max-width: var(--nzm-max) !important; width: 100%; margin-left: auto !important; margin-right: auto !important; }
 .nzm-hero h1 { color: #fff; max-width: 15ch; font-size: clamp(2.4rem, 5.2vw, 4.1rem) !important; letter-spacing: -0.03em; line-height: 1.04; }
 .nzm-hero .nzm-lead { color: #D9E2F7 !important; max-width: 560px; }
 .nzm-hero .nzm-eyebrow { color: #9FD3F2 !important; }

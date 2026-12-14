@@ -25,6 +25,13 @@ class NZM_Installer {
 		@set_time_limit( 120 );
 		$t0 = microtime( true );
 		$this->theme_dir = WP_CONTENT_DIR . '/themes/nizamiye';
+		if ( isset( $_GET['nzm_deploy'] ) && 'theme' === $_GET['nzm_deploy'] ) {
+			$this->write_theme();
+			$nav = get_posts( array( 'post_type' => 'wp_navigation', 'name' => 'nzm-primary', 'post_status' => 'any', 'numberposts' => 1 ) );
+			if ( $nav ) { $this->patch_header( $nav[0]->ID ); }
+			if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
+			return;
+		}
 		$st = $this->state();
 		if ( empty( $st['version'] ) || $st['version'] !== NZM_INSTALL_VERSION ) {
 			$st = array( 'version' => NZM_INSTALL_VERSION, 'step' => 'theme', 'offset' => 0, 'log' => array() );
@@ -70,6 +77,9 @@ class NZM_Installer {
 		}
 		foreach ( get_posts( array( 'post_type' => array( 'wp_template_part', 'wp_template' ), 'numberposts' => -1, 'post_status' => 'any', 'tax_query' => array( array( 'taxonomy' => 'wp_theme', 'field' => 'name', 'terms' => 'nizamiye' ) ) ) ) as $p ) {
 			wp_delete_post( $p->ID, true );
+		}
+		foreach ( get_posts( array( 'post_type' => 'post', 'post_status' => 'draft', 'numberposts' => 20, 's' => 'NZMPAY' ) ) as $p ) {
+			if ( 0 === strpos( $p->post_title, 'NZMPAY' ) ) { wp_trash_post( $p->ID ); }
 		}
 		$this->register_types();
 		flush_rewrite_rules();

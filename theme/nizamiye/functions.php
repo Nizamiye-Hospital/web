@@ -21,7 +21,7 @@ add_action( 'after_setup_theme', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'nzm-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap', array(), null );
-	wp_enqueue_style( 'nzm-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	wp_enqueue_style( 'nzm-style', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 	wp_register_script( 'nzm-site', false, array(), wp_get_theme()->get( 'Version' ), true );
 	wp_enqueue_script( 'nzm-site' );
 	wp_add_inline_script( 'nzm-site', nzm_inline_js() );

@@ -1,0 +1,41 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group"><!-- wp:group {"className":"nzm-pagehero","style":{"spacing":{"padding":{"top":"clamp(2.75rem,6vw,4.75rem)","bottom":"clamp(2.5rem,5vw,4rem)"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group nzm-pagehero" style="padding-top:clamp(2.75rem,6vw,4.75rem);padding-bottom:clamp(2.5rem,5vw,4rem)"><!-- wp:paragraph {"className":"nzm-eyebrow"} -->
+<p class="nzm-eyebrow">Nizamiye Hospital</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query-title {"type":"archive","showPrefix":false} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"nzm-section--tight","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group nzm-section--tight" style="padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:query {"queryId":1,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"nzm-posts"} -->
+<div class="wp-block-query nzm-posts"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"280px"}} -->
+<!-- wp:post-featured-image {"isLink":true} /-->
+
+<!-- wp:group {"className":"nzm-post-body","layout":{"type":"default"}} -->
+<div class="wp-block-group nzm-post-body"><!-- wp:post-date /-->
+
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+
+<!-- wp:post-excerpt {"moreText":"Read more →","excerptLength":24} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nothing found here yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

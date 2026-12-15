@@ -319,12 +319,29 @@ class NZM_Installer {
 		if ( ! empty( $d['years'] ) ) { $facts .= '<div><b>' . $e( preg_replace( '/^([0-9.]+\+?)/', '$1 years', $d['years'], 1 ) ) . '</b><span>Experience</span></div>'; }
 		if ( ! empty( $d['proc'] ) ) { $facts .= '<div><b>' . $e( $d['proc'] ) . '</b><span>Procedures performed</span></div>'; }
 		$out = $facts ? $B::html_block( '<div class="nzm-docfacts">' . $facts . '</div>' ) : '';
-		if ( ! empty( $d['about'] ) ) { $out .= $B::heading( 'About', 2 ) . $B::para( $e( $d['about'] ) ); }
+		$about = trim( ( ! empty( $d['about'] ) ? $d['about'] : '' ) . ' ' . ( ! empty( $d['extra'] ) ? $d['extra'] : '' ) );
+		if ( $about ) { $out .= $B::heading( 'About', 2 ) . $B::para( $e( $about ) ); }
 		if ( ! empty( $d['expertise'] ) ) {
 			$items = '';
 			foreach ( $d['expertise'] as $x ) { $items .= $B::block( 'list-item', null, '<li>' . $e( $x ) . '</li>' ); }
 			$out .= $B::heading( 'Areas of expertise', 2 ) . $B::block( 'list', array( 'className' => 'nzm-checks' ), "<ul class=\"wp-block-list nzm-checks\">\n" . $items . '</ul>' );
 		}
+		if ( ! empty( $d['quals'] ) ) {
+			$items = '';
+			foreach ( $d['quals'] as $x ) { $items .= $B::block( 'list-item', null, '<li>' . $e( $x ) . '</li>' ); }
+			$out .= $B::heading( 'Qualifications', 2 ) . $B::block( 'list', null, "<ul class=\"wp-block-list\">\n" . $items . '</ul>' );
+		}
+		if ( ! empty( $d['exp'] ) ) {
+			$items = '';
+			foreach ( $d['exp'] as $x ) { $items .= $B::block( 'list-item', null, '<li>' . $e( $x ) . '</li>' ); }
+			$out .= $B::heading( 'Experience', 2 ) . $B::block( 'list', null, "<ul class=\"wp-block-list\">\n" . $items . '</ul>' );
+		}
+		if ( ! empty( $d['member'] ) ) {
+			$items = '';
+			foreach ( $d['member'] as $x ) { $items .= $B::block( 'list-item', null, '<li>' . $e( $x ) . '</li>' ); }
+			$out .= $B::heading( 'Memberships', 2 ) . $B::block( 'list', null, "<ul class=\"wp-block-list\">\n" . $items . '</ul>' );
+		}
+		if ( ! empty( $d['langs'] ) ) { $out .= $B::para( '<strong>Languages:</strong> ' . $e( $d['langs'] ), 'nzm-muted' ); }
 		if ( ! empty( $d['statement'] ) ) {
 			$out .= $B::heading( 'In their own words', 2 ) . $B::block( 'quote', array( 'className' => 'nzm-docquote' ), '<blockquote class="wp-block-quote nzm-docquote">' . "\n" . $B::para( $e( $d['statement'] ) ) . '</blockquote>' );
 		}
@@ -337,8 +354,9 @@ class NZM_Installer {
 			$arr = array( 'post_type' => 'doctor', 'post_status' => 'publish', 'post_title' => $d['name'], 'post_content' => wp_slash( self::profile_content( $d ) ) );
 			$id  = 0;
 			if ( $d['id'] && get_post( $d['id'] ) ) { $id = (int) $d['id']; }
-			if ( ! $id ) {
-				$ex = get_posts( array( 'post_type' => 'doctor', 'title' => $d['name'], 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
+			foreach ( array_merge( array( $d['name'] ), isset( $d['lookup'] ) ? $d['lookup'] : array() ) as $nm ) {
+				if ( $id ) { break; }
+				$ex = get_posts( array( 'post_type' => 'doctor', 'title' => $nm, 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
 				if ( $ex ) { $id = (int) $ex[0]; }
 			}
 			if ( $id ) { $arr['ID'] = $id; wp_update_post( $arr ); $upd++; } else { $arr['menu_order'] = 100 + $made; $id = wp_insert_post( $arr ); $made++; }

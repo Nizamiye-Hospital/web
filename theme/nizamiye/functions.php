@@ -24,6 +24,11 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'nzm-style', get_stylesheet_uri(), array(), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
 	wp_register_script( 'nzm-site', false, array(), wp_get_theme()->get( 'Version' ), true );
 	wp_enqueue_script( 'nzm-site' );
+	wp_add_inline_script( 'nzm-site', 'window.nzmSearch=' . wp_json_encode( array(
+		'api'   => esc_url_raw( rest_url( 'wp/v2/search' ) ),
+		'home'  => esc_url_raw( home_url( '/' ) ),
+		'depts' => array_values( array_map( function ( $d ) { return untrailingslashit( $d[2] ); }, nzm_department_flat() ) ),
+	) ) . ';', 'before' );
 	wp_add_inline_script( 'nzm-site', nzm_inline_js() );
 } );
 
@@ -55,8 +60,73 @@ function nzm_inline_js() {
     var p=new URLSearchParams(location.search).get('department');if(p){var t=wrap.querySelector('.nzm-chip[data-dept="'+p+'"]');if(t)t.click();}
   });
 })();
+(function(){
+  var cfg=window.nzmSearch||{},box=document.getElementById('nzm-search');
+  if(!box)return;
+  var input=box.querySelector('input[name=s]'),list=box.querySelector('.nzm-search__results'),
+      hint=box.querySelector('.nzm-search__hint'),last=null,timer=null,opener=null,ctrl=null;
+  function open(e){if(e)e.preventDefault();opener=document.activeElement;box.hidden=false;document.documentElement.classList.add('nzm-search-on');setTimeout(function(){input.focus();input.select();},20);}
+  function close(){box.hidden=true;document.documentElement.classList.remove('nzm-search-on');if(opener&&opener.focus)opener.focus();}
+  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
+  function label(r){
+    if(r.subtype==='doctor')return 'Doctor';
+    if(r.subtype==='post')return 'Article';
+    try{var p=new URL(r.url).pathname.replace(/\/$/,'');if((cfg.depts||[]).indexOf(p)>-1)return 'Department';}catch(e){}
+    return 'Page';
+  }
+  function render(items,q){
+    if(!items.length){list.innerHTML='<li class="nzm-search__empty">No results for “'+esc(q)+'”. Try another word, or <a href="'+esc(cfg.home)+'contact/">contact us</a>.</li>';return;}
+    var order={Department:0,Doctor:1,Page:2,Article:3};
+    items.sort(function(a,b){return order[label(a)]-order[label(b)];});
+    list.innerHTML=items.map(function(r){var l=label(r);return '<li><a href="'+esc(r.url)+'"><span class="nzm-search__type nzm-search__type--'+l.toLowerCase()+'">'+l+'</span><span class="nzm-search__title">'+esc(r.title)+'</span></a></li>';}).join('')+
+      '<li class="nzm-search__all"><a href="'+esc(cfg.home)+'?s='+encodeURIComponent(q)+'">See all results for “'+esc(q)+'” →</a></li>';
+  }
+  function run(){
+    var q=input.value.trim();
+    if(q.length<2){list.innerHTML='';hint.hidden=false;return;}
+    hint.hidden=true;if(q===last)return;last=q;
+    if(ctrl&&ctrl.abort)ctrl.abort();ctrl=window.AbortController?new AbortController():null;
+    list.innerHTML='<li class="nzm-search__empty">Searching…</li>';
+    fetch(cfg.api+'?per_page=12&search='+encodeURIComponent(q)+'&_fields=id,title,url,subtype',ctrl?{signal:ctrl.signal}:{})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(d){if(q===input.value.trim())render(d,q);})
+      .catch(function(e){if(e&&e.name==='AbortError')return;list.innerHTML='<li class="nzm-search__empty">Press Enter to search.</li>';});
+  }
+  input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,220);});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('[data-nzm-search-open]'))open(e);
+    else if(e.target.closest('[data-nzm-search-close]')||e.target===box)close();
+  });
+  document.addEventListener('keydown',function(e){
+    var typing=/input|textarea|select/i.test((e.target.tagName||''))||e.target.isContentEditable;
+    if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();box.hidden?open():close();}
+    else if(e.key==='/'&&!typing&&box.hidden){open(e);}
+    else if(e.key==='Escape'&&!box.hidden){close();}
+  });
+})();
 JS;
 }
+
+/* Search overlay, printed once at the end of every page */
+add_action( 'wp_footer', function () {
+	$links = array( 'Find a doctor' => '/doctors/', 'All departments' => '/all-departments/', 'Check-up packages' => '/checkup/', 'Visiting hours' => '/visiting-hours/', 'Contact us' => '/contact/' );
+	echo '<div id="nzm-search" class="nzm-search" role="dialog" aria-modal="true" aria-label="Search" hidden><div class="nzm-search__panel">';
+	echo '<form class="nzm-search__form" role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get">';
+	echo '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+	echo '<input type="search" name="s" autocomplete="off" placeholder="Search doctors, departments, services…" aria-label="Search the website">';
+	echo '<button type="button" class="nzm-search__close" data-nzm-search-close aria-label="Close search">Esc</button></form>';
+	echo '<div class="nzm-search__hint"><p>Popular</p><ul>';
+	foreach ( $links as $l => $u ) { echo '<li><a href="' . esc_url( home_url( $u ) ) . '">' . esc_html( $l ) . '</a></li>'; }
+	echo '</ul></div><ul class="nzm-search__results" aria-live="polite"></ul></div></div>';
+}, 20 );
+
+/* Search results: include doctors and pages, newest posts last */
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( ! is_admin() && $q->is_main_query() && $q->is_search() ) {
+		$q->set( 'post_type', array( 'page', 'doctor', 'post' ) );
+		$q->set( 'posts_per_page', 18 );
+	}
+} );
 
 /* -------------------------------------------------------------------------
  * Departments data (single source for menus, grids and sidebars)

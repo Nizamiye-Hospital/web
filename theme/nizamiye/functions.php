@@ -77,9 +77,9 @@ function nzm_inline_js() {
   function render(items,q){
     if(!items.length){list.innerHTML='<li class="nzm-search__empty">No results for “'+esc(q)+'”. Try another word, or <a href="'+esc(cfg.home)+'contact/">contact us</a>.</li>';return;}
     var words=q.toLowerCase().split(/\s+/).filter(Boolean).map(function(w){return w.length>5?w.slice(0,Math.max(4,w.length-3)):w;});
-    var weight={Department:40,Doctor:30,Page:10,Article:0};
+    var weight={Department:20,Doctor:25,Page:10,Article:0};
     function score(r){var t=String(r.title||'').toLowerCase(),s=weight[label(r)],tw=t.split(/[^a-z0-9\u00c0-\u024f]+/);
-      words.forEach(function(w){if(tw.some(function(x){return x.indexOf(w)===0;}))s+=100;else if(t.indexOf(w)>-1)s+=60;});return s;}
+      words.forEach(function(w){if(tw.some(function(x){return x.indexOf(w)===0;}))s+=(label(r)==='Department'?120:100);else if(t.indexOf(w)>-1)s+=60;});return s;}
     items.forEach(function(r,i){r._s=score(r)-i*0.01;});
     items.sort(function(a,b){return b._s-a._s;});
     list.innerHTML=items.map(function(r){var l=label(r);return '<li><a href="'+esc(r.url)+'"><span class="nzm-search__type nzm-search__type--'+l.toLowerCase()+'">'+l+'</span><span class="nzm-search__title">'+esc(r.title)+'</span></a></li>';}).join('')+

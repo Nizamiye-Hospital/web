@@ -440,3 +440,10 @@ html.nzm-search-on { overflow: hidden; }
 .nzm-docfacts span { color: var(--nzm-muted); font-size: .85rem; }
 .nzm-docquote { border-left: 4px solid var(--nzm-blue) !important; background: var(--nzm-sky-2); border-radius: 0 var(--nzm-radius-sm) var(--nzm-radius-sm) 0; padding: 1.25rem 1.5rem !important; font-size: 1.08rem; font-style: italic; color: var(--nzm-ink); }
 .nzm-docquote p { margin: 0; }
+
+.nzm-doclayout .nzm-docmeta__photo { position: sticky; top: 150px; border-radius: var(--nzm-radius); overflow: hidden; aspect-ratio: 4/5; background: linear-gradient(180deg, var(--nzm-sky) 0%, #dfe8f8 100%); }
+.nzm-doclayout .nzm-docmeta__photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.nzm-docactions { margin-bottom: 2rem; }
+.nzm-docactions__pills { margin-bottom: .25rem; }
+.nzm-docactions .nzm-docmeta__cta { margin-top: .75rem; }
+@media (max-width: 781px) { .nzm-doclayout .nzm-docmeta__photo { position: static; max-width: 260px; } }

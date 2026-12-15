@@ -365,6 +365,29 @@ add_shortcode( 'nzm_doctor_meta', function () {
 	return $html;
 } );
 
+/* Doctor page pieces: photo column, and department pills + booking buttons */
+add_shortcode( 'nzm_doctor_photo', function () {
+	$id = get_the_ID();
+	return $id ? '<div class="nzm-docmeta__photo">' . nzm_doctor_photo( $id ) . '</div>' : '';
+} );
+add_shortcode( 'nzm_doctor_actions', function () {
+	$id = get_the_ID();
+	if ( ! $id ) { return ''; }
+	$terms = get_the_terms( $id, 'doctor_department' );
+	$html  = '<div class="nzm-docactions">';
+	if ( $terms && ! is_wp_error( $terms ) ) {
+		$flat = nzm_department_flat();
+		$html .= '<div class="nzm-docactions__pills">';
+		foreach ( $terms as $t ) {
+			$url   = isset( $flat[ $t->slug ] ) ? home_url( $flat[ $t->slug ][2] ) : home_url( '/doctors/?department=' . $t->slug );
+			$html .= '<a class="nzm-pill" href="' . esc_url( $url ) . '">' . esc_html( $t->name ) . '</a>';
+		}
+		$html .= '</div>';
+	}
+	$html .= '<div class="nzm-docmeta__cta"><a class="nzm-btn" href="' . esc_url( NZM_WHATSAPP ) . '">Book an appointment</a><a class="nzm-btn nzm-btn--ghost" href="tel:+2348056339444">Call ' . NZM_HOTLINE . '</a></div></div>';
+	return $html;
+} );
+
 /* Small helper: current year */
 add_shortcode( 'nzm_year', function () { return gmdate( 'Y' ); } );
 

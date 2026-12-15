@@ -4,8 +4,16 @@
 <main class="wp-block-group"><!-- wp:template-part {"slug":"page-hero","tagName":"section"} /-->
 
 <!-- wp:group {"className":"nzm-section--tight","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
-<div class="wp-block-group nzm-section--tight" style="padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:shortcode -->
-[nzm_doctor_meta]
+<div class="wp-block-group nzm-section--tight" style="padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"className":"nzm-doclayout","style":{"spacing":{"blockGap":{"left":"clamp(1.75rem,4vw,3.5rem)","top":"1.75rem"}}}} -->
+<div class="wp-block-columns nzm-doclayout"><!-- wp:column {"width":"30%"} -->
+<div class="wp-block-column" style="flex-basis:30%"><!-- wp:shortcode -->
+[nzm_doctor_photo]
+<!-- /wp:shortcode --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"70%"} -->
+<div class="wp-block-column" style="flex-basis:70%"><!-- wp:shortcode -->
+[nzm_doctor_actions]
 <!-- /wp:shortcode -->
 
 <!-- wp:post-content {"className":"nzm-content","layout":{"type":"default"}} /-->
@@ -13,6 +21,8 @@
 <!-- wp:html -->
 <p style="margin-top:2.5rem"><a href="/doctors/">← All doctors</a></p>
 <!-- /wp:html --></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 

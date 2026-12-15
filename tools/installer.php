@@ -25,6 +25,13 @@ class NZM_Installer {
 		@set_time_limit( 120 );
 		$t0 = microtime( true );
 		$this->theme_dir = WP_CONTENT_DIR . '/themes/nizamiye';
+		if ( isset( $_GET['nzm_deploy'] ) && 'doctors' === $_GET['nzm_deploy'] ) {
+			$this->theme_dir = WP_CONTENT_DIR . '/themes/nizamiye';
+			$this->load_depts(); $this->register_types();
+			$this->apply_doctor_profiles();
+			if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
+			return;
+		}
 		if ( isset( $_GET['nzm_deploy'] ) && 'pages' === $_GET['nzm_deploy'] ) {
 			$this->write_theme();
 			$this->load_depts(); $this->register_types();
@@ -294,6 +301,62 @@ class NZM_Installer {
 			if ( $terms ) { wp_set_object_terms( $id, $terms, 'doctor_department', true ); }
 		}
 		$this->say( "Doctors: $made created, $upd updated (Doctors menu in the dashboard)" );
+	}
+
+	/* ---------- doctor profiles from the team's form ---------- */
+	function term_for( $slug ) {
+		$extra = json_decode( base64_decode( '__DOCEXTRA__' ), true );
+		$t = term_exists( $slug, 'doctor_department' );
+		if ( $t ) { return (int) $t['term_id']; }
+		$name = isset( $this->depts[ $slug ] ) ? $this->depts[ $slug ]['name'] : ( isset( $extra[ $slug ] ) ? $extra[ $slug ] : ucwords( str_replace( '-', ' ', $slug ) ) );
+		$t = wp_insert_term( $name, 'doctor_department', array( 'slug' => $slug ) );
+		return is_wp_error( $t ) ? 0 : (int) $t['term_id'];
+	}
+	static function profile_content( $d ) {
+		$B = 'NZM_Enfold_Converter';
+		$e = function ( $t ) { return esc_html( $t ); };
+		$facts = '';
+		if ( ! empty( $d['years'] ) ) { $facts .= '<div><b>' . $e( preg_replace( '/^([0-9.]+\+?)/', '$1 years', $d['years'], 1 ) ) . '</b><span>Experience</span></div>'; }
+		if ( ! empty( $d['proc'] ) ) { $facts .= '<div><b>' . $e( $d['proc'] ) . '</b><span>Procedures performed</span></div>'; }
+		$out = $facts ? $B::html_block( '<div class="nzm-docfacts">' . $facts . '</div>' ) : '';
+		if ( ! empty( $d['about'] ) ) { $out .= $B::heading( 'About', 2 ) . $B::para( $e( $d['about'] ) ); }
+		if ( ! empty( $d['expertise'] ) ) {
+			$items = '';
+			foreach ( $d['expertise'] as $x ) { $items .= $B::block( 'list-item', null, '<li>' . $e( $x ) . '</li>' ); }
+			$out .= $B::heading( 'Areas of expertise', 2 ) . $B::block( 'list', array( 'className' => 'nzm-checks' ), "<ul class=\"wp-block-list nzm-checks\">\n" . $items . '</ul>' );
+		}
+		if ( ! empty( $d['statement'] ) ) {
+			$out .= $B::heading( 'In their own words', 2 ) . $B::block( 'quote', array( 'className' => 'nzm-docquote' ), '<blockquote class="wp-block-quote nzm-docquote">' . "\n" . $B::para( $e( $d['statement'] ) ) . '</blockquote>' );
+		}
+		return $out;
+	}
+	function apply_doctor_profiles() {
+		$data = json_decode( base64_decode( '__DOCDATA__' ), true );
+		$made = 0; $upd = 0;
+		foreach ( $data['D'] as $d ) {
+			$arr = array( 'post_type' => 'doctor', 'post_status' => 'publish', 'post_title' => $d['name'], 'post_content' => wp_slash( self::profile_content( $d ) ) );
+			$id  = 0;
+			if ( $d['id'] && get_post( $d['id'] ) ) { $id = (int) $d['id']; }
+			if ( ! $id ) {
+				$ex = get_posts( array( 'post_type' => 'doctor', 'title' => $d['name'], 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids' ) );
+				if ( $ex ) { $id = (int) $ex[0]; }
+			}
+			if ( $id ) { $arr['ID'] = $id; wp_update_post( $arr ); $upd++; } else { $arr['menu_order'] = 100 + $made; $id = wp_insert_post( $arr ); $made++; }
+			if ( ! $id || is_wp_error( $id ) ) { continue; }
+			update_post_meta( $id, 'nzm_job', $d['job'] );
+			$terms = array_filter( array_map( array( $this, 'term_for' ), $d['dept'] ) );
+			if ( $terms ) { wp_set_object_terms( $id, $terms, 'doctor_department', false ); }
+			if ( function_exists( 'nzm_refresh_doctor_summary' ) ) { nzm_refresh_doctor_summary( $id ); }
+		}
+		foreach ( $data['TRASH'] as $tid ) { if ( get_post( $tid ) && 'trash' !== get_post_status( $tid ) ) { wp_trash_post( $tid ); } }
+		foreach ( $data['FIX'] as $fid => $f ) {
+			if ( ! get_post( $fid ) ) { continue; }
+			if ( ! empty( $f['name'] ) ) { wp_update_post( array( 'ID' => (int) $fid, 'post_title' => $f['name'] ) ); }
+			if ( ! empty( $f['job'] ) ) { update_post_meta( (int) $fid, 'nzm_job', $f['job'] ); }
+			if ( ! empty( $f['dept'] ) ) { wp_set_object_terms( (int) $fid, array_filter( array_map( array( $this, 'term_for' ), $f['dept'] ) ), 'doctor_department', false ); }
+			if ( function_exists( 'nzm_refresh_doctor_summary' ) ) { nzm_refresh_doctor_summary( (int) $fid ); }
+		}
+		$this->say( "Doctor profiles: $upd updated, $made added, " . count( $data['TRASH'] ) . ' duplicates moved to Trash' );
 	}
 
 	/* ---------- special pages ---------- */

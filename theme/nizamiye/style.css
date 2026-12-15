@@ -140,9 +140,10 @@ a { text-underline-offset: 3px; }
 .nzm-quick__item small { color: var(--nzm-muted); font-size: .88rem; line-height: 1.45; display: block; }
 @media (max-width: 960px) { .nzm-quick__grid { grid-template-columns: 1fr 1fr; } .nzm-quick__item:nth-child(2) { border-right: 0; } .nzm-quick__item:nth-child(-n+2) { border-bottom: 1px solid var(--nzm-line); } }
 @media (max-width: 600px) {
-	/* phones: one set of actions only – the hero shows the message, the tiles below carry the actions */
-	.nzm-hero .wp-block-buttons { display: none !important; }
-	.nzm-hero { min-height: 0 !important; padding-top: 3.5rem !important; padding-bottom: 5rem !important; }
+	.nzm-hero { min-height: 0 !important; padding-top: 3rem !important; padding-bottom: 5rem !important; }
+	.nzm-hero .wp-block-buttons { gap: .6rem !important; }
+	.nzm-hero .wp-block-button__link { padding: .75rem 1.2rem !important; font-size: .95rem !important; }
+	.nzm-hero__badges { display: none; }
 	.nzm-quick { margin-top: -40px !important; }
 	.nzm-quick__item { flex-direction: column; gap: .55rem; padding: 1rem; }
 	.nzm-quick__icon { flex: 0 0 auto; width: 42px; height: 42px; }

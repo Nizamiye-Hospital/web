@@ -25,6 +25,15 @@ class NZM_Installer {
 		@set_time_limit( 120 );
 		$t0 = microtime( true );
 		$this->theme_dir = WP_CONTENT_DIR . '/themes/nizamiye';
+		if ( isset( $_GET['nzm_deploy'] ) && 'pages' === $_GET['nzm_deploy'] ) {
+			$this->write_theme();
+			$this->load_depts(); $this->register_types();
+			$nav = get_posts( array( 'post_type' => 'wp_navigation', 'name' => 'nzm-primary', 'post_status' => 'any', 'numberposts' => 1 ) );
+			if ( $nav ) { $this->patch_header( $nav[0]->ID ); }
+			$this->special_pages( $this->cf7_shortcode() );
+			if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
+			return;
+		}
 		if ( isset( $_GET['nzm_deploy'] ) && 'theme' === $_GET['nzm_deploy'] ) {
 			$this->write_theme();
 			$nav = get_posts( array( 'post_type' => 'wp_navigation', 'name' => 'nzm-primary', 'post_status' => 'any', 'numberposts' => 1 ) );
@@ -361,11 +370,12 @@ function nzm_home_markup( $reviews = '' ) {
 	$up  = '/wp-content/uploads/';
 	$hero = $up . '2026/04/nizamiye.avif';
 	$ic   = 'nzm_icon';
+	$maps  = 'https://www.google.com/maps/search/?api=1&amp;query=Nizamiye%20Hospital%20Life%20Camp%20Abuja';
 	$quick = '<div class="nzm-quick__grid">'
-		. '<a class="nzm-quick__item" href="' . $wa . '"><span class="nzm-quick__icon">' . $ic( 'calendar' ) . '</span><span><strong>Book an appointment</strong><small>Message our patient team on WhatsApp</small></span></a>'
-		. '<a class="nzm-quick__item" href="/doctors/"><span class="nzm-quick__icon">' . $ic( 'doctor' ) . '</span><span><strong>Find a doctor</strong><small>Search specialists by name or department</small></span></a>'
 		. '<a class="nzm-quick__item nzm-quick__item--em" href="tel:+2348056339444"><span class="nzm-quick__icon">' . $ic( 'phone' ) . '</span><span><strong>Emergency 24/7</strong><small>+234 805 633 9444</small></span></a>'
-		. '<a class="nzm-quick__item" href="/checkup/"><span class="nzm-quick__icon">' . $ic( 'clipboard' ) . '</span><span><strong>Check-up packages</strong><small>Preventive health screening</small></span></a>'
+		. '<a class="nzm-quick__item" href="' . $maps . '"><span class="nzm-quick__icon">' . $ic( 'pin' ) . '</span><span><strong>Get directions</strong><small>Sector S, Life Camp, Abuja</small></span></a>'
+		. '<a class="nzm-quick__item" href="/telemedicine/"><span class="nzm-quick__icon">' . $ic( 'video' ) . '</span><span><strong>Online consultation</strong><small>See a specialist by video</small></span></a>'
+		. '<a class="nzm-quick__item" href="/nizamiye-international/"><span class="nzm-quick__icon">' . $ic( 'globe' ) . '</span><span><strong>International patients</strong><small>Travel and treatment support</small></span></a>'
 		. '</div>';
 
 	$card = function ( $icon, $title, $text, $link = '' ) use ( $ic ) {
@@ -552,10 +562,8 @@ function nzm_home_markup( $reviews = '' ) {
 <!-- /wp:group -->
 
 <!-- wp:html -->
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem"><?php
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem"><?php
 	echo $card( 'clipboard', 'Check-up packages', 'Preventive screening packages that find problems early, when they are easiest to treat.', array( 'View packages', '/checkup/' ) );
-	echo $card( 'video', 'Telemedicine', 'Consult a specialist online from home, work or abroad.', array( 'Start online', '/telemedicine/' ) );
-	echo $card( 'globe', 'International patients', 'Travel, accommodation and translation support for patients from abroad.', array( 'Learn more', '/nizamiye-international/' ) );
 	echo $card( 'bed', 'Rooms & suites', 'Comfortable private rooms and suites for a calm, restful stay.', array( 'See rooms', '/rooms-and-suits/' ) );
 	echo $card( 'syringe', 'Vaccination', 'Vaccines for babies, children, adults and travellers.', array( 'Vaccination', '/vaccination/' ) );
 	echo $card( 'clock', 'Visiting hours', 'Plan your visit to family and friends staying with us.', array( 'Visiting hours', '/visiting-hours/' ) );

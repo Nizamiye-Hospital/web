@@ -91,7 +91,8 @@ function nzm_inline_js() {
     hint.hidden=true;if(q===last)return;last=q;
     if(ctrl&&ctrl.abort)ctrl.abort();ctrl=window.AbortController?new AbortController():null;
     list.innerHTML='<li class="nzm-search__empty">Searching…</li>';
-    fetch(cfg.api+'?per_page=12&search='+encodeURIComponent(q)+'&_fields=id,title,url,subtype',ctrl?{signal:ctrl.signal}:{})
+    var sq=q.split(/\s+/).map(function(w){return w.length>6?w.slice(0,w.length-3):w;}).join(' ');
+    fetch(cfg.api+'?per_page=14&search='+encodeURIComponent(sq)+'&_fields=id,title,url,subtype',ctrl?{signal:ctrl.signal}:{})
       .then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(function(d){if(q===input.value.trim())render(d,q);})
       .catch(function(e){if(e&&e.name==='AbortError')return;list.innerHTML='<li class="nzm-search__empty">Press Enter to search.</li>';});

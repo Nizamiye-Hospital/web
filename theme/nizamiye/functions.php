@@ -114,7 +114,7 @@ add_action( 'wp_footer', function () {
 	echo '<form class="nzm-search__form" role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get">';
 	echo '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 	echo '<input type="search" name="s" autocomplete="off" placeholder="Search doctors, departments, services…" aria-label="Search the website">';
-	echo '<button type="button" class="nzm-search__close" data-nzm-search-close aria-label="Close search">Esc</button></form>';
+	echo '<button type="button" class="nzm-search__close" data-nzm-search-close aria-label="Close search">Close</button></form>';
 	echo '<div class="nzm-search__hint"><p>Popular</p><ul>';
 	foreach ( $links as $l => $u ) { echo '<li><a href="' . esc_url( home_url( $u ) ) . '">' . esc_html( $l ) . '</a></li>'; }
 	echo '</ul></div><ul class="nzm-search__results" aria-live="polite"></ul></div></div>';

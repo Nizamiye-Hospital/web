@@ -261,6 +261,26 @@ add_action( 'save_post_doctor', function ( $post_id ) {
 	if ( isset( $_POST['nzm_job'] ) ) { update_post_meta( $post_id, 'nzm_job', sanitize_text_field( wp_unslash( $_POST['nzm_job'] ) ) ); }
 } );
 
+/* Keep a short summary (specialty + department) in each doctor's excerpt so site search finds doctors by specialty */
+function nzm_doctor_summary( $id ) {
+	$terms = get_the_terms( $id, 'doctor_department' );
+	$parts = array_filter( array( get_post_meta( $id, 'nzm_job', true ), ( $terms && ! is_wp_error( $terms ) ) ? implode( ', ', wp_list_pluck( $terms, 'name' ) ) : '' ) );
+	return implode( ' – ', $parts );
+}
+function nzm_refresh_doctor_summary( $id ) {
+	$sum = nzm_doctor_summary( $id );
+	if ( get_post_field( 'post_excerpt', $id ) !== $sum ) {
+		remove_action( 'save_post_doctor', 'nzm_doctor_summary_on_save', 30 );
+		wp_update_post( array( 'ID' => $id, 'post_excerpt' => $sum ) );
+		add_action( 'save_post_doctor', 'nzm_doctor_summary_on_save', 30 );
+	}
+}
+function nzm_doctor_summary_on_save( $id ) {
+	if ( wp_is_post_revision( $id ) || wp_is_post_autosave( $id ) ) { return; }
+	nzm_refresh_doctor_summary( $id );
+}
+add_action( 'save_post_doctor', 'nzm_doctor_summary_on_save', 30 );
+
 function nzm_doctor_photo( $id, $size = 'nzm-doctor' ) {
 	$url = get_post_meta( $id, 'nzm_photo', true );
 	if ( $url && ! has_post_thumbnail( $id ) ) {

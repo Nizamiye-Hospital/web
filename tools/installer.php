@@ -38,6 +38,9 @@ class NZM_Installer {
 			$this->write_theme();
 			$nav = get_posts( array( 'post_type' => 'wp_navigation', 'name' => 'nzm-primary', 'post_status' => 'any', 'numberposts' => 1 ) );
 			if ( $nav ) { $this->patch_header( $nav[0]->ID ); }
+			if ( function_exists( 'nzm_refresh_doctor_summary' ) ) {
+				foreach ( get_posts( array( 'post_type' => 'doctor', 'numberposts' => -1, 'post_status' => 'any', 'fields' => 'ids' ) ) as $did ) { nzm_refresh_doctor_summary( $did ); }
+			}
 			if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }
 			return;
 		}

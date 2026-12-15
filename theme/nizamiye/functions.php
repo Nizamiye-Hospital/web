@@ -118,7 +118,7 @@ add_action( 'wp_footer', function () {
 	echo '<div class="nzm-search__hint"><p>Popular</p><ul>';
 	foreach ( $links as $l => $u ) { echo '<li><a href="' . esc_url( home_url( $u ) ) . '">' . esc_html( $l ) . '</a></li>'; }
 	echo '</ul></div><ul class="nzm-search__results" aria-live="polite"></ul></div></div>';
-}, 20 );
+}, 5 );
 
 /* Search results: include doctors and pages, newest posts last */
 add_action( 'pre_get_posts', function ( $q ) {

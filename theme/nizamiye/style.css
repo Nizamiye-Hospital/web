@@ -655,3 +655,12 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 	.nzm-cardgrid--two, .nzm-checks--grid, .nzm-rooms, .nzm-hours, .nzm-tiles { grid-template-columns: 1fr !important; }
 	.nzm-warn { flex-direction: column; }
 }
+/* Contact page */
+.nzm-contactcard--main h2 { margin: 0 0 .3rem !important; font-size: clamp(1.5rem, 2.8vw, 2rem) !important; }
+.nzm-contactcard--main .nzm-muted { margin-bottom: 1.4rem !important; }
+.nzm-map.alignwide { margin-top: clamp(2rem, 5vw, 3rem) !important; }
+.nzm-branches { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; }
+.nzm-branch div { display: flex; flex-direction: column; gap: .25rem; }
+.nzm-branch small a { color: var(--nzm-blue); font-weight: 600; text-decoration: none; }
+.nzm-branch .nzm-card__link { margin-top: .6rem; font-size: .92rem; }
+.nzm-branch:hover { transform: none; }

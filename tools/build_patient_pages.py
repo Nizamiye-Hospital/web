@@ -209,6 +209,32 @@ contact = '<div class="nzm-contactcard"><h3>Nizamiye Hospital</h3><p class="nzm-
 pages['feedback'] = intro('Give us your feedback', 'Your comments help us improve', 'Share a compliment, complaint or suggestion with the Nizamiye Group of Hospitals. We read every message.') + \
  '<!-- wp:columns {"align":"wide","className":"nzm-feedback","style":{"spacing":{"blockGap":{"left":"clamp(1.5rem,4vw,3rem)"}}}} -->\n<div class="wp-block-columns alignwide nzm-feedback"><!-- wp:column {"width":"58%","className":"nzm-feedback__form"} -->\n<div class="wp-block-column nzm-feedback__form" style="flex-basis:58%"><!-- wp:shortcode -->\n[contact-form-7 id="0b3e7be" title="Contact form 1"]\n<!-- /wp:shortcode --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {"width":"42%"} -->\n<div class="wp-block-column" style="flex-basis:42%">' + html(contact) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n'
 
+# ---------- Contact ----------
+I['clock'] = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+I['globe'] = '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'
+main_list = ''.join([
+  cinfo('pin', 'Address', '<a href="%s">Plot 113, Sector S, Cadastral Zone, Life Camp, Abuja, Nigeria</a>' % MAPS),
+  cinfo('phone', 'Phone', '<a href="tel:+2348166666023">+234 816 666 6023</a><br><a href="tel:+2348056339444">+234 805 633 9444</a> (24/7 emergency)'),
+  cinfo('chat', 'WhatsApp', '<a href="%s">Chat with us on WhatsApp</a>' % WA),
+  cinfo('mail', 'Email', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>'),
+  cinfo('clock', 'Opening hours', 'Emergency, pharmacy and admissions: 24 hours, 7 days a week<br>Outpatient clinics: Monday–Friday 9 am–5 pm, Saturday 9 am–2 pm')])
+def branch(img, name, country, lines, site=None):
+    im = '<span class="nzm-fac__media"><img src="/wp-content/uploads/%s" alt="%s" loading="lazy"><em>%s</em></span>' % (img, name, country)
+    body = '<div><strong>%s</strong>%s%s</div>' % (name, ''.join('<small>%s</small>' % l for l in lines), ('<a class="nzm-card__link" href="%s">Visit website →</a>' % site) if site else '')
+    return '<div class="nzm-fac nzm-branch">%s%s</div>' % (im, body)
+branches = ''.join([
+  branch('2026/12/nizamiye-exclusive-clinics-asokoro-1600-1024x575.webp', 'Nizamiye Exclusive Clinics', 'Nigeria', ['129 Yakubu Gowon Crescent, Asokoro, Abuja', '<a href="tel:+2348131475461">+234 813 147 5461</a>'], 'https://asokoro.nizamiye.ng/'),
+  branch('2025/10/main_beauty-1000x430-1.avif', 'Nizamiye Beauty Clinic', 'Nigeria', ['129 Yakubu Gowon Crescent, Asokoro, Abuja', '<a href="tel:+2349123333376">+234 912 333 3376</a>'], 'https://beauty.nizamiye.ng/'),
+  branch('2026/12/andersons-hospital-port-harcourt-1600-1024x737.webp', 'Anderson’s Hospital', 'Nigeria', ['3-5 Amaji Street, New GRA, Port Harcourt', '<a href="tel:+2348131821516">+234 813 182 1516</a>'], 'https://andersonshospital.com/'),
+  branch('2026/12/nile-international-hospital-1600-1024x765.webp', 'Nile International Hospital', 'Uganda', ['Scott Road, Plot 2-16, Walukuba, Jinja', '<a href="tel:+256706202590">+256 706 202 590</a> · <a href="mailto:info@nih.co.ug">info@nih.co.ug</a>'], 'https://nih.co.ug/'),
+  branch('2026/12/afya-international-hospital-1600-1024x815.webp', 'AFYA International Hospital', 'Kenya', ['Malindi, Kenya'])])
+pages['contact'] = '<!-- wp:columns {"align":"wide","className":"nzm-contactmain","style":{"spacing":{"blockGap":{"left":"clamp(1.5rem,4vw,3rem)"}}}} -->\n<div class="wp-block-columns alignwide nzm-contactmain"><!-- wp:column {"width":"44%"} -->\n<div class="wp-block-column" style="flex-basis:44%">' + \
+  html('<div class="nzm-contactcard nzm-contactcard--main"><p class="nzm-tag">Main point of contact</p><h2>Nizamiye Hospital, Abuja</h2><p class="nzm-muted">Call, message or visit us – our team will gladly help with appointments, questions and directions for any of our hospitals and clinics.</p><ul class="nzm-contact-list">%s</ul><p class="nzm-social-row"><a href="https://www.instagram.com/nizamiye_hospital/">Instagram</a><a href="https://www.facebook.com/NizamiyeHospital">Facebook</a><a href="https://www.youtube.com/@nizamiyehospital">YouTube</a><a href="https://www.linkedin.com/company/nizamiyehospital">LinkedIn</a><a href="https://x.com/NizamiyeHospitl">X (Twitter)</a></p></div>' % main_list) + \
+  '</div>\n<!-- /wp:column -->\n\n<!-- wp:column {"width":"56%","className":"nzm-feedback__form"} -->\n<div class="wp-block-column nzm-feedback__form" style="flex-basis:56%"><!-- wp:heading {"level":3} -->\n<h3 class="wp-block-heading">Send us a message</h3>\n<!-- /wp:heading -->\n\n<!-- wp:shortcode -->\n[contact-form-7 id="0b3e7be" title="Contact form 1"]\n<!-- /wp:shortcode --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n\n' + \
+  html('<div class="nzm-map alignwide"><iframe loading="lazy" title="Map to Nizamiye Hospital, Life Camp, Abuja" src="https://maps.google.com/maps?q=Nizamiye%20Hospital%2C%20Life%20Camp%2C%20Abuja&amp;z=15&amp;output=embed" allowfullscreen></iframe></div>') + \
+  head('Our hospitals and clinics', 'Contact a branch directly – or call the main hospital and we will connect you') + \
+  html('<div class="nzm-facs nzm-branches alignwide">%s</div>' % branches)
+
 for slug, c in pages.items():
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built', len(pages), 'pages')

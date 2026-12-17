@@ -34,7 +34,7 @@ about = html('''
 <p class="nzm-eyebrow">Since 2013 · Abuja</p>
 <h2>Abuja Nizamiye Hospital</h2>
 <p class="nzm-lead">A symbol of excellence in healthcare, bringing world-class medical services to your doorstep.</p>
-<p>Nizamiye Hospital was established in 2013 in the heart of Abuja, Nigeria, and is registered and licensed by the FCT Health and Human Services (FCTHMB). With specialists in more than 20 branches of medicine, we combine global expertise with local practice – from diagnosis to treatment.</p>
+<p>Nizamiye Hospital was established in 2013 in the heart of Abuja, Nigeria, and is registered and licensed under the FCTHMB. With specialists in more than 20 branches of medicine, we combine global expertise with local practice – from diagnosis to treatment.</p>
 </div>
 </div>''') + html('''
 <div class="nzm-stats alignwide"><div class="nzm-stat"><b>2013</b><span>Caring for Abuja since</span></div><div class="nzm-stat"><b>20+</b><span>Branches of medicine</span></div><div class="nzm-stat"><b>450</b><span>Medical and non-medical staff</span></div><div class="nzm-stat"><b>89,000</b><span>Consultations and counting</span></div></div>''') + \

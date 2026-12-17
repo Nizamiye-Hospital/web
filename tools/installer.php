@@ -149,7 +149,7 @@ class NZM_Installer {
 	}
 	function build_navigation() {
 		$about = '';
-		foreach ( array( 'About Us' => '/about-us/', 'Why Nizamiye' => '/why-nizamiye-hospital/', 'From the Medical Director' => '/from-the-medical-director/', 'Mission & Vision' => '/mission-vision/', 'Quality Policy' => '/our-quality-policy/', 'Nizamiye Cares' => '/nizamiye-cares/', 'Community Health' => '/community-health/', 'Partners' => '/partners/', 'Press' => '/about-us-2/' ) as $l => $u ) {
+		foreach ( array( 'About Us' => '/about-us/', 'Why Nizamiye' => '/why-nizamiye-hospital/', 'From the Medical Director' => '/from-the-medical-director/', 'Mission & Vision' => '/mission-vision/', 'Quality Policy' => '/our-quality-policy/', 'Community Health' => '/community-health/', 'Partners' => '/partners/', 'Press' => '/about-us-2/' ) as $l => $u ) {
 			if ( $this->page_by_url( $u ) ) { $about .= $this->nl( $l, $u ); }
 		}
 		$depts  = $this->nl( 'All Departments', '/all-departments/' );

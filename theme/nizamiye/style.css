@@ -576,3 +576,7 @@ a.nzm-partner:hover { box-shadow: 0 8px 24px rgba(17,31,69,.08); transform: tran
 .nzm-ch__aside { position: sticky; top: 110px; align-self: flex-start; background: #fff; border: 1px solid var(--nzm-line); border-radius: var(--nzm-radius); padding: 1.4rem !important; }
 .nzm-ch__aside h3 { margin-top: 0 !important; }
 @media (max-width: 781px) { .nzm-minigrid { grid-template-columns: 1fr; } .nzm-ch__aside { position: static; } .nzm-apply { flex-direction: column; } }
+/* Group facilities: country label on photo */
+.nzm-fac__media { position: relative; display: block; }
+.nzm-fac__media em { position: absolute; top: 12px; left: 12px; font-style: normal; font-size: .78rem; font-weight: 700; letter-spacing: .04em; background: rgba(255,255,255,.92); color: var(--nzm-blue); padding: .3rem .7rem; border-radius: 999px; }
+div.nzm-fac:hover { transform: none; box-shadow: none; }

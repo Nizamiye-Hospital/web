@@ -1,0 +1,343 @@
+{
+ "$schema": "https://schemas.wp.org/trunk/theme.json",
+ "version": 3,
+ "settings": {
+  "appearanceTools": true,
+  "useRootPaddingAwareAlignments": true,
+  "layout": {
+   "contentSize": "780px",
+   "wideSize": "1200px"
+  },
+  "color": {
+   "defaultPalette": false,
+   "defaultGradients": false,
+   "palette": [
+    {
+     "slug": "blue",
+     "color": "#1A4D9C",
+     "name": "Anderson Blue"
+    },
+    {
+     "slug": "blue-dark",
+     "color": "#123A78",
+     "name": "Deep Blue"
+    },
+    {
+     "slug": "navy",
+     "color": "#142A4F",
+     "name": "Night"
+    },
+    {
+     "slug": "accent",
+     "color": "#E8795E",
+     "name": "Warm Coral"
+    },
+    {
+     "slug": "sky",
+     "color": "#EAF1FA",
+     "name": "Soft Blue"
+    },
+    {
+     "slug": "sky-2",
+     "color": "#FBF7F1",
+     "name": "Warm White"
+    },
+    {
+     "slug": "sand",
+     "color": "#F4EADC",
+     "name": "Sand"
+    },
+    {
+     "slug": "line",
+     "color": "#E9DFD1",
+     "name": "Line"
+    },
+    {
+     "slug": "ink",
+     "color": "#22304A",
+     "name": "Ink"
+    },
+    {
+     "slug": "muted",
+     "color": "#5F6A7D",
+     "name": "Muted"
+    },
+    {
+     "slug": "white",
+     "color": "#FFFFFF",
+     "name": "White"
+    }
+   ],
+   "gradients": [
+    {
+     "slug": "hero",
+     "gradient": "linear-gradient(180deg,#FBF7F1 0%,#FFFFFF 100%)",
+     "name": "Hero"
+    },
+    {
+     "slug": "deep",
+     "gradient": "linear-gradient(135deg,#142A4F 0%,#1A4D9C 85%)",
+     "name": "Deep"
+    }
+   ]
+  },
+  "typography": {
+   "defaultFontSizes": false,
+   "fluid": true,
+   "fontFamilies": [
+    {
+     "slug": "body",
+     "name": "Nunito Sans",
+     "fontFamily": "\"Nunito Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    {
+     "slug": "heading",
+     "name": "Fraunces",
+     "fontFamily": "Fraunces, Georgia, \"Times New Roman\", serif"
+    }
+   ],
+   "fontSizes": [
+    {
+     "slug": "small",
+     "size": "0.875rem",
+     "name": "Small"
+    },
+    {
+     "slug": "medium",
+     "size": "1.0625rem",
+     "name": "Medium"
+    },
+    {
+     "slug": "large",
+     "size": "1.25rem",
+     "name": "Large",
+     "fluid": {
+      "min": "1.125rem",
+      "max": "1.25rem"
+     }
+    },
+    {
+     "slug": "x-large",
+     "size": "1.75rem",
+     "name": "Extra Large",
+     "fluid": {
+      "min": "1.4rem",
+      "max": "1.75rem"
+     }
+    },
+    {
+     "slug": "xx-large",
+     "size": "2.75rem",
+     "name": "Huge",
+     "fluid": {
+      "min": "2rem",
+      "max": "2.75rem"
+     }
+    },
+    {
+     "slug": "display",
+     "size": "3.6rem",
+     "name": "Display",
+     "fluid": {
+      "min": "2.3rem",
+      "max": "3.6rem"
+     }
+    }
+   ]
+  },
+  "spacing": {
+   "units": [
+    "px",
+    "rem",
+    "%",
+    "vw"
+   ],
+   "spacingSizes": [
+    {
+     "slug": "20",
+     "size": "0.5rem",
+     "name": "XS"
+    },
+    {
+     "slug": "30",
+     "size": "1rem",
+     "name": "S"
+    },
+    {
+     "slug": "40",
+     "size": "1.5rem",
+     "name": "M"
+    },
+    {
+     "slug": "50",
+     "size": "clamp(2rem,4vw,3rem)",
+     "name": "L"
+    },
+    {
+     "slug": "60",
+     "size": "clamp(3rem,7vw,6rem)",
+     "name": "XL"
+    }
+   ]
+  },
+  "custom": {
+   "radius": "28px",
+   "shadow": "0 20px 50px -28px rgba(60,40,20,.28)"
+  }
+ },
+ "styles": {
+  "color": {
+   "background": "var(--wp--preset--color--sky-2)",
+   "text": "var(--wp--preset--color--ink)"
+  },
+  "typography": {
+   "fontFamily": "var(--wp--preset--font-family--body)",
+   "fontSize": "var(--wp--preset--font-size--medium)",
+   "lineHeight": "1.65"
+  },
+  "spacing": {
+   "padding": {
+    "left": "clamp(18px,4vw,32px)",
+    "right": "clamp(18px,4vw,32px)",
+    "top": "0",
+    "bottom": "0"
+   },
+   "blockGap": "1.25rem"
+  },
+  "elements": {
+   "link": {
+    "color": {
+     "text": "var(--wp--preset--color--blue)"
+    },
+    ":hover": {
+     "color": {
+      "text": "var(--wp--preset--color--blue-dark)"
+     }
+    }
+   },
+   "heading": {
+    "typography": {
+     "fontFamily": "var(--wp--preset--font-family--heading)",
+     "fontWeight": "600",
+     "lineHeight": "1.15",
+     "letterSpacing": "-0.01em"
+    },
+    "color": {
+     "text": "var(--wp--preset--color--navy)"
+    }
+   },
+   "h1": {
+    "typography": {
+     "fontSize": "var(--wp--preset--font-size--display)"
+    }
+   },
+   "h2": {
+    "typography": {
+     "fontSize": "var(--wp--preset--font-size--xx-large)"
+    }
+   },
+   "h3": {
+    "typography": {
+     "fontSize": "var(--wp--preset--font-size--x-large)"
+    }
+   },
+   "h4": {
+    "typography": {
+     "fontSize": "var(--wp--preset--font-size--large)"
+    }
+   },
+   "button": {
+    "color": {
+     "background": "var(--wp--preset--color--accent)",
+     "text": "#ffffff"
+    },
+    "border": {
+     "radius": "999px"
+    },
+    "spacing": {
+     "padding": {
+      "top": "0.85rem",
+      "bottom": "0.85rem",
+      "left": "1.6rem",
+      "right": "1.6rem"
+     }
+    },
+    "typography": {
+     "fontWeight": "600",
+     "fontSize": "1rem"
+    },
+    ":hover": {
+     "color": {
+      "background": "#D4634A",
+      "text": "#ffffff"
+     }
+    }
+   }
+  },
+  "blocks": {
+   "core/separator": {
+    "color": {
+     "text": "var(--wp--preset--color--line)"
+    }
+   },
+   "core/quote": {
+    "border": {
+     "left": {
+      "color": "var(--wp--preset--color--blue)",
+      "width": "4px"
+     }
+    },
+    "spacing": {
+     "padding": {
+      "left": "1.25rem"
+     }
+    }
+   }
+  }
+ },
+ "templateParts": [
+  {
+   "name": "header",
+   "title": "Header",
+   "area": "header"
+  },
+  {
+   "name": "footer",
+   "title": "Footer",
+   "area": "footer"
+  },
+  {
+   "name": "page-hero",
+   "title": "Page Hero",
+   "area": "uncategorized"
+  },
+  {
+   "name": "department-sidebar",
+   "title": "Department Sidebar",
+   "area": "uncategorized"
+  }
+ ],
+ "customTemplates": [
+  {
+   "name": "department",
+   "title": "Department Page",
+   "postTypes": [
+    "page"
+   ]
+  },
+  {
+   "name": "doctors",
+   "title": "Doctors Directory",
+   "postTypes": [
+    "page"
+   ]
+  },
+  {
+   "name": "full-width",
+   "title": "Full Width (no title)",
+   "postTypes": [
+    "page"
+   ]
+  }
+ ]
+}

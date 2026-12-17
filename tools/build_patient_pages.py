@@ -1,0 +1,214 @@
+# Designed content for the Patients & Visitors pages. Output: data/pages/<slug>.html
+import os, importlib.util
+spec = importlib.util.spec_from_file_location('bp', os.path.join(os.path.dirname(__file__), 'build_pages.py'))
+src = open(spec.origin).read().split('\nfor slug, c in (')[0]   # reuse helpers without writing the About pages again
+ns = {'__file__': spec.origin}; exec(src, ns)
+html, h2, p, ic, card, cta, I, WA, OUT = (ns[k] for k in ('html','h2','p','ic','card','cta','I','WA','OUT'))
+I.update({
+ 'plane':'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ 'car':'<path d="M5 17h14M5 17a2 2 0 1 1-4 0v-5l2-5h18l2 5v5a2 2 0 1 1-4 0M5 17a2 2 0 0 0 4 0m6 0a2 2 0 0 0 4 0"/>',
+ 'bed':'<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+ 'video':'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4z"/>',
+ 'refresh':'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+ 'file':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+ 'calendar':'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ 'compass':'<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+ 'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ 'scale':'<path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0zM8 21h8"/>',
+ 'help':'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+ 'flask':'<path d="M9 2h6M10 2v7L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20L14 9V2"/><path d="M7 15h10"/>',
+ 'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ 'alert':'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+ 'mail':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ 'pin':'<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+})
+def svg(n): return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % I[n]
+def intro(title, sub, lead): return html('<div class="nzm-intro alignwide"><h2>%s</h2><p class="nzm-subhead">%s</p><p class="nzm-lead">%s</p></div>' % (title, sub, lead))
+def head(title, sub=''): return h2(title, 'nzm-center') + (p(sub, 'nzm-subhead nzm-center') if sub else '')
+def grid(cards, n=3): return html('<div class="nzm-cardgrid%s alignwide">%s</div>' % (' nzm-cardgrid--4' if n == 4 else (' nzm-cardgrid--two' if n == 2 else ''), ''.join(cards)))
+def checks(items, cls=''): return '<ul class="nzm-checks %s">%s</ul>' % (cls, ''.join('<li>%s</li>' % i for i in items))
+def mcta(title, text, btn, href, second=None):
+    b2 = '<a class="nzm-btn nzm-btn--ghost-light" href="%s">%s</a>' % (second[1], second[0]) if second else ''
+    return html('<div class="nzm-cta alignwide"><h2>%s</h2><p>%s</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">%s</a>%s</p></div>' % (title, text, href, btn, b2))
+pages = {}
+
+# ---------- Check-up packages ----------
+rows = """Consultation (OPD)|1|1|1|1|1
+HBsAg rapid test|1|1|1|1|1
+HCV rapid test|1|1|1|1|1
+HIV rapid test|1|1|1|1|1
+Malaria (rapid, thick smear)|1|1|1|1|1
+Urinalysis|1|1|1|1|1
+Sedimentation (ESR)|1|1|1|1|1
+Full blood count|1|1|1|1|1
+TSH|1|1|1|1|1
+Fasting blood glucose|1|1|1|1|1
+Urea|1|1|1|1|1
+Creatinine|1|1|1|1|1
+ALT|1|1|1|1|1
+AST|1|1|1|1|1
+Total cholesterol|1|1|1|1|1
+Triglyceride|1|1|1|1|1
+LDL cholesterol|1|1|1|1|1
+HDL cholesterol|1|1|1|1|1
+Calcium|1|1|1|1|1
+Free T4|1|1|1|1|1
+Vitamin D|1|1|1|1|1
+Potassium|1|1|1|1|1
+Abdominopelvic ultrasound|1|1|1|1|1
+Chest X-ray|1|1|1|1|1
+ECG|1|1|1|1|1
+Sodium|0|1|1|1|1
+Uric acid|0|1|1|1|1
+Stool occult blood|0|1|1|1|1
+Total PSA|0|0|0|1|1
+Pap smear|0|1|1|0|0
+Bilateral mammography|0|1|1|0|0
+Ferritin|0|0|1|0|1
+Insulin|0|0|1|0|1
+HbA1c|0|0|1|0|1
+CEA|0|0|1|0|1
+Total protein|0|0|1|0|1
+Albumin|0|0|1|0|1
+Phosphorus|0|0|1|0|1
+Transthoracic echocardiography|0|0|1|0|1
+Dietitian consultation|0|0|1|0|1
+Dental consultation|0|0|1|0|1
+Breast ultrasound|0|0|1|0|0
+CA 15-3|0|0|1|0|0"""
+cols = ['Comprehensive', 'Comprehensive 40+ Male', 'Comprehensive 40+ Female', 'Exclusive Male', 'Exclusive Female']
+tick = '<span class="nzm-yes" aria-label="Included">%s</span>' % svg('alert').replace(I['alert'], '<path d="M5 12l5 5L20 7"/>')
+no = '<span class="nzm-no" aria-label="Not included">–</span>'
+trs = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (r.split('|')[0], ''.join('<td>%s</td>' % (tick if x == '1' else no) for x in r.split('|')[1:])) for r in rows.split('\n'))
+table = '<div class="nzm-table alignwide"><table><thead><tr><th scope="col">Test</th>%s</tr></thead><tbody>%s</tbody></table></div>' % (''.join('<th scope="col">%s</th>' % c for c in cols), trs)
+pages['checkup'] = intro('Why have a check-up?', 'Early detection means more successful treatment',
+  'Regular check-ups identify risk factors, detect disease early and catch complications of chronic illness before they progress. Medical counselling during a check-up can also help change habits such as smoking, alcohol use and an unhealthy diet.') + \
+ html('<blockquote class="nzm-highlight alignwide"><p>The sooner a disease is noticed, the higher the success rate of treatment. Protect your health with a check-up once or twice a year, as your doctor advises.</p></blockquote>') + \
+ head('Check-up packages', 'Compare what each package includes') + html(table) + \
+ head('Before your check-up', 'A little preparation gives faster, more reliable results') + \
+ html('<div class="nzm-prep alignwide">%s</div>' % checks(['Fast for at least 6 hours.', 'Bring your previous medical documents.', 'Avoid vigorous sport and alcohol for at least 24 hours.', 'Stop non-prescribed vitamins or supplements at least 48 hours before.', 'If you take any medication, bring it with you.', 'Tell your doctor if there is any chance you may be pregnant.', 'Women are advised not to have a check-up during their period.'], 'nzm-checks--grid')) + \
+ mcta('Book your check-up', 'Check-ups can be done on the day you visit. Message us to plan yours.', 'Book a Check-up', WA, ('Find a Doctor', '/doctors/'))
+
+# ---------- Telemedicine ----------
+pages['telemedicine'] = intro('Nizamiye Telemedicine', 'Expert care from the comfort of your home',
+  'Our telemedicine service lets you consult our specialist physicians remotely – convenient, efficient access to our medical expertise wherever you are, including for international patients.') + \
+ grid([card('video', 'Initial consultations', 'Speak to a specialist by video before you travel or visit.'),
+       card('refresh', 'Follow-up appointments', 'Keep up with your care after treatment without an extra journey.'),
+       card('file', 'Second opinions', 'Get an expert view on a diagnosis or treatment plan.')]) + \
+ mcta('Book a telemedicine consultation', 'Your health and well-being are our top priorities – we are here to support you every step of the way.', 'Book for Telemedicine', WA, ('International Patients', '/nizamiye-international/'))
+
+# ---------- International patients ----------
+pages['nizamiye-international'] = intro('International Department', 'Exceptional care for patients from around the globe',
+  'Our team of multilingual professionals makes your experience seamless and comfortable, with personal care and support throughout your medical journey.') + \
+ grid([card('video', 'Telemedicine', 'Consult our physicians remotely for initial consultations, follow-ups or second opinions.</p><p><a class="nzm-card__link" href="/telemedicine/">About telemedicine →</a>'),
+       card('car', 'Transportation', 'We help with all transport needs, including airport transfers and local travel, so you arrive safely and can focus on your health.'),
+       card('bed', 'Accommodation', 'Help with accommodation for every preference and budget – partner hotels and on-campus lodging.</p><p><a class="nzm-card__link" href="/accommodation/">About accommodation →</a>')]) + \
+ html('<div class="nzm-band nzm-band--box alignwide nzm-center"><h2>Choose Nizamiye Hospital</h2><p class="nzm-promise">Experience the excellence and compassion that set us apart. Your health and well-being are our top priorities.</p></div>') + \
+ mcta('Contact the International Department', 'Tell us about your plans and we will help you arrange your visit.', 'Contact Int’l Department', WA, ('Find a Doctor', '/doctors/'))
+
+# ---------- Rooms & Suites ----------
+U = '/wp-content/uploads/2025/05/'
+def room(img, title, text, tags):
+    return '<article class="nzm-room"><img src="%s%s.jpg" alt="%s at Nizamiye Hospital" loading="lazy" width="1024" height="683"><div><h3>%s</h3><p>%s</p><p class="nzm-room__tags">%s</p></div></article>' % (U, img, title, title, text, ''.join('<span>%s</span>' % t for t in tags))
+B, AC, W, WC = 'Hospital bed', '24/7 air conditioning', 'Wardrobe', 'Private bathroom'
+rooms_p = [room('SmallBedSingleRoom', 'Small Bed Single Room', 'A cosy, well-equipped room for a comfortable stay.', ['Adjustable bed', AC, W, WC]),
+  room('SingleBigRoom', 'Big Bed Single Room', 'Designed for comfort and privacy, with an advanced hospital bed.', ['Advanced bed', AC, W, WC]),
+  room('DoubleBedRoom', 'Double Room', 'Two patients with equal comfort and privacy, each bed with its own controls.', ['2 beds', AC, 'Shared wardrobe', WC]),
+  room('VIPRoom', 'VIP Room', 'Enhanced privacy and luxury for a premium stay.', [B, AC, 'Spacious wardrobe', WC]),
+  room('KingRoom', 'King Room', 'Our most exclusive, spacious room for utmost privacy and care.', ['State-of-the-art bed', AC, 'Expansive wardrobe', 'Premium bathroom'])]
+rooms_e = [room('AngioRoom', 'Angio Room', 'Equipped with the medical technology for angiography procedures.', [B, AC]),
+  room('EmergencyRoom', 'Emergency Room', 'Ready for immediate medical attention, focused on urgent treatment.', [B, AC]),
+  room('EmergencyVIP', 'Emergency VIP Room', 'Immediate and private medical attention.', [B, AC]),
+  room('LaborRoom', 'Delivery Room', 'Private, hygienic and fully equipped for labour and childbirth, with an adjustable delivery bed, vital monitoring and emergency equipment.', ['Delivery bed', 'Monitoring', AC]),
+  room('ChemoteraphyRoom', 'Chemotherapy Room', 'A calm, supportive space for cancer treatment, monitored by trained oncology staff.', ['Recliner or bed', 'Infusion systems', AC]),
+  room('RecoveryRoom', 'Recovery Room', 'A quiet, comfortable space for recovery after surgery.', ['Adjustable bed', AC])]
+rooms_i = [room('NeoICU-2', 'Baby ICU', 'Neonatal intensive care with beds designed for babies.', ['Neonatal bed', AC]),
+  room('NeoICU', 'Baby Incubator ICU', 'Advanced incubator systems for an optimal neonatal care environment.', ['Incubators', AC]),
+  room('AdultICU-1', 'Adult ICU', 'Fully equipped for critical, life-saving care.', ['Critical-care bed', AC]),
+  room('KVCIcu', 'KVC ICU (Cardiovascular)', 'For patients recovering from heart-related procedures.', ['Specialised bed', AC]),
+  room('HDU-2', 'High Dependency Unit', 'An elevated level of care for critically ill patients.', ['Advanced bed', AC]),
+  room('IsolationICU', 'Isolation ICU', 'Intensive care with systems that maintain isolation protocols.', ['Isolation systems', AC])]
+def roomgrid(r): return html('<div class="nzm-rooms alignwide">%s</div>' % ''.join(r))
+pages['rooms-and-suits'] = intro('Rooms & Suites', 'Thoughtfully designed for every patient’s needs',
+  'From premium King and VIP rooms to specialised intensive care, emergency and recovery units, every space is designed for exceptional care, comfort, professionalism and compassion at every stage of treatment.') + \
+ head('Patient rooms', 'Comfort and privacy during your stay') + roomgrid(rooms_p) + \
+ head('Emergency and procedure rooms', 'Equipped for immediate and specialised treatment') + roomgrid(rooms_e) + \
+ head('Intensive care', 'Critical care for babies and adults') + roomgrid(rooms_i) + \
+ mcta('Plan your stay', 'Ask us about room availability for your admission.', 'Contact Us', WA, ('Visiting Hours', '/visiting-hours/'))
+
+# ---------- Accommodation ----------
+pages['accommodation'] = intro('Accommodation', 'A comfortable stay, close to your care',
+  'We help with accommodation to suit different preferences and budgets, so your medical journey is as stress-free as possible.') + \
+ grid([card('bed', 'Partner hotels', 'We work with local hotels to find a comfortable, convenient place to stay.'),
+       card('pin', 'On-campus lodging', 'On-campus options keep you close to the hospital during treatment.'),
+       card('heart', 'Every budget', 'Tell us your needs and we will help you choose what suits you.')]) + \
+ mcta('Need help with accommodation?', 'Contact us and our team will help you arrange your stay.', 'Contact Us', WA, ('International Patients', '/nizamiye-international/'))
+
+# ---------- Visiting hours ----------
+pages['visiting-hours'] = intro('Visiting hours', 'Plan your visit to a patient', 'Please visit within these hours so patients can rest and receive care.') + \
+ html('<div class="nzm-hours alignwide"><div class="nzm-hours__card"><span class="nzm-ico">%s</span><h3>Wards</h3><p class="nzm-hours__time">4:00 pm – 7:00 pm</p></div><div class="nzm-hours__card nzm-hours__card--dark"><span class="nzm-ico nzm-ico--dark">%s</span><h3>ICU</h3><p class="nzm-hours__time">3:00 pm – 5:00 pm</p></div></div>' % (svg('bed'), svg('heart'))) + \
+ mcta('Questions about your visit?', 'Call us or send a message and we will be happy to help.', 'Contact Us', WA, ('Get directions', '/contact/'))
+
+# ---------- Patient rights ----------
+pages['patients-right'] = intro('Patient rights', 'Your rights and responsibilities as our patient',
+  'We are here to advise you on staying healthy and to help you recover if you become ill. We work together best when we know what to expect from each other.') + \
+ html('<div class="nzm-cardgrid nzm-cardgrid--two alignwide">%s%s</div>' % (
+   '<div class="nzm-card">%s<h3>Good quality healthcare and fair treatment</h3>%s</div>' % (ic('shield'), checks(['You have the right to expect good quality healthcare.', 'You have the right to be treated with respect for your beliefs, privacy and dignity.'])),
+   '<div class="nzm-card">%s<h3>Access to your medical records</h3>%s</div>' % (ic('file'), checks(['You must be told about your health without having to ask.', 'You have the right to refuse a medical report.', 'You can ask for an interpreter if a healthcare professional does not speak your language, or you cannot be understood because of a speech or sensory disorder.', 'You can examine your own medical records and ask for a correction if something is wrong.'])))) + \
+ head('Your right to understand', 'You have the right to know and understand') + \
+ html('<div class="nzm-prep alignwide">%s</div>' % checks(['Our assessment of your medical problem', 'What tests are being done and why', 'The risks of any test or procedure', 'Alternatives to procedures and their risks', 'Whether any procedure is experimental or part of research', 'The recommended treatment, its side effects and risks', 'The prospects for resolving your problem', 'The charges for your care and what they mean', 'Our payment policies'], 'nzm-checks--grid')) + \
+ html('<div class="nzm-band nzm-band--box alignwide"><div class="nzm-center"><h2>Remember</h2><p class="nzm-promise">Being a good healthcare consumer does not mean being a silent partner.</p></div><div class="nzm-tiles"><div><b>Ask</b><span>when you have questions</span></div><div><b>Speak up</b><span>when you have problems</span></div><div><b>Share</b><span>your appreciation when you like what happens</span></div></div></div>') + \
+ mcta('Share a complaint, compliment or suggestion', 'If you feel your rights have not been respected, let us know.', 'Give Feedback', '/feedback/')
+
+# ---------- Patient liaisons ----------
+pages['patient-liaisons-hostess'] = intro('Patient Liaisons / Hostess', 'A warm welcome from the moment you arrive',
+  'Our dedicated team greets you with a friendly smile and makes sure you feel welcome and comfortable throughout your visit.') + \
+ html('<div class="nzm-cardgrid nzm-cardgrid--two alignwide">%s</div>' % ''.join([
+   card('flask', 'Test and analysis results', 'Our system tracks all test and analysis results, so you receive the information you need promptly and accurately.'),
+   card('calendar', 'Appointment scheduling', 'We make booking as convenient as possible, minimising waiting times and ensuring timely access to our services.'),
+   card('compass', 'Guidance around the hospital', 'Our staff help you find your way around our facilities and reach the services you need.'),
+   card('phone', 'Communication between departments', 'We coordinate between departments so your healthcare needs are addressed promptly and completely.')])) + \
+ mcta('We are here to help', 'Speak to our team before or during your visit.', 'Contact Us', WA, ('Visiting Hours', '/visiting-hours/'))
+
+# ---------- Vaccination ----------
+pages['vaccination'] = intro('Vaccinations', 'International certificate of vaccination and travel health',
+  'Important information about the international vaccination certificate, protection against malaria and staying healthy when you travel.') + \
+ html('<div class="nzm-cardgrid nzm-cardgrid--two alignwide">%s%s</div>' % (
+   '<div class="nzm-card">%s<h3>Requirements for validity</h3>%s</div>' % (ic('shield'), checks(['Valid only if the vaccine or prophylaxis is approved by the World Health Organization.', 'Must be signed by the supervising clinician – a medical practitioner or other authorised health worker – and bear the administering centre’s official stamp. The stamp does not replace the signature.', 'Any amendment, erasure or incomplete part may make it invalid.', 'Valid until the date indicated for the particular vaccination or prophylaxis.', 'Must be completed in English or French, and may also be completed in another language on the same document.'])),
+   '<div class="nzm-card">%s<h3>Information for travellers</h3><p>Travellers often meet diseases that are rare or absent at home. Ask your doctor or health department how to protect yourself before you go.</p><p>Besides yellow fever vaccination, which some countries require for entry, protection may be advisable against malaria, polio, infectious hepatitis, diphtheria, tetanus and typhoid fever. Also consider unusual climates, mental strain, poor hygiene, insects and animals, and injuries.</p><p>Tell your doctor about any travel in the previous twelve months if you fall ill after returning.</p></div>' % ic('plane'))) + \
+ html('<div class="nzm-note alignwide"><h3>Yellow fever</h3><p>Under the International Health Regulations (2005), yellow fever is the only disease for which proof of vaccination or prophylaxis may be required for entry to a country. When giving this vaccine, the clinician must write “Yellow Fever” in the space provided on the certificate. The same certificate will be used if the Regulations are amended or the World Health Organization designates another disease.</p></div>') + \
+ html('<div class="nzm-warn alignwide"><span class="nzm-ico">%s</span><div><h3>Protection against malaria</h3><p>Malaria is serious and sometimes fatal, and remains common in many tropical and subtropical countries. There is no vaccine, but you can protect yourself from mosquito bites with nets and repellents, and antimalarial tablets may help. Ask your doctor or a specialised institution for advice, or see the latest WHO booklet “International Travel and Health”.</p><p><strong>No method gives complete protection.</strong> Suspect falciparum malaria if you develop a fever from one week after first possible exposure up to three months (rarely later) after the last. Seek medical attention immediately and tell your doctor you have been in a malaria area.</p></div></div>' % svg('alert')) + \
+ head('Information for physicians') + \
+ html('<div class="nzm-prep alignwide">%s</div>' % checks(['Record vaccination dates as day, month (in letters), year – for example, 1 January 2018.', 'If vaccination is medically contraindicated, give the traveller a written opinion for health authorities to consider.', 'Country certificate requirements are published by WHO in “International Travel and Health”; designated yellow fever centres are listed by local or national health offices.', 'Always consider that your patient may have a travel-associated illness.'])) + \
+ mcta('Planning to travel?', 'Speak to our doctors about the vaccinations and protection you need.', 'Contact Us', WA)
+
+# ---------- FAQ ----------
+def q(question, answer): return '<details class="nzm-faq__item"><summary>%s</summary><div>%s</div></details>' % (question, answer)
+pills = lambda xs: '<p class="nzm-langs">%s</p>' % ''.join('<span class="nzm-pill">%s</span>' % x for x in xs)
+faq = [
+ q('Which insurance do you accept?', '<h4>International insurance</h4>' + pills(['BUPA', 'Allianz', 'Cigna', 'Henner', 'Aetna', 'Healix', 'NextCare Health', 'DavidShield', 'Eurocentre', 'MSH']) + '<h4>Local insurance</h4>' + pills(['United Health Care', 'Liberty Blue / Total Health Trust (GE, Ericsson and Elite staff only)', 'Precious Healthcare'])),
+ q('Where is the hospital located?', '<p>Plot 113, Sector S, Cadastral Zone, Life Camp, Abuja, Nigeria.</p>'),
+ q('How can I contact you?', '<p>Call or text <a href="tel:+2348056339444">0805 633 9444</a>, or visit <a href="https://nizamiye.ng/">nizamiye.ng</a>.</p>'),
+ q('What is your antenatal and delivery rate?', '<p>Our antenatal and delivery rate at Nizamiye Hospital stands at 99%.</p>'),
+ q('Can I do a check-up test today?', '<p>Yes – you can do a check-up test on the day you visit the hospital. <a href="/checkup/">See our check-up packages</a>.</p>'),
+ q('Can I book an appointment?', '<p>We don’t have an appointment system yet, but you can see a doctor on the day you visit. We have two or more doctors in every department, so waiting times are short.</p>'),
+ q('Are doctors available on Sundays?', '<ul><li>Working days: Monday to Saturday. Emergency doctors and staff work 24/7.</li><li>Weekdays: 9 am – 5 pm.</li><li>Saturdays: 9 am – 2 pm.</li></ul>'),
+]
+pages['faq'] = intro('Frequently asked questions', 'Quick answers about visiting Nizamiye Hospital', 'Tap a question to see the answer.') + \
+ html('<div class="nzm-faq alignwide">%s</div>' % ''.join(faq)) + \
+ mcta('Have more questions?', 'Our support team is here to help. Reach us on WhatsApp, Instagram or Facebook.', 'Message Us', WA, ('Instagram', 'https://www.instagram.com/nizamiye_hospital/'))
+
+# ---------- Feedback ----------
+def cinfo(icon, label, value): return '<li><span class="nzm-ico">%s</span><span><strong>%s</strong>%s</span></li>' % (svg(icon), label, value)
+MAPS = 'https://www.google.com/maps/dir//Nizamiye+Hospital+394W%2BMQ4+Cadastral+Zone,+Life+Camp+Abuja+900108,+Federal+Capital+Territory/@9.0594898,7.3907354,14z'
+contact = '<div class="nzm-contactcard"><h3>Nizamiye Hospital</h3><p class="nzm-muted">Main hospital, Abuja, Nigeria</p><ul class="nzm-contact-list">%s</ul><p class="nzm-social-row"><a href="https://www.instagram.com/nizamiye_hospital/">Instagram</a><a href="https://www.facebook.com/NizamiyeHospital">Facebook</a><a href="https://www.youtube.com/@nizamiyehospital">YouTube</a><a href="https://www.linkedin.com/company/nizamiyehospital">LinkedIn</a><a href="https://x.com/NizamiyeHospitl">X (Twitter)</a></p></div>' % ''.join([
+  cinfo('pin', 'Address', '<a href="%s">Sector S, Cadastral Zone, Life Camp, Abuja</a>' % MAPS),
+  cinfo('phone', 'Phone', '<a href="tel:+2348166666023">+234 816 666 6023</a><br><a href="tel:+2348056339444">+234 805 633 9444</a>'),
+  cinfo('chat', 'WhatsApp', '<a href="https://api.whatsapp.com/send?phone=2349097734350&amp;text=Customer%20Feedback%20from%20Web">+234 909 773 4350</a>'),
+  cinfo('mail', 'Email', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>')])
+pages['feedback'] = intro('Give us your feedback', 'Your comments help us improve', 'Share a compliment, complaint or suggestion with the Nizamiye Group of Hospitals. We read every message.') + \
+ '<!-- wp:columns {"align":"wide","className":"nzm-feedback","style":{"spacing":{"blockGap":{"left":"clamp(1.5rem,4vw,3rem)"}}}} -->\n<div class="wp-block-columns alignwide nzm-feedback"><!-- wp:column {"width":"58%","className":"nzm-feedback__form"} -->\n<div class="wp-block-column nzm-feedback__form" style="flex-basis:58%"><!-- wp:shortcode -->\n[contact-form-7 id="0b3e7be" title="Contact form 1"]\n<!-- /wp:shortcode --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {"width":"42%"} -->\n<div class="wp-block-column" style="flex-basis:42%">' + html(contact) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n'
+
+for slug, c in pages.items():
+    open(os.path.join(OUT, slug + '.html'), 'w').write(c)
+print('built', len(pages), 'pages')

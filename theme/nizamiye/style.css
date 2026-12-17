@@ -554,3 +554,4 @@ a.nzm-partner:hover { box-shadow: 0 8px 24px rgba(17,31,69,.08); transform: tran
 .nzm-mv__statement { color: #fff !important; font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.35; font-weight: 600; margin: .25rem 0 0; position: relative; z-index: 1; }
 .nzm-band h2 { color: #fff !important; }
 .nzm-promise { color: #DCE6FA !important; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.45; max-width: 760px; margin: .5rem auto 0 !important; position: relative; }
+.nzm-content .nzm-cta h2, .nzm-content .nzm-mv__card--dark h2, .nzm-content .nzm-band h2, .nzm-content .nzm-who h2 { color: #fff !important; }

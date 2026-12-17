@@ -168,7 +168,6 @@ class NZM_Installer {
 			. $this->sub( 'Departments', '/all-departments/', $depts )
 			. $this->nl( 'Doctors', '/doctors/' )
 			. $this->sub( 'Patients & Visitors', '/checkup/', $pat )
-			. $this->nl( 'Stay Healthy', '/stay-healthy/' )
 			. $this->nl( 'Contact', '/contact/' );
 		$existing = get_posts( array( 'post_type' => 'wp_navigation', 'name' => 'nzm-primary', 'post_status' => 'any', 'numberposts' => 1 ) );
 		$arr      = array( 'post_type' => 'wp_navigation', 'post_title' => 'Main menu', 'post_name' => 'nzm-primary', 'post_status' => 'publish', 'post_content' => wp_slash( $content ) );

@@ -447,3 +447,13 @@ html.nzm-search-on { overflow: hidden; }
 .nzm-docactions__pills { margin-bottom: .25rem; }
 .nzm-docactions .nzm-docmeta__cta { margin-top: .75rem; }
 @media (max-width: 781px) { .nzm-doclayout .nzm-docmeta__photo { position: static; max-width: 260px; } }
+
+/* Compact article list (Community Health sidebar) */
+.nzm-compact-posts { list-style: none; padding: 0; margin: 0; }
+.nzm-compact-posts li { display: flow-root; padding: 12px 0; border-bottom: 1px solid var(--nzm-line); margin: 0; }
+.nzm-compact-posts li:last-child { border-bottom: 0; }
+.nzm-compact-posts .wp-block-latest-posts__featured-image.alignleft { margin: 2px 12px 4px 0; }
+.nzm-compact-posts .wp-block-latest-posts__featured-image img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
+.nzm-compact-posts .wp-block-latest-posts__post-title { font-weight: 600; line-height: 1.3; text-decoration: none; }
+.nzm-compact-posts .wp-block-latest-posts__post-date { font-size: .8rem; color: var(--nzm-muted, #6b7280); }
+.nzm-compact-posts .wp-block-latest-posts__post-excerpt { font-size: .9rem; margin: 4px 0 0; }

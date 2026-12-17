@@ -94,6 +94,42 @@ md = html('''
 <div class="nzm-signoff"><p>Wishing you a healthy and fulfilling life ahead.</p><strong>Medical Director</strong><span>Nizamiye Hospital, Abuja</span></div>
 </div>''' % (ic('heart'), ic('shield'), ic('users'))) + cta('We are here for you', 'Book an appointment or find a specialist today.')
 
-for slug, c in (('about-us', about), ('why-nizamiye-hospital', why), ('from-the-medical-director', md)):
+I['target'] = '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'
+I['eye'] = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+I['grid'] = '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
+I['pin'] = '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+def linkcard(icon, title, text, links):
+    a = ''.join('<a class="nzm-card__link" href="%s">%s →</a>' % (u, t) for t, u in links)
+    return '<div class="nzm-card">%s<h3>%s</h3><p>%s</p><p class="nzm-card__links">%s</p></div>' % (ic(icon), title, text, a)
+def svg(n): return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % I[n]
+
+mv = html("""
+<div class="nzm-mv alignwide">
+<div class="nzm-mv__card"><span class="nzm-ico">%s</span><p class="nzm-eyebrow">Our mission</p><h2>A trailblazer in exceptional care for all</h2><p>From inception, our founders had a goal beyond best practice in medicine – built on a team of highly experienced people and outstanding services. This drives our mission to be a trailblazer in providing exceptional care for all.</p></div>
+<div class="nzm-mv__card nzm-mv__card--dark"><span class="nzm-ico nzm-ico--dark">%s</span><p class="nzm-eyebrow">Our vision</p><h2>To be a household name in healthcare from the heart of Africa.</h2></div>
+</div>""" % (svg('target'), svg('eye'))) + \
+ '<!-- wp:paragraph {"className":"nzm-eyebrow nzm-center"} -->\n<p class="nzm-eyebrow nzm-center">Get to know us</p>\n<!-- /wp:paragraph -->\n\n' + h2('Nizamiye Hospital at a glance', 'nzm-center') + html('<div class="nzm-cardgrid alignwide">%s%s%s</div>' % (
+  linkcard('heart','About us','A premier healthcare institution with a highly experienced team and state-of-the-art facilities, delivering top-quality care and innovative solutions from the heart of Africa.',[('About Nizamiye','/about-us/')]),
+  linkcard('grid','Departments','Specialists in more than 20 branches of medicine – surgical, internal and specialised units – with care tailored to your needs.',[('All departments','/all-departments/')]),
+  linkcard('pin','We are expanding','Our new branches in Asokoro, Abuja: Asokoro Exclusive Clinics for personalised, premium healthcare, and Nizamiye Beauty for advanced aesthetic treatments.',[('Nizamiye Asokoro','https://asokoro.nizamiye.ng/'),('Nizamiye Beauty','https://beauty.nizamiye.ng/')]))) + \
+ cta('Exceptional care, for everyone', 'Book an appointment or find the right specialist for you.')
+
+principles = [
+ ('Full compliance','We comply fully with all state regulations, laws and healthcare standards, meeting every legal and professional requirement.'),
+ ('Service over profit','Our management philosophy puts service before financial interest, with patient well-being at the centre of every decision.'),
+ ('Respect and dignity','We respect the rights, dignity and individuality of every patient, caring with compassion and empathy so each patient feels valued.'),
+ ('Care as requested and needed','We provide care as requested and needed, with transparency, responsiveness and patient involvement in care decisions.'),
+ ('Modern, reliable medicine','We deliver reliable, high-quality medical services using modern, advanced technology and evidence-based practice.'),
+ ('Discharging the illness, not the patient','We focus on complete and effective treatment rather than premature discharge.'),
+ ('Continuous training','We invest in the training and development of our medical and support staff, promoting teamwork, professionalism and excellence.'),
+ ('Ethics and improvement','Every hospital activity is guided by ethical values, continuous improvement and the ongoing enhancement of healthcare quality.'),
+]
+qp = html("""
+<div class="nzm-intro alignwide"><p class="nzm-eyebrow">Our commitment</p><h2>Safe, ethical, high-quality healthcare</h2><p class="nzm-lead">We are committed to healthcare services that meet both regulatory standards and patient expectations. Our Quality Policy is guided by eight principles.</p></div>""") + \
+ html('<div class="nzm-principles alignwide">%s</div>' % ''.join('<div class="nzm-principle"><span class="nzm-principle__no">%02d</span><div><h3>%s</h3><p>%s</p></div></div>' % (i+1, t, d) for i, (t, d) in enumerate(principles))) + \
+ html("""<div class="nzm-band nzm-band--box alignwide nzm-center"><p class="nzm-eyebrow">Our promise</p><h2>Building trust, improving outcomes and raising the standard of healthcare in Nigeria.</h2></div>""") + \
+ cta('Quality you can trust', 'Book an appointment or find the right specialist for you.')
+
+for slug, c in (('about-us', about), ('why-nizamiye-hospital', why), ('from-the-medical-director', md), ('mission-vision', mv), ('our-quality-policy', qp)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built 3 pages')

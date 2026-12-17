@@ -523,3 +523,25 @@ a.nzm-partner:hover { box-shadow: 0 8px 24px rgba(17,31,69,.08); transform: tran
 	.nzm-split, .nzm-band__grid { grid-template-columns: 1fr; }
 	.nzm-cardgrid, .nzm-cardgrid--2, .nzm-questions__grid { grid-template-columns: 1fr; }
 }
+/* Mission & Vision */
+.nzm-mv { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; }
+.nzm-mv__card { background: var(--nzm-sky-2); border: 1px solid var(--nzm-line); border-radius: var(--nzm-radius); padding: clamp(1.75rem, 4vw, 2.75rem); }
+.nzm-mv__card .nzm-eyebrow { margin-top: 1.25rem !important; }
+.nzm-mv__card h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: -0.02em; margin: 0 0 .75rem; line-height: 1.25; }
+.nzm-mv__card p { color: var(--nzm-muted); }
+.nzm-mv__card--dark { background: linear-gradient(140deg, var(--nzm-navy) 0%, var(--nzm-blue-dark) 100%); border: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.nzm-mv__card--dark::after { content: ""; position: absolute; right: -90px; bottom: -90px; width: 280px; height: 280px; border-radius: 50%; border: 46px solid rgba(255,255,255,.06); }
+.nzm-mv__card--dark h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.nzm-mv__card--dark .nzm-eyebrow { color: #9FD3F2 !important; }
+.nzm-card__links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: 1rem !important; }
+.nzm-card__link { font-weight: 600; text-decoration: none; color: var(--nzm-blue); }
+.nzm-card__link:hover { text-decoration: underline; }
+/* Quality Policy */
+.nzm-principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.nzm-principle { display: flex; gap: 1.1rem; align-items: flex-start; background: #fff; border: 1px solid var(--nzm-line); border-radius: var(--nzm-radius-sm); padding: 1.4rem; transition: box-shadow .2s, border-color .2s; }
+.nzm-principle:hover { box-shadow: var(--nzm-shadow-sm); border-color: #c5d3ee; }
+.nzm-principle__no { flex: 0 0 48px; height: 48px; border-radius: 14px; background: var(--nzm-sky); color: var(--nzm-blue); font-weight: 800; display: grid; place-items: center; font-size: 1.05rem; }
+.nzm-principle h3 { font-size: 1.08rem !important; margin: .2rem 0 .35rem !important; }
+.nzm-principle p { margin: 0; color: var(--nzm-muted); font-size: .96rem; }
+.nzm-band--box.nzm-center h2 { max-width: 760px; margin: 0 auto; font-size: clamp(1.3rem, 2.6vw, 1.85rem); line-height: 1.35; position: relative; }
+@media (max-width: 781px) { .nzm-mv, .nzm-principles { grid-template-columns: 1fr; } }

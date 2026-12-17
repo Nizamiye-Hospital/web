@@ -31,7 +31,7 @@ D = [
  dict(id=7793, name="Dr. Hussein Haruna", dept=["internal-medicine","nephrology"], job="Senior Consultant Nephrologist", years="24",
       statement="Do your best."),
  dict(id=None, name="Dr. Alberto Antonio Rondon Barzaga", dept=["plastic-surgery"], job="Consultant Plastic Surgeon", years="7",
-      expertise=["Kidney transplantation (renal insufficiency)"],
+      expertise=["Trauma surgery","Digestive and hernia surgery","Proctologic surgery","Oncologic surgery","Vascular surgery","Organ retrieval and kidney transplant surgery (2019–2022, Santiago de Cuba)"],
       statement="The learning process never ends. Knowledge is the most valuable treasure."),
  dict(id=None, name="Dr. Balla Zara Musa", dept=["radiology"], job="Consultant Radiologist", years="4",
       expertise=["Diagnostic medical sonography (ultrasound)"],

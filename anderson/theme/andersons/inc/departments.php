@@ -27,7 +27,7 @@ return array(
 	'Units & Diagnostics' => array(
 		array( 'emergency-services', 'Emergency', '/emergency-services/', $u . 'and-emergency-entrance.webp', 'Emergency care and ambulance, 24/7.' ),
 		array( 'cath-lab-2', 'Angiography (Cath Lab)', '/cath-lab-2/', $u . 'and-angio-suite.webp', 'Heart and vessel imaging and treatment.' ),
-		array( 'radiology', 'Radiology', '/radiology/', '', 'Imaging and diagnostic radiology.' ),
+		array( 'radiology', 'Radiology', '/units/radiology/', '', 'Imaging and diagnostic radiology.' ),
 		array( 'labor-delivery-rooms', 'Labour & Delivery Rooms', '/labor-delivery-rooms/', $u . 'and-delivery-room-2.webp', 'Comfortable, safe childbirth.' ),
 		array( 'laboratory', 'Laboratory', '/laboratory/', '', 'Accurate laboratory testing.' ),
 		array( 'operating-theatres', 'Operating Theatres', '/operating-theatres/', '', 'Modern operating theatres.' ),

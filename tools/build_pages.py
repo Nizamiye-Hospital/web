@@ -31,14 +31,14 @@ about = html('''
 <div class="nzm-split alignwide">
 <figure class="nzm-split__img"><img src="/wp-content/uploads/2023/07/Building-2.jpg" alt="Nizamiye Hospital building in Abuja" loading="lazy"></figure>
 <div class="nzm-split__text">
-<p class="nzm-eyebrow">Since 2013 · Abuja</p>
+<p class="nzm-tag">Since 2013 · Abuja</p>
 <h2>Abuja Nizamiye Hospital</h2>
 <p class="nzm-lead">A symbol of excellence in healthcare, bringing world-class medical services to your doorstep.</p>
 <p>Nizamiye Hospital was established in 2013 in the heart of Abuja, Nigeria, and is registered and licensed under the FCTHMB. With specialists in more than 20 branches of medicine, we combine global expertise with local practice – from diagnosis to treatment.</p>
 </div>
 </div>''') + html('''
 <div class="nzm-stats alignwide"><div class="nzm-stat"><b>2013</b><span>Caring for Abuja since</span></div><div class="nzm-stat"><b>20+</b><span>Branches of medicine</span></div><div class="nzm-stat"><b>450</b><span>Medical and non-medical staff</span></div><div class="nzm-stat"><b>89,000</b><span>Consultations and counting</span></div></div>''') + \
- '<!-- wp:paragraph {"className":"nzm-eyebrow nzm-center"} -->\n<p class="nzm-eyebrow nzm-center">What you can expect</p>\n<!-- /wp:paragraph -->\n\n' + h2('Care you can count on', 'nzm-center') + html('''
+ h2('What you can expect', 'nzm-center') + p('Care you can count on, every day of the year.', 'nzm-subhead nzm-center') + html('''
 <div class="nzm-cardgrid alignwide">%s%s%s</div>''' % (
   card('users','A dedicated team','Our team of 450 skilled professionals is dedicated to your well-being, with unmatched care from diagnosis to treatment.'),
   card('clock','Open 24/7, 365 days','Our services are available around the clock, every day of the year – so you get the care you need, exactly when you need it.'),
@@ -48,8 +48,8 @@ about = html('''
 
 why = html('''
 <div class="nzm-intro alignwide">
-<p class="nzm-eyebrow">Why choose us</p>
-<h2>A world-class standard in healthcare for Nigerians</h2>
+<h2>Why choose us</h2>
+<p class="nzm-subhead">A world-class standard in healthcare for Nigerians</p>
 <p class="nzm-lead">Supported by a humanitarian organisation that places <strong>service over profit</strong>, Nizamiye Hospital is equipped with modern diagnostic technology and staffed by highly trained resident doctors and experienced consultant specialists.</p>
 </div>''') + html('''
 <div class="nzm-stats alignwide"><div class="nzm-stat"><b>2013</b><span>In continuous operation since</span></div><div class="nzm-stat"><b>5</b><span>Storeys, purpose-built</span></div><div class="nzm-stat"><b>12,000 m²</b><span>Of hospital facilities</span></div><div class="nzm-stat"><b>24/7</b><span>Care system</span></div></div>''') + \
@@ -74,7 +74,7 @@ why = html('''
 
 md = html('''
 <div class="nzm-letter">
-<p class="nzm-eyebrow">A message to our patients</p>
+<h2>A message to our patients</h2>
 <p class="nzm-letter__lead">Despite our best efforts to protect our health, sudden illness can still disrupt our lives. Daily routines are interrupted, families become worried, and the distress of disease begins.</p>
 <p>While some illnesses are temporary, others can be severe, long-term or even life-threatening. In moments like these, we often face challenges we cannot manage alone. The need for <strong>medical care</strong>, <strong>emotional reassurance</strong>, <strong>spiritual strength</strong> and <strong>practical support</strong> becomes essential – and many of these needs are met by the healthcare providers whom patients trust with their lives.</p>
 </div>''') + html('''
@@ -105,10 +105,10 @@ def svg(n): return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % I[n]
 
 mv = html("""
 <div class="nzm-mv alignwide">
-<div class="nzm-mv__card"><span class="nzm-ico">%s</span><p class="nzm-eyebrow">Our mission</p><h2>A trailblazer in exceptional care for all</h2><p>From inception, our founders had a goal beyond best practice in medicine – built on a team of highly experienced people and outstanding services. This drives our mission to be a trailblazer in providing exceptional care for all.</p></div>
-<div class="nzm-mv__card nzm-mv__card--dark"><span class="nzm-ico nzm-ico--dark">%s</span><p class="nzm-eyebrow">Our vision</p><h2>To be a household name in healthcare from the heart of Africa.</h2></div>
+<div class="nzm-mv__card"><span class="nzm-ico">%s</span><h2>Our mission</h2><p class="nzm-subhead">A trailblazer in exceptional care for all</p><p>From inception, our founders had a goal beyond best practice in medicine – built on a team of highly experienced people and outstanding services. This drives our mission to be a trailblazer in providing exceptional care for all.</p></div>
+<div class="nzm-mv__card nzm-mv__card--dark"><span class="nzm-ico nzm-ico--dark">%s</span><h2>Our vision</h2><p class="nzm-mv__statement">To be a household name in healthcare from the heart of Africa.</p></div>
 </div>""" % (svg('target'), svg('eye'))) + \
- '<!-- wp:paragraph {"className":"nzm-eyebrow nzm-center"} -->\n<p class="nzm-eyebrow nzm-center">Get to know us</p>\n<!-- /wp:paragraph -->\n\n' + h2('Nizamiye Hospital at a glance', 'nzm-center') + html('<div class="nzm-cardgrid alignwide">%s%s%s</div>' % (
+ h2('Get to know us', 'nzm-center') + p('Nizamiye Hospital at a glance', 'nzm-subhead nzm-center') + html('<div class="nzm-cardgrid alignwide">%s%s%s</div>' % (
   linkcard('heart','About us','A premier healthcare institution with a highly experienced team and state-of-the-art facilities, delivering top-quality care and innovative solutions from the heart of Africa.',[('About Nizamiye','/about-us/')]),
   linkcard('grid','Departments','Specialists in more than 20 branches of medicine – surgical, internal and specialised units – with care tailored to your needs.',[('All departments','/all-departments/')]),
   linkcard('pin','We are expanding','Our new branches in Asokoro, Abuja: Asokoro Exclusive Clinics for personalised, premium healthcare, and Nizamiye Beauty for advanced aesthetic treatments.',[('Nizamiye Asokoro','https://asokoro.nizamiye.ng/'),('Nizamiye Beauty','https://beauty.nizamiye.ng/')]))) + \
@@ -125,11 +125,11 @@ principles = [
  ('Ethics and improvement','Every hospital activity is guided by ethical values, continuous improvement and the ongoing enhancement of healthcare quality.'),
 ]
 qp = html("""
-<div class="nzm-intro alignwide"><p class="nzm-eyebrow">Our commitment</p><h2>Safe, ethical, high-quality healthcare</h2><p class="nzm-lead">We are committed to healthcare services that meet both regulatory standards and patient expectations. Our Quality Policy is guided by eight principles.</p></div>""") + \
+<div class="nzm-intro alignwide"><h2>Our commitment</h2><p class="nzm-subhead">Safe, ethical, high-quality healthcare</p><p class="nzm-lead">We are committed to healthcare services that meet both regulatory standards and patient expectations. Our Quality Policy is guided by eight principles.</p></div>""") + h2('Our policy', 'nzm-center') + p('Eight principles guide every part of our care.', 'nzm-subhead nzm-center') + \
  html('<div class="nzm-principles alignwide">%s</div>' % ''.join('<div class="nzm-principle"><span class="nzm-principle__no">%02d</span><div><h3>%s</h3><p>%s</p></div></div>' % (i+1, t, d) for i, (t, d) in enumerate(principles))) + \
- html("""<div class="nzm-band nzm-band--box alignwide nzm-center"><p class="nzm-eyebrow">Our promise</p><h2>Building trust, improving outcomes and raising the standard of healthcare in Nigeria.</h2></div>""") + \
+ html("""<div class="nzm-band nzm-band--box alignwide nzm-center"><h2>Our promise</h2><p class="nzm-promise">Building trust, improving outcomes and raising the standard of healthcare in Nigeria.</p></div>""") + \
  cta('Quality you can trust', 'Book an appointment or find the right specialist for you.')
 
 for slug, c in (('about-us', about), ('why-nizamiye-hospital', why), ('from-the-medical-director', md), ('mission-vision', mv), ('our-quality-policy', qp)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
-print('built 3 pages')
+print('built pages')

@@ -29,7 +29,7 @@ def cta(title, text):
 
 about = html('''
 <div class="nzm-split alignwide">
-<figure class="nzm-split__img"><img src="/wp-content/uploads/2025/11/Insurance-Main-Building.avif" alt="Nizamiye Hospital building in Abuja" loading="lazy"></figure>
+<figure class="nzm-split__img"><img src="/wp-content/uploads/2026/12/nizamiye-hospital-abuja-1600.webp" alt="Nizamiye Hospital building in Abuja" loading="lazy"></figure>
 <div class="nzm-split__text">
 <p class="nzm-tag">Since 2013 · Abuja</p>
 <h2>Abuja Nizamiye Hospital</h2>

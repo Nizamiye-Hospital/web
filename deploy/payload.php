@@ -577,7 +577,7 @@ if ( ! function_exists( 'wp_strip' ) ) { function wp_strip( $s ) { return trim( 
 
 /* NZM installer: writes the theme, converts Enfold pages, seeds doctors, builds menus + home. Runs once per version. */
 if ( ! defined( 'NZM_INSTALL_VERSION' ) ) {
-define( 'NZM_INSTALL_VERSION', '1.2.11' );
+define( 'NZM_INSTALL_VERSION', '1.2.12' );
 
 if ( ! class_exists( 'NZM_Installer' ) ) :
 class NZM_Installer {
@@ -1288,7 +1288,7 @@ function nzm_home_markup( $reviews = '' ) {
 <!-- /wp:group -->
 
 <!-- wp:html -->
-<div class="nzm-facs"><a class="nzm-fac" href="https://nizamiye.group/"><img src="<?php echo $up; ?>2025/10/main_asokoro2-1000x430-1.avif" alt="" loading="lazy"><div><strong>Nizamiye Exclusive Clinics</strong><small>129 Yakubu Gowon Crescent, Asokoro, Abuja · +234 813 147 5461</small></div></a><a class="nzm-fac" href="https://beauty.nizamiye.ng/"><img src="<?php echo $up; ?>2025/10/main_beauty-1000x430-1.avif" alt="" loading="lazy"><div><strong>Nizamiye Beauty Clinic</strong><small>Aesthetic and dermatology care, Abuja · +234 912 333 3376</small></div></a><a class="nzm-fac" href="https://andersonshospital.com/"><img src="<?php echo $up; ?>2025/10/anderson_nizamiye_hospital.avif" alt="" loading="lazy"><div><strong>Anderson’s Hospital</strong><small>3-5 Amaji Street, New GRA, Port Harcourt · +234 813 182 1516</small></div></a></div>
+<div class="nzm-facs"><a class="nzm-fac" href="https://nizamiye.group/"><img src="<?php echo $up; ?>2026/12/nizamiye-exclusive-clinics-asokoro-1600.webp" alt="Nizamiye Exclusive Clinics building in Asokoro" loading="lazy"><div><strong>Nizamiye Exclusive Clinics</strong><small>129 Yakubu Gowon Crescent, Asokoro, Abuja · +234 813 147 5461</small></div></a><a class="nzm-fac" href="https://beauty.nizamiye.ng/"><img src="<?php echo $up; ?>2025/10/main_beauty-1000x430-1.avif" alt="" loading="lazy"><div><strong>Nizamiye Beauty Clinic</strong><small>Aesthetic and dermatology care, Abuja · +234 912 333 3376</small></div></a><a class="nzm-fac" href="https://andersonshospital.com/"><img src="<?php echo $up; ?>2026/12/andersons-hospital-port-harcourt-1600.webp" alt="Anderson’s Hospital building in Port Harcourt" loading="lazy"><div><strong>Anderson’s Hospital</strong><small>3-5 Amaji Street, New GRA, Port Harcourt · +234 813 182 1516</small></div></a></div>
 <!-- /wp:html --></div>
 <!-- /wp:group -->
 

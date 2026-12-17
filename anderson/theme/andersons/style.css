@@ -772,3 +772,12 @@ h4, .nzm-eyebrow, .nzm-btn, .wp-block-button__link, .nzm-nav { font-family: "Nun
 	.and-quick, .and-services { grid-template-columns: 1fr; }
 	.and-service--wide { grid-column: auto; }
 }
+
+/* Mobile fixes: hero side padding, longer email in the top bar */
+.and-hero { padding-left: clamp(1.1rem, 4vw, 2rem); padding-right: clamp(1.1rem, 4vw, 2rem); }
+@media (max-width: 480px) {
+	.and-em-label { display: none; }
+	.nzm-topbar__mail, .nzm-topbar__em { font-size: .76rem; }
+	.nzm-topbar svg { margin-right: 4px; }
+}
+@media (max-width: 345px) { .nzm-topbar__mail { display: none; } .nzm-topbar__inner { justify-content: center; } }

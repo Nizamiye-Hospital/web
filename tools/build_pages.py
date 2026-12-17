@@ -111,7 +111,7 @@ mv = html("""
  h2('Get to know us', 'nzm-center') + p('Nizamiye Hospital at a glance', 'nzm-subhead nzm-center') + html('<div class="nzm-cardgrid alignwide">%s%s%s</div>' % (
   linkcard('heart','About us','A premier healthcare institution with a highly experienced team and state-of-the-art facilities, delivering top-quality care and innovative solutions from the heart of Africa.',[('About Nizamiye','/about-us/')]),
   linkcard('grid','Departments','Specialists in more than 20 branches of medicine – surgical, internal and specialised units – with care tailored to your needs.',[('All departments','/all-departments/')]),
-  linkcard('pin','We are expanding','Our new branches in Asokoro, Abuja: Asokoro Exclusive Clinics for personalised, premium healthcare, and Nizamiye Beauty for advanced aesthetic treatments.',[('Nizamiye Asokoro','https://asokoro.nizamiye.ng/'),('Nizamiye Beauty','https://beauty.nizamiye.ng/')]))) + \
+  linkcard('pin','We are expanding','Our new branches in Asokoro, Abuja: Asokoro Exclusive Clinics for personalised, premium healthcare, and Nizamiye Beauty Clinic for advanced aesthetic treatments.',[('Nizamiye Asokoro','https://asokoro.nizamiye.ng/'),('Nizamiye Beauty Clinic','https://beauty.nizamiye.ng/')]))) + \
  cta('Exceptional care, for everyone', 'Book an appointment or find the right specialist for you.')
 
 principles = [

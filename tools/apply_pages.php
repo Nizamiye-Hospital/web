@@ -13,5 +13,5 @@ foreach ( glob( $dir . '*.html' ) as $f ) {
 	echo "$slug: updated (page $p->ID)\n";
 }
 $md = get_page_by_path( 'from-the-medical-director' );
-foreach ( array( 'from-the-medical-director' => 'A message to our patients and their families.', 'mission-vision' => 'What drives us, and where we are going.', 'our-quality-policy' => 'The principles behind every part of our care.' ) as $s => $t ) { $x = get_page_by_path( $s ); if ( $x && ! get_post_meta( $x->ID, 'nzm_tagline', true ) ) { update_post_meta( $x->ID, 'nzm_tagline', $t ); } }
+foreach ( array( 'from-the-medical-director' => 'A message to our patients and their families.', 'mission-vision' => 'What drives us, and where we are going.', 'our-quality-policy' => 'The principles behind every part of our care.', 'community-health' => 'Medical outreach for underserved communities in Nigeria.' ) as $s => $t ) { $x = get_page_by_path( $s ); if ( $x && ! get_post_meta( $x->ID, 'nzm_tagline', true ) ) { update_post_meta( $x->ID, 'nzm_tagline', $t ); } }
 if ( function_exists( 'wp_cache_clear_cache' ) ) { wp_cache_clear_cache(); }

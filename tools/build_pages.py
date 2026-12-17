@@ -130,6 +130,36 @@ qp = html("""
  html("""<div class="nzm-band nzm-band--box alignwide nzm-center"><h2>Our promise</h2><p class="nzm-promise">Building trust, improving outcomes and raising the standard of healthcare in Nigeria.</p></div>""") + \
  cta('Quality you can trust', 'Book an appointment or find the right specialist for you.')
 
-for slug, c in (('about-us', about), ('why-nizamiye-hospital', why), ('from-the-medical-director', md), ('mission-vision', mv), ('our-quality-policy', qp)):
+I['stethoscope'] = '<path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v2a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="14" r="2"/>'
+I['search'] = '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'
+I['book'] = '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'
+I['mail'] = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
+def mini(icon, text): return '<div class="nzm-mini">%s<p>%s</p></div>' % (ic(icon), text)
+ch_main = html("""
+<div class="nzm-split nzm-split--top">
+<figure class="nzm-split__img"><img src="/wp-content/uploads/2026/06/Community-Health-1030x687.avif" alt="Nizamiye Hospital community health outreach" loading="lazy"></figure>
+<div class="nzm-split__text">
+<p class="nzm-tag">August 10–18, 2026 · Abuja</p>
+<h2>Community Health Mission</h2>
+<p class="nzm-subhead">Serve communities. Expand access. Make a lasting impact.</p>
+<p>Join healthcare professionals from around the world in a medical mission focused on community outreach, preventive healthcare, and the diagnosis and treatment of neglected tropical diseases (NTDs) in underserved communities in Nigeria.</p>
+</div>
+</div>
+<p>Hosted by Nizamiye Hospital Abuja, the programme brings together physicians, nurses, public health specialists, pharmacists, medical students and allied healthcare professionals committed to better health for vulnerable people.</p>
+<div class="nzm-note"><h3>Why it matters</h3><p>Nigeria carries one of the world's highest burdens of neglected tropical diseases – preventable conditions that hit rural and underserved communities hardest.</p><p class="nzm-langs"><span class="nzm-pill">Lymphatic filariasis</span><span class="nzm-pill">Schistosomiasis</span><span class="nzm-pill">River blindness (onchocerciasis)</span><span class="nzm-pill">Soil-transmitted helminths</span></p></div>
+<h2>What volunteers do</h2>
+<p class="nzm-subhead">Free clinics, screenings and outreach, side by side with local professionals</p>
+<div class="nzm-minigrid">%s%s%s%s</div>
+<h2>What you gain</h2>
+<ul class="nzm-checks"><li>Take part in clinical discussions at Nizamiye Hospital Abuja</li><li>Exchange knowledge with local healthcare professionals</li><li>Learn about healthcare delivery in resource-limited settings</li></ul>
+<div class="nzm-apply"><span class="nzm-ico nzm-ico--dark">%s</span><div><h2>How to apply</h2><p>Send your updated CV, a short statement of interest and your professional credentials to <a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="mailto:info@nizamiye.ng?subject=Community%%20Health%%20Mission%%20application">Email your application</a></p></div></div>
+""" % (mini('stethoscope','Provide primary care to underserved communities'), mini('search','Screen for neglected tropical diseases and related complications'), mini('book','Run health education and disease prevention programmes'), mini('users','Strengthen local healthcare capacity through training and collaboration'), I['mail']))
+ch = ('<!-- wp:columns {"align":"wide","className":"nzm-ch","style":{"spacing":{"blockGap":{"left":"clamp(1.5rem,4vw,3rem)"}}}} -->\n<div class="wp-block-columns alignwide nzm-ch">'
+ '<!-- wp:column {"width":"68%"} -->\n<div class="wp-block-column" style="flex-basis:68%">' + ch_main + '</div>\n<!-- /wp:column -->\n\n'
+ '<!-- wp:column {"width":"32%","className":"nzm-ch__aside"} -->\n<div class="wp-block-column nzm-ch__aside" style="flex-basis:32%"><!-- wp:heading {"level":3} -->\n<h3 class="wp-block-heading">Health articles</h3>\n<!-- /wp:heading -->\n\n'
+ '<!-- wp:latest-posts {"postsToShow":4,"displayPostContent":true,"excerptLength":15,"displayPostDate":true,"displayFeaturedImage":true,"featuredImageAlign":"left","featuredImageSizeSlug":"thumbnail","featuredImageSizeWidth":72,"featuredImageSizeHeight":72,"className":"nzm-compact-posts"} /--></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n\n'
+ '<!-- wp:shortcode -->\n[trustindex no-registration=google]\n<!-- /wp:shortcode -->\n')
+
+for slug, c in (('about-us', about), ('why-nizamiye-hospital', why), ('from-the-medical-director', md), ('mission-vision', mv), ('our-quality-policy', qp), ('community-health', ch)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built pages')

@@ -30,7 +30,7 @@ home = section(html('''
 <p class="and-hero__btns"><a class="nzm-btn" href="%s">Book an Appointment</a><a class="nzm-btn nzm-btn--ghost" href="/doctors/">Find a Doctor</a></p>
 <ul class="and-hero__ticks"><li>24/7 emergency &amp; ambulance</li><li>15+ specialties</li><li>Part of the Nizamiye Group</li></ul>
 </div>
-<div class="and-hero__media and-blob"><img src="%sand-dental-treatment.webp" alt="A dentist and nurse caring for a patient at Anderson’s Hospital" fetchpriority="high"><div class="and-hero__badge">%s<div><b>Emergency 24/7</b><span>+234 813 182 1516</span></div></div></div>
+<div class="and-hero__media and-blob"><img src="%sand-cardiology-specialist.webp" alt="A cardiologist at Anderson’s Hospital" fetchpriority="high"><div class="and-hero__badge">%s<div><b>Emergency 24/7</b><span>+234 813 182 1516</span></div></div></div>
 </div>''' % (TEL, P, ic('phone'))), 'and-hero') + \
  html('<div class="and-quick alignwide"><a class="is-em" href="%s">%s<span><strong>Emergency 24/7</strong><small>+234 813 182 1516</small></span></a><a href="%s">%s<span><strong>Get directions</strong><small>3-5 Amaji Street, New GRA</small></span></a><a href="%s">%s<span><strong>Book a visit</strong><small>Call our patient team</small></span></a><a href="/doctors/">%s<span><strong>Our doctors</strong><small>Meet our specialists</small></span></a></div>' % (TEL, ic('phone'), MAPS, ic('pin'), TEL, ic('calendar'), ic('doctor'))) + \
  section(html('<div class="and-head"><p class="nzm-eyebrow">Inside Anderson’s</p><h2>Modern care, under one roof</h2><p>From the emergency entrance to the angiography suite – take a look at where our team cares for you.</p></div>') +
@@ -52,7 +52,7 @@ home = section(html('''
 <p class="and-hero__btns"><a class="nzm-btn nzm-btn--ghost" href="/rooms-and-suits/">See our rooms</a></p></div>
 </div>''' % P), 'and-section--white') + \
  section(html('''<div class="and-feature and-feature--rev">
-<div class="and-feature__img"><img src="%sand-cardiology-specialist.webp" alt="A cardiologist at Anderson’s Hospital" loading="lazy"></div>
+<div class="and-feature__img"><img src="%sand-angio-control-room.webp" alt="The angiography control room at Anderson’s Hospital" loading="lazy"></div>
 <div><p class="nzm-eyebrow">Part of a bigger family</p><h2>The Nizamiye Group standard, in Port Harcourt</h2><p>Anderson’s Hospital is managed by the Nizamiye Group of Hospitals – six hospitals and clinics in Nigeria, Uganda and Kenya sharing one standard of care, close to home.</p>
 <p class="and-hero__btns"><a class="nzm-btn" href="https://nizamiye.group/">Meet the group</a><a class="nzm-btn nzm-btn--ghost" href="/mission-vision/">About Anderson’s</a></p></div>
 </div>''' % P)) + \

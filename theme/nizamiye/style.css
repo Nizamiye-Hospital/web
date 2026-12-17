@@ -664,3 +664,11 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 .nzm-branch small a { color: var(--nzm-blue); font-weight: 600; text-decoration: none; }
 .nzm-branch .nzm-card__link { margin-top: .6rem; font-size: .92rem; }
 .nzm-branch:hover { transform: none; }
+/* Top bar on phones: email and phone side by side; email hides only on very narrow screens */
+@media (max-width: 781px) {
+	.nzm-topbar__inner { justify-content: space-between; flex-wrap: nowrap; gap: .5rem; padding-left: 1rem; padding-right: 1rem; }
+	.nzm-topbar__group { flex-wrap: nowrap; gap: .5rem; min-width: 0; }
+	.nzm-topbar__mail { white-space: nowrap; font-size: .8rem; }
+	.nzm-topbar__em { white-space: nowrap; font-size: .8rem; }
+}
+@media (max-width: 359px) { .nzm-topbar__mail { display: none; } .nzm-topbar__inner { justify-content: center; } }

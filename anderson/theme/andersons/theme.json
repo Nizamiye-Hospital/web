@@ -29,8 +29,8 @@
     },
     {
      "slug": "accent",
-     "color": "#E8795E",
-     "name": "Warm Coral"
+     "color": "#C01820",
+     "name": "Logo Red"
     },
     {
      "slug": "sky",
@@ -268,7 +268,7 @@
     },
     ":hover": {
      "color": {
-      "background": "#D4634A",
+      "background": "#9E1219",
       "text": "#ffffff"
      }
     }

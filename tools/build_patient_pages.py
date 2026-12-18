@@ -236,13 +236,36 @@ pages['faq'] = html('''<div class="nzm-fq-intro alignwide">
 # ---------- Feedback ----------
 def cinfo(icon, label, value): return '<li><span class="nzm-ico">%s</span><span><strong>%s</strong>%s</span></li>' % (svg(icon), label, value)
 MAPS = 'https://www.google.com/maps/dir//Nizamiye+Hospital+394W%2BMQ4+Cadastral+Zone,+Life+Camp+Abuja+900108,+Federal+Capital+Territory/@9.0594898,7.3907354,14z'
-contact = '<div class="nzm-contactcard"><h3>Nizamiye Hospital</h3><p class="nzm-muted">Main hospital, Abuja, Nigeria</p><ul class="nzm-contact-list">%s</ul><p class="nzm-social-row"><a href="https://www.instagram.com/nizamiye_hospital/">Instagram</a><a href="https://www.facebook.com/NizamiyeHospital">Facebook</a><a href="https://www.youtube.com/@nizamiyehospital">YouTube</a><a href="https://www.linkedin.com/company/nizamiyehospital">LinkedIn</a><a href="https://x.com/NizamiyeHospitl">X (Twitter)</a></p></div>' % ''.join([
-  cinfo('pin', 'Address', '<a href="%s">Sector S, Cadastral Zone, Life Camp, Abuja</a>' % MAPS),
-  cinfo('phone', 'Phone', '<a href="tel:+2348166666023">+234 816 666 6023</a><br><a href="tel:+2348056339444">+234 805 633 9444</a>'),
-  cinfo('chat', 'WhatsApp', '<a href="https://api.whatsapp.com/send?phone=2349097734350&amp;text=Customer%20Feedback%20from%20Web">+234 909 773 4350</a>'),
-  cinfo('mail', 'Email', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>')])
-pages['feedback'] = intro('Give us your feedback', 'Your comments help us improve', 'Share a compliment, complaint or suggestion with the Nizamiye Group of Hospitals. We read every message.') + \
- '<!-- wp:columns {"align":"wide","className":"nzm-feedback","style":{"spacing":{"blockGap":{"left":"clamp(1.5rem,4vw,3rem)"}}}} -->\n<div class="wp-block-columns alignwide nzm-feedback"><!-- wp:column {"width":"58%","className":"nzm-feedback__form"} -->\n<div class="wp-block-column nzm-feedback__form" style="flex-basis:58%"><!-- wp:shortcode -->\n[contact-form-7 id="0b3e7be" title="Contact form 1"]\n<!-- /wp:shortcode --></div>\n<!-- /wp:column -->\n\n<!-- wp:column {"width":"42%"} -->\n<div class="wp-block-column" style="flex-basis:42%">' + html(contact) + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->\n'
+FB_WA = 'https://wa.me/2349097734350'   # feedback line
+I.update({'moon': '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'})
+def nshift(icon, who, when, num, tel, key):
+    return '<div class="nzm-shift" data-nzm-shift="%s"><span class="nzm-shift__ico">%s</span><div><span class="nzm-shift__now">On duty now</span><strong>%s</strong><span class="nzm-shift__when">%s</span><a href="tel:%s">%s</a></div></div>' % (key, svg(icon), who, when, tel, num)
+fb_types = [('compliment', 'Compliment'), ('suggestion', 'Suggestion'), ('complaint', 'Complaint')]
+pages['feedback'] = html('''<div class="nzm-cu-intro alignwide">
+<div><p class="nzm-cu__eyebrow">Your voice matters</p><h2>We would love to hear from you</h2>
+<p class="nzm-lead">Share a compliment, complaint or suggestion with the Nizamiye Group of Hospitals. Every message is read by our management team.</p>
+<p class="nzm-cta__btns"><a class="nzm-btn" href="#feedback-form">Write to us</a></p></div>
+<div class="nzm-shifts"><p class="nzm-shifts__title">Speak to a shift manager</p>%s%s</div>
+</div>''' % (nshift('sun', 'Day Shift Manager', 'Before 5:00 PM', '+234 811 695 0787', '+2348116950787', 'day'), nshift('moon', 'Night Shift Manager', 'After 5:00 PM', '+234 706 999 9298', '+2347069999298', 'night'))) + \
+ html('''<div class="nzm-fb alignwide" id="feedback-form">
+<div class="nzm-fb__head"><p class="nzm-cu__eyebrow">Feedback form</p><h2>Share your experience</h2><p>When you press send, WhatsApp opens with your message ready – just press send there.</p></div>
+<form class="nzm-fb__form" data-nzm-feedback data-wa="%s">
+<fieldset class="nzm-fb__types"><legend>What would you like to share?</legend>%s</fieldset>
+<div class="nzm-fb__grid">
+<label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+<label><span>Phone or email</span><input type="text" name="contact" autocomplete="email" placeholder="So we can reply"></label>
+<label><span>Department or service</span><input type="text" name="dept" placeholder="For example, Emergency"></label>
+<label><span>Date of your visit</span><input type="date" name="date"></label>
+</div>
+<label class="nzm-fb__msg"><span>Your message</span><textarea name="message" rows="6" required placeholder="Tell us what happened"></textarea></label>
+<div class="nzm-fb__actions"><button type="submit" class="nzm-btn">Send on WhatsApp</button><span class="nzm-fb__note">Please don’t include card numbers or other sensitive details.</span></div>
+</form>
+</div>''' % (FB_WA, ''.join('<label class="nzm-fb__type"><input type="radio" name="type" value="%s"%s><span>%s</span></label>' % (n, ' checked' if n == 'suggestion' else '', l) for n, l in fb_types))) + \
+ head('Other ways to reach us', 'We are always listening') + \
+ html('<div class="nzm-vh__tips alignwide">%s</div>' % ''.join('<div class="nzm-vh__tip"><span class="nzm-cu-prep__ico">%s</span><h3>%s</h3><p>%s</p></div>' % (svg(i), t, d) for i, t, d in [
+   ('phone', 'Call us', '<a href="tel:+2348166666023">+234 816 666 6023</a><br><a href="tel:+2348056339444">+234 805 633 9444</a>'),
+   ('chat', 'WhatsApp us', '<a href="%s">+234 909 773 4350</a><br>Our feedback line' % FB_WA),
+   ('mail', 'Email us', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>')]))
 
 # ---------- Contact ----------
 I['clock'] = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'

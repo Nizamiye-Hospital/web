@@ -836,3 +836,36 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 .nzm-fq__item[hidden], .nzm-fq__group[hidden] { display: none; }
 .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); }
 @media (max-width: 781px) { .nzm-fq-intro { grid-template-columns: 1fr; } }
+
+/* Feedback (same layout as Anderson's, in Nizamiye colours) */
+.nzm-shifts { display: grid; gap: .9rem; }
+.nzm-shifts__title { font-size: 1.25rem; font-weight: 800; color: var(--nzm-navy); margin: 0 !important; }
+.nzm-shift { display: flex; align-items: center; gap: 1.1rem; background: var(--nzm-sky); border: 2px solid transparent; border-radius: 22px; padding: 1.2rem 1.4rem; transition: border-color .2s, background .2s; }
+.nzm-shift__ico { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; background: #fff; }
+.nzm-shift__ico svg { width: 30px; height: 30px; fill: none; stroke: var(--nzm-blue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nzm-shift div > strong { display: block; font-size: 1.1rem; color: var(--nzm-navy); }
+.nzm-shift__when { display: block; color: var(--nzm-muted); font-size: .9rem; }
+.nzm-shift div > a { display: inline-block; margin-top: .25rem; font-weight: 700; color: var(--nzm-blue); text-decoration: none; font-size: 1.05rem; }
+.nzm-shift__now { display: none; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1F8A55; background: #E2F4EA; border-radius: 999px; padding: .15rem .6rem; margin-bottom: .3rem; }
+.nzm-shift.is-now { background: #fff; border-color: var(--nzm-blue); box-shadow: var(--nzm-shadow-sm); }
+.nzm-shift.is-now .nzm-shift__now { display: inline-block; }
+.nzm-shift.is-now .nzm-shift__ico { background: var(--nzm-sky); }
+.nzm-fb { max-width: 860px; margin-left: auto !important; margin-right: auto !important; background: #fff; border: 1px solid var(--nzm-line); border-radius: 28px; padding: clamp(1.6rem, 4vw, 3rem); box-shadow: var(--nzm-shadow); scroll-margin-top: 130px; }
+.nzm-fb__head h2 { margin: .2rem 0 .5rem !important; }
+.nzm-fb__head p:last-child { color: var(--nzm-muted); margin: 0 0 1.6rem !important; }
+.nzm-fb__form { display: grid; gap: 1.2rem; }
+.nzm-fb__types { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.nzm-fb__types legend { font-weight: 700; color: var(--nzm-navy); margin-bottom: .6rem; padding: 0; }
+.nzm-fb__type input { position: absolute; opacity: 0; pointer-events: none; }
+.nzm-fb__type span { display: inline-block; padding: .6rem 1.15rem; border-radius: 999px; border: 1.5px solid var(--nzm-line); background: var(--nzm-sky-2); font-weight: 600; color: var(--nzm-navy); cursor: pointer; transition: all .15s; }
+.nzm-fb__type input:checked + span { background: var(--nzm-blue); border-color: var(--nzm-blue); color: #fff; }
+.nzm-fb__type input:focus-visible + span { outline: 3px solid rgba(39, 71, 157, .3); outline-offset: 2px; }
+.nzm-fb__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.nzm-fb__form label > span { display: block; font-weight: 600; color: var(--nzm-navy); font-size: .92rem; margin-bottom: .35rem; }
+.nzm-fb__form input[type="text"], .nzm-fb__form input[type="date"], .nzm-fb__form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--nzm-ink); background: var(--nzm-sky-2); border: 1.5px solid var(--nzm-line); border-radius: 14px; padding: .8rem 1rem; transition: border-color .15s, background .15s; }
+.nzm-fb__form input:focus, .nzm-fb__form textarea:focus { outline: 0; border-color: var(--nzm-blue); background: #fff; }
+.nzm-fb__form textarea { resize: vertical; min-height: 140px; }
+.nzm-fb__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; }
+.nzm-fb__actions .nzm-btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.nzm-fb__note { color: var(--nzm-muted); font-size: .85rem; }
+@media (max-width: 640px) { .nzm-fb__grid { grid-template-columns: 1fr; } .nzm-shift { padding: 1rem 1.1rem; } }

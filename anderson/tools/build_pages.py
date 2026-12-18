@@ -350,8 +350,8 @@ faq_items = [
    ('Can I book an appointment?', '<p>We don’t have an appointment system yet – you can see the doctor on the day you visit. Every department has two or more doctors, so waiting times stay short.</p>'),
    ('Can I do a check-up test today?', '<p>Yes – you can do a check-up test on the day you visit the hospital. <a href="/checkup/">See our check-up packages</a>.</p>')]),
  ('Location and contact', [
-   ('Where is your hospital located?', '<p>We are at plot 113 Sector S, Cadastral Zone, Life Camp, Abuja, Nigeria. <a href="/contact/">Get directions</a>.</p>'),
-   ('What is your contact number?', '<p>Call or text Veno from public relations on <a href="tel:08166666023">0816 666 6023</a> or <a href="tel:08056339444">0805 633 9444</a>. You can also find all our details on the <a href="/contact/">Contact page</a>.</p>')]),
+   ('Where is your hospital located?', '<p>We are at 3-5 Amaji Street, New GRA, Port Harcourt, Rivers State. <a href="/contact/">Get directions</a>.</p>'),
+   ('What is your contact number?', '<p>Call or message us on WhatsApp on <a href="tel:+2348131821516">+234 813 182 1516</a> – the line is open 24/7. You can also find all our details on the <a href="/contact/">Contact page</a>.</p>')]),
  ('Insurance', [
    ('Which insurance do you accept?', '<p><strong>International insurance</strong></p>' + chips(['BUPA', 'Allianz', 'Cigna', 'Henner', 'Aetna', 'Healix', 'NextCare Health', 'DavidShield', 'Eurocentre', 'MSH']) + '<p><strong>Local insurance</strong></p>' + chips(['United Health Care', 'Liberty Blue / Total Health Trust (GE, Ericsson and Elite staff only)', 'Precious Healthcare']))]),
  ('Maternity', [

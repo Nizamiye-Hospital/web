@@ -236,7 +236,7 @@ pages['faq'] = html('''<div class="nzm-fq-intro alignwide">
 # ---------- Feedback ----------
 def cinfo(icon, label, value): return '<li><span class="nzm-ico">%s</span><span><strong>%s</strong>%s</span></li>' % (svg(icon), label, value)
 MAPS = 'https://www.google.com/maps/dir//Nizamiye+Hospital+394W%2BMQ4+Cadastral+Zone,+Life+Camp+Abuja+900108,+Federal+Capital+Territory/@9.0594898,7.3907354,14z'
-FB_WA = 'https://wa.me/2349097734350'   # feedback line
+FB_WA = 'https://wa.me/2348056339444'   # main WhatsApp number
 I.update({'moon': '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'})
 def nshift(icon, who, when, num, tel, key):
     return '<div class="nzm-shift" data-nzm-shift="%s"><span class="nzm-shift__ico">%s</span><div><span class="nzm-shift__now">On duty now</span><strong>%s</strong><span class="nzm-shift__when">%s</span><a href="tel:%s">%s</a></div></div>' % (key, svg(icon), who, when, tel, num)
@@ -264,7 +264,7 @@ pages['feedback'] = html('''<div class="nzm-cu-intro alignwide">
  head('Other ways to reach us', 'We are always listening') + \
  html('<div class="nzm-vh__tips alignwide">%s</div>' % ''.join('<div class="nzm-vh__tip"><span class="nzm-cu-prep__ico">%s</span><h3>%s</h3><p>%s</p></div>' % (svg(i), t, d) for i, t, d in [
    ('phone', 'Call us', '<a href="tel:+2348166666023">+234 816 666 6023</a><br><a href="tel:+2348056339444">+234 805 633 9444</a>'),
-   ('chat', 'WhatsApp us', '<a href="%s">+234 909 773 4350</a><br>Our feedback line' % FB_WA),
+   ('chat', 'WhatsApp us', '<a href="%s">+234 805 633 9444</a><br>Our quickest way to reply' % FB_WA),
    ('mail', 'Email us', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>')]))
 
 # ---------- Contact ----------

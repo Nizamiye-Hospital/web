@@ -22,28 +22,37 @@ def svg(n): return '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % I[n]
 def ico(n, cls='nzm-dp__ico'): return '<span class="%s">%s</span>' % (cls, svg(n))
 def h(title, sub=''): return '<div class="nzm-dp__head"><h2>%s</h2>%s</div>' % (title, ('<p>%s</p>' % sub) if sub else '')
 
+def gallery(g, name):
+    g = [x for x in g if x][:3]
+    if not g: return ''
+    if len(g) < 3:
+        return '<div class="nzm-dp__gallery nzm-dp__gallery--one"><img src="%s" alt="%s at Nizamiye Hospital" loading="lazy"></div>' % (g[0], name)
+    return '<div class="nzm-dp__gallery"><img class="nzm-dp__g1" src="%s" alt="%s at Nizamiye Hospital" loading="lazy"><img src="%s" alt="%s team at work" loading="lazy"><img src="%s" alt="%s at Nizamiye Hospital" loading="lazy"></div>' % (g[0], name, g[1], name, g[2], name)
+
+def sec(title, sub, body): return html(h(title, sub) + body)
+
 def dept_page(d):
-    g = d['photos']
-    out = html('''<div class="nzm-dp__intro">
-<div class="nzm-dp__gallery"><img class="nzm-dp__g1" src="%s" alt="%s at Nizamiye Hospital" loading="lazy"><img src="%s" alt="%s team at work" loading="lazy"><img src="%s" alt="%s at Nizamiye Hospital" loading="lazy"></div>
-<p class="nzm-dp__lead">%s</p>
-<p>%s</p>
-<ul class="nzm-dp__chips">%s</ul>
-</div>''' % (g[0], d['name'], g[1], d['name'], g[2], d['name'], d['lead'], d['intro'], ''.join('<li>%s%s</li>' % (ico('check', 'nzm-dp__chipico'), c) for c in d['chips'])))
-    items = d['treat']
-    out += html(h('What we treat', d.get('treat_sub', '')) + '<div class="nzm-dp__treat" data-nzm-more>%s</div>%s' % (
-        ''.join('<div class="nzm-dp__tcard"%s><span class="nzm-dp__num">%02d</span><div><strong>%s</strong><span>%s</span></div></div>' % (' data-extra' if i >= 6 else '', i + 1, t, x) for i, (t, x) in enumerate(items)),
-        ('<p class="nzm-dp__morewrap"><button type="button" class="nzm-btn nzm-btn--ghost" data-nzm-more-btn>Show all %d</button></p>' % len(items)) if len(items) > 6 else ''))
-    out += html(h('Why choose us', d.get('why_sub', '')) + '<div class="nzm-dp__why">%s</div>' % ''.join('<div class="nzm-dp__wcard">%s<h3>%s</h3><p>%s</p></div>' % (ico(i), t, x) for i, t, x in d['why']))
-    out += html(h('Our services') + '<ul class="nzm-dp__services">%s</ul>' % ''.join('<li>%s<div><strong>%s</strong><span>%s</span></div></li>' % (ico('check', 'nzm-dp__sico'), t, x) for t, x in d['services']))
+    intro = d['intro'] if isinstance(d['intro'], list) else [d['intro']]
+    out = html('<div class="nzm-dp__intro">\n%s\n<p class="nzm-dp__lead">%s</p>\n%s\n<ul class="nzm-dp__chips">%s</ul>\n</div>' % (
+        gallery(d.get('photos', []), d['name']), d['lead'], ''.join('<p>%s</p>' % x for x in intro),
+        ''.join('<li>%s%s</li>' % (ico('check', 'nzm-dp__chipico'), c) for c in d['chips'])))
+    for b in d.get('blocks_top', []): out += sec(*b)
+    items = d.get('treat')
+    if items:
+        out += sec(d.get('treat_title', 'What we treat'), d.get('treat_sub', ''), '<div class="nzm-dp__treat" data-nzm-more>%s</div>%s' % (
+            ''.join('<div class="nzm-dp__tcard"%s><span class="nzm-dp__num">%02d</span><div><strong>%s</strong><span>%s</span></div></div>' % (' data-extra' if i >= 6 else '', i + 1, t, x) for i, (t, x) in enumerate(items)),
+            ('<p class="nzm-dp__morewrap"><button type="button" class="nzm-btn nzm-btn--ghost" data-nzm-more-btn>Show all %d</button></p>' % len(items)) if len(items) > 6 else ''))
+    if d.get('why'):
+        out += sec(d.get('why_title', 'Why choose us'), d.get('why_sub', ''), '<div class="nzm-dp__why">%s</div>' % ''.join('<div class="nzm-dp__wcard">%s<h3>%s</h3><p>%s</p></div>' % (ico(i), t, x) for i, t, x in d['why']))
+    if d.get('services'):
+        out += sec(d.get('services_title', 'Our services'), d.get('services_sub', ''), '<ul class="nzm-dp__services">%s</ul>' % ''.join('<li>%s<div><strong>%s</strong>%s</div></li>' % (ico('check', 'nzm-dp__sico'), t, ('<span>%s</span>' % x) if x else '') for t, x in d['services']))
+    for b in d.get('blocks', []): out += sec(*b)
     if d.get('prep'):
-        out += html(h(d['prep']['title'], d['prep'].get('sub', '')) + '<div class="nzm-fq nzm-dp__prep">%s</div>' % ''.join(
+        out += sec(d['prep']['title'], d['prep'].get('sub', ''), '<div class="nzm-fq nzm-dp__prep">%s</div>' % ''.join(
             '<details class="nzm-fq__item"%s><summary><span>%s</span><span class="nzm-fq__plus" aria-hidden="true"></span></summary><div class="nzm-fq__a">%s</div></details>' % (' open' if k == 0 else '', t, body) for k, (t, body) in enumerate(d['prep']['items'])))
-    out += html('''<div class="nzm-dp__book"><div><h2>%s</h2><p>%s</p></div><p class="nzm-dp__bookbtns"><a class="nzm-btn nzm-btn--wa" href="%s">%sWhatsApp us</a><a class="nzm-btn nzm-btn--ghost-light" href="tel:+2348056339444">Call 0805 633 9444</a></p></div>''' % (d['book_title'], d['book_text'], WA, svg('chat')))
-    if d.get('outro'):
-        out += html('<p class="nzm-dp__outro">%s</p>' % d['outro'])
-    if d.get('reviews'):
-        out += html(h('What our patients say')) + '<!-- wp:shortcode -->\n[trustindex no-registration=google]\n<!-- /wp:shortcode -->\n\n'
+    out += html('<div class="nzm-dp__book"><div><h2>%s</h2><p>%s</p></div><p class="nzm-dp__bookbtns"><a class="nzm-btn nzm-btn--wa" href="%s">%sWhatsApp us</a><a class="nzm-btn nzm-btn--ghost-light" href="tel:+2348056339444">Call 0805 633 9444</a></p></div>' % (d['book_title'], d['book_text'], WA, svg('chat')))
+    if d.get('outro'): out += html('<p class="nzm-dp__outro">%s</p>' % d['outro'])
+    if d.get('reviews'): out += html(h('What our patients say')) + '<!-- wp:shortcode -->\n[trustindex no-registration=google]\n<!-- /wp:shortcode -->\n\n'
     return out
 
 def checklist(items): return '<ul class="nzm-dp__check">%s</ul>' % ''.join('<li>%s<span>%s</span></li>' % (ico('check', 'nzm-dp__cico'), x) for x in items)
@@ -79,8 +88,7 @@ depts = {
             ('Cosmetic surgical procedures', 'Aesthetic surgery to support your well-being.'),
             ('Advanced surgical therapies', 'Modern treatments for a variety of surgical concerns.'),
             ('Pediatric surgical care', 'Surgery for conditions unique to babies, children and teenagers.'),
-            ('Surgical allergy testing', 'Identifying allergens that may affect your surgical health.'),
-            ('Surgical phototherapy', 'Treating conditions with controlled light therapy.')],
+            ('Day-case surgery', 'Many minor procedures are done and you go home the same day.')],
   prep=dict(title='Preparing for your surgery', sub='What happens before your operation, and how to get ready', items=[
     ('Your pre-operative assessment', '<p>Before surgery you will have a pre-operative assessment, often with a doctor. It is a hospital visit where tests may be done – such as a chest X-ray, blood and urine samples, and heart and lung tests.</p><p>On the day, you will be taken to a preparation area. A drip (IV line) is placed if you don’t already have one, and a sedative may be given through it to help you relax.</p>'),
     ('If you are having a day-case procedure', checklist(['Ask your surgeon or anaesthetist about sedation or monitored anaesthesia – how it is given and what it costs.', 'Complete a pre-procedure form.', 'Our nurse or anaesthesia technician will help you change and place your drip.', 'Rest for 2 hours in the recovery area after the procedure.', 'Don’t eat or drink for at least 4 hours afterwards unless your doctor says otherwise, and don’t drive or work that day.', 'Know who to contact for help at home, and stay with a relative on the day of your procedure.'])),
@@ -92,6 +100,7 @@ depts = {
   reviews=True,
  ),
 }
+exec(open(os.path.join(os.path.dirname(__file__), 'dept_data.py')).read())
 for slug, d in depts.items():
     open(os.path.join(OUT, slug + '.html'), 'w').write(dept_page(d))
 print('built', ', '.join(depts))

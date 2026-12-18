@@ -114,7 +114,7 @@ JS;
 
 /* Search overlay, printed once at the end of every page */
 add_action( 'wp_footer', function () {
-	$links = array( 'All treatments' => '/treatments/', 'Laser hair removal' => '/treatments/laser-hair-removal/', 'Hydra Beauty Facial' => '/treatments/hydra-facial/', 'Before &amp; after your treatment' => '/your-visit/', 'Contact us' => '/contact/' );
+	$links = array( 'All treatments' => '/treatments/', 'Laser hair removal' => '/treatments/laser-hair-removal/', 'Hydra Beauty Facial' => '/treatments/hydra-facial/', 'Before & after your treatment' => '/your-visit/', 'Contact us' => '/contact/' );
 	echo '<div id="nzm-search" class="nzm-search" role="dialog" aria-modal="true" aria-label="Search" hidden><div class="nzm-search__panel">';
 	echo '<form class="nzm-search__form" role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get">';
 	echo '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';

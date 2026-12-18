@@ -84,7 +84,7 @@ contact = section(html('''<div class="and-contact alignwide">
    cinfo('phone', 'Phone', '<a href="%s">%s</a>' % (TEL, PHONE)),
    cinfo('chat', 'WhatsApp', '<a href="%s">Chat with us on WhatsApp</a>' % WA),
    cinfo('mail', 'Email', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>')]), WA, TEL, MAPS, P, ic('phone'), PHONE)), 'and-section--white') + \
- html('<div class="nzm-map alignwide"><iframe data-nzm-map loading="lazy" title="Map to Nizamiye Exclusive Clinics, Asokoro" src="https://maps.google.com/maps?q=129%%20Yakubu%%20Gowon%%20Cres%%2C%%20Asokoro%%2C%%20Aso%%20900103%%2C%%20Federal%%20Capital%%20Territory&amp;z=16&amp;output=embed" allowfullscreen></iframe></div>') + \
+ html('<div class="nzm-map alignwide"><iframe data-nzm-map loading="lazy" title="Map to Nizamiye Exclusive Clinics, Asokoro" src="https://maps.google.com/maps?q=129%20Yakubu%20Gowon%20Cres%2C%20Asokoro%2C%20Aso%20900103%2C%20Federal%20Capital%20Territory&amp;z=16&amp;output=embed" allowfullscreen></iframe></div>') + \
  section(html('<div class="and-head"><p class="nzm-eyebrow">Nizamiye Group of Hospitals</p><h2>Our hospitals and clinics</h2><p>Nizamiye Exclusive Clinics is part of a network across Nigeria, Uganda and Kenya. Contact a branch directly – or call us and we will connect you.</p></div>') +
    html('<div class="and-branches alignwide">%s</div>' % branches) +
    html('<p style="text-align:center;margin-top:1.75rem"><a class="nzm-btn nzm-btn--ghost" href="https://nizamiye.group/">Visit Nizamiye Group</a></p>'), 'and-section--sand')

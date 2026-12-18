@@ -204,20 +204,34 @@ pages['vaccination'] = intro('Vaccinations', 'International certificate of vacci
  mcta('Planning to travel?', 'Speak to our doctors about the vaccinations and protection you need.', 'Contact Us', WA)
 
 # ---------- FAQ ----------
-def q(question, answer): return '<details class="nzm-faq__item"><summary>%s</summary><div>%s</div></details>' % (question, answer)
-pills = lambda xs: '<p class="nzm-langs">%s</p>' % ''.join('<span class="nzm-pill">%s</span>' % x for x in xs)
-faq = [
- q('Which insurance do you accept?', '<h4>International insurance</h4>' + pills(['BUPA', 'Allianz', 'Cigna', 'Henner', 'Aetna', 'Healix', 'NextCare Health', 'DavidShield', 'Eurocentre', 'MSH']) + '<h4>Local insurance</h4>' + pills(['United Health Care', 'Liberty Blue / Total Health Trust (GE, Ericsson and Elite staff only)', 'Precious Healthcare'])),
- q('Where is the hospital located?', '<p>Plot 113, Sector S, Cadastral Zone, Life Camp, Abuja, Nigeria.</p>'),
- q('How can I contact you?', '<p>Call or text <a href="tel:+2348056339444">0805 633 9444</a>, or visit <a href="https://nizamiye.ng/">nizamiye.ng</a>.</p>'),
- q('What is your antenatal and delivery rate?', '<p>Our antenatal and delivery rate at Nizamiye Hospital stands at 99%.</p>'),
- q('Can I do a check-up test today?', '<p>Yes – you can do a check-up test on the day you visit the hospital. <a href="/checkup/">See our check-up packages</a>.</p>'),
- q('Can I book an appointment?', '<p>We don’t have an appointment system yet, but you can see a doctor on the day you visit. We have two or more doctors in every department, so waiting times are short.</p>'),
- q('Are doctors available on Sundays?', '<ul><li>Working days: Monday to Saturday. Emergency doctors and staff work 24/7.</li><li>Weekdays: 9 am – 5 pm.</li><li>Saturdays: 9 am – 2 pm.</li></ul>'),
+I['siren'] = '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/>'
+def q(question, answer): return '<details class="nzm-fq__item" data-nzm-faq-item><summary><span>%s</span><span class="nzm-fq__plus" aria-hidden="true"></span></summary><div class="nzm-fq__a">%s</div></details>' % (question, answer)
+def fchips(xs): return '<ul class="nzm-fq__chips">%s</ul>' % ''.join('<li>%s</li>' % x for x in xs)
+faq_groups = [
+ ('Appointments and check-ups', [
+   q('Can I book an appointment?', '<p>We don’t have an appointment system yet, but you can see a doctor on the day you visit. We have two or more doctors in every department, so waiting times are short.</p>'),
+   q('Can I do a check-up test today?', '<p>Yes – you can do a check-up test on the day you visit the hospital. <a href="/checkup/">See our check-up packages</a>.</p>'),
+   q('Are doctors available on Sundays?', '<p>Our working days are Monday to Saturday – weekdays 9 am to 5 pm and Saturdays 9 am to 2 pm. Emergency doctors and staff work 24/7.</p>')]),
+ ('Location and contact', [
+   q('Where is the hospital located?', '<p>Plot 113, Sector S, Cadastral Zone, Life Camp, Abuja, Nigeria. <a href="/contact/">Get directions</a>.</p>'),
+   q('How can I contact you?', '<p>Call or text <a href="tel:+2348056339444">0805 633 9444</a>, or see all our details on the <a href="/contact/">Contact page</a>.</p>')]),
+ ('Insurance', [
+   q('Which insurance do you accept?', '<p><strong>International insurance</strong></p>' + fchips(['BUPA', 'Allianz', 'Cigna', 'Henner', 'Aetna', 'Healix', 'NextCare Health', 'DavidShield', 'Eurocentre', 'MSH']) + '<p><strong>Local insurance</strong></p>' + fchips(['United Health Care', 'Liberty Blue / Total Health Trust (GE, Ericsson and Elite staff only)', 'Precious Healthcare']))]),
+ ('Maternity', [
+   q('What is your antenatal and delivery rate?', '<p>Our antenatal and delivery rate at Nizamiye Hospital stands at 99%.</p>')]),
 ]
-pages['faq'] = intro('Frequently asked questions', 'Quick answers about visiting Nizamiye Hospital', 'Tap a question to see the answer.') + \
- html('<div class="nzm-faq alignwide">%s</div>' % ''.join(faq)) + \
- mcta('Have more questions?', 'Our support team is here to help. Reach us on WhatsApp, Instagram or Facebook.', 'Message Us', WA, ('Instagram', 'https://www.instagram.com/nizamiye_hospital/'))
+pages['faq'] = html('''<div class="nzm-fq-intro alignwide">
+<div><p class="nzm-cu__eyebrow">Help centre</p><h2>Questions? We have answers</h2>
+<p class="nzm-lead">Find quick answers about appointments, check-ups, insurance and how to reach us.</p>
+<label class="nzm-fq__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="screen-reader-text">Search the questions</span><input type="search" placeholder="Search questions, e.g. insurance" data-nzm-faq-search></label></div>
+<aside class="nzm-fq-hours"><p class="nzm-fq-hours__title">Opening hours</p>
+<div class="nzm-fq-hours__row"><span>Monday – Friday</span><strong>9:00 AM – 5:00 PM</strong></div>
+<div class="nzm-fq-hours__row"><span>Saturday</span><strong>9:00 AM – 2:00 PM</strong></div>
+<div class="nzm-fq-hours__row"><span>Sunday</span><strong>Closed</strong></div>
+<div class="nzm-fq-hours__em"><span class="nzm-fq-hours__ico">%s</span><div><strong>Emergency: open 24/7</strong><span>Our emergency doctors and staff work around the clock.</span></div></div></aside>
+</div>''' % svg('siren')) + \
+ html('<div class="nzm-fq alignwide">%s<p class="nzm-fq__none" data-nzm-faq-none hidden>No question matches your search. Call us on <a href="tel:+2348056339444">0805 633 9444</a> and we will help.</p></div>' % ''.join('<section class="nzm-fq__group" data-nzm-faq-group><h2>%s</h2>%s</section>' % (g, ''.join(items)) for g, items in faq_groups)) + \
+ mcta('Still have a question?', 'Our support team is here to help. Reach us on WhatsApp, Instagram or Facebook.', 'Message Us', WA, ('Instagram', 'https://www.instagram.com/nizamiye_hospital/'))
 
 # ---------- Feedback ----------
 def cinfo(icon, label, value): return '<li><span class="nzm-ico">%s</span><span><strong>%s</strong>%s</span></li>' % (svg(icon), label, value)

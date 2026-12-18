@@ -9,8 +9,6 @@ if ( $p && 'doctor' === $p->post_type ) {
 	$c = preg_replace( '/Danal(i|ı)o(g|ğ)lu/iu', 'Danali', $c );
 	wp_update_post( array( 'ID' => 7931, 'post_title' => 'Prof. Dr. Ahmed Danali', 'post_name' => 'prof-dr-ahmed-danali', 'post_content' => $c ) );
 	delete_post_meta( 7931, '_wp_old_slug' );
-	global $wpdb;
-	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->posts} WHERE post_parent = %d AND post_type = 'revision'", 7931 ) );
 	echo 'renamed 7931 -> ' . get_permalink( 7931 ) . "\n";
 }
 $t = (int) get_post_meta( 7818, '_nzm_prev_thumbnail', true );

@@ -102,5 +102,5 @@ depts = {
 }
 exec(open(os.path.join(os.path.dirname(__file__), 'dept_data.py')).read())
 for slug, d in depts.items():
-    open(os.path.join(OUT, slug + '.html'), 'w').write(dept_page(d))
+    open(os.path.join(OUT, slug.replace('/', '__') + '.html'), 'w').write(dept_page(d))
 print('built', ', '.join(depts))

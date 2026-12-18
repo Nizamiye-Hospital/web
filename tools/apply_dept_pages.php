@@ -8,9 +8,9 @@ if ( ! is_dir( $bak ) ) { mkdir( $bak, 0700 ); }
 $ts = gmdate( 'Ymd-His' );
 foreach ( $args as $slug ) {
 	$p = get_page_by_path( $slug );
-	$f = "$src/$slug.html";
+	$f = "$src/" . str_replace( '/', '__', $slug ) . ".html";
 	if ( ! $p || ! is_file( $f ) ) { echo "skip $slug\n"; continue; }
-	file_put_contents( "$bak/page-$slug-$ts.html", $p->post_content );
+	file_put_contents( "$bak/page-" . str_replace( '/', '__', $slug ) . "-$ts.html", $p->post_content );
 	$r = wp_update_post( array( 'ID' => $p->ID, 'post_content' => file_get_contents( $f ) ), true );
 	echo ( is_wp_error( $r ) ? 'FAIL ' : 'ok   ' ) . "$slug\n";
 }

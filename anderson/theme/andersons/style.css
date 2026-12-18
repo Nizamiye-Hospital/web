@@ -905,3 +905,26 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 @media (max-width: 640px) { .and-dir__grid { grid-template-columns: 1fr; } .and-dir__tools { position: static; } .and-dir__chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; } .and-dir__chips a { white-space: nowrap; } }
 .and-dir__chips a[aria-current] { background: var(--nzm-accent); border-color: var(--nzm-accent); color: #fff; }
 .and-dir__chips a[aria-current] span { background: rgba(255,255,255,.25); color: #fff; }
+
+/* Footer layout */
+.nzm-footer { padding: clamp(3rem, 6vw, 4.5rem) clamp(1.1rem, 4vw, 2rem) 0; }
+.and-footer__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; margin-top: 1.1rem; }
+.and-footer__meta .nzm-footer__group { margin: 0; }
+.and-footer__meta .nzm-social { margin: 0; }
+@media (max-width: 781px) {
+	.nzm-footer { padding-top: 2.75rem; font-size: .95rem; }
+	.and-footer__cols { display: grid !important; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem !important; }
+	.and-footer__cols > .wp-block-column { flex-basis: auto !important; margin: 0 !important; }
+	.and-footer__cols > .wp-block-column:first-child, .and-footer__cols > .wp-block-column:last-child { grid-column: 1 / -1; }
+	.and-footer__cols > .wp-block-column:first-child { padding-bottom: 1.75rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+	.and-footer__cols > .wp-block-column:first-child p { font-size: .95rem; line-height: 1.6; }
+	.nzm-footer__logo img { height: 44px; }
+	.nzm-footer h4 { margin-bottom: .8rem !important; font-size: .75rem !important; color: #FFC7B6; }
+	.nzm-footer ul { gap: .5rem; }
+	.and-footer__cols > .wp-block-column:last-child { background: rgba(255, 255, 255, .06); border-radius: 22px; padding: 1.3rem 1.25rem; }
+	.nzm-footer__contact { gap: .8rem !important; }
+	.nzm-footer__contact li { align-items: flex-start; }
+	.nzm-footer__bottom { margin-top: 2rem !important; padding: 1.2rem 4.75rem 1.6rem 0 !important; flex-direction: column; gap: .5rem !important; line-height: 1.5; }
+	.and-footer__sep { display: none; }
+	.and-footer__member { display: block; }
+}

@@ -5,9 +5,9 @@ return array(
 	'Surgery' => array(
 		array( 'general-surgery', 'General Surgery', '/general-surgery/', '', 'Planned and emergency surgery with modern techniques.' ),
 		array( 'neurosurgery', 'Neurosurgery', '/neurosurgery/', '', 'Surgical care of the brain, spine and nerves.' ),
-		array( 'orthopaedics-traumatology', 'Orthopaedic Surgery', '/orthopaedics-traumatology/', '', 'Bones, joints, injuries and fractures.' ),
+		array( 'orthopaedics-traumatology', 'Orthopedic Surgery', '/orthopaedics-traumatology/', '', 'Bones, joints, injuries and fractures.' ),
 		array( 'urology', 'Urology', '/urology/', '', 'Kidneys, urinary tract and men’s health.' ),
-		array( 'anaesthesiology', 'Anaesthesiology', '/anaesthesiology/', '', 'Safe anaesthesia and pain control.' ),
+		array( 'anaesthesiology', 'Anesthesiology', '/anaesthesiology/', '', 'Safe anesthesia and pain control.' ),
 	),
 	'Medicine' => array(
 		array( 'internal-medicine', 'Internal Medicine', '/internal-medicine/', '', 'Diagnosis and care of adult illnesses.' ),
@@ -16,7 +16,7 @@ return array(
 		array( 'neurology', 'Neurology', '/neurology/', '', 'Brain and nervous system conditions.' ),
 	),
 	'Women & Children' => array(
-		array( 'obstetrics-gynaecology', 'Obstetrics & Gynaecology', '/obstetrics-gynaecology/', $u . 'and-delivery-room.webp', 'Pregnancy, birth and women’s health.' ),
+		array( 'obstetrics-gynaecology', 'Obstetrics & Gynecology', '/obstetrics-gynaecology/', $u . 'and-delivery-room.webp', 'Pregnancy, birth and women’s health.' ),
 		array( 'pediatrics', 'Pediatrics', '/pediatrics/', '', 'Care for babies, children and teens.' ),
 	),
 	'Specialist Clinics' => array(
@@ -28,7 +28,7 @@ return array(
 		array( 'emergency-services', 'Emergency', '/emergency-services/', $u . 'and-emergency-entrance.webp', 'Emergency care and ambulance, 24/7.' ),
 		array( 'cath-lab-2', 'Angiography (Cath Lab)', '/cath-lab-2/', $u . 'and-angio-suite.webp', 'Heart and vessel imaging and treatment.' ),
 		array( 'radiology', 'Radiology', '/units/radiology/', '', 'Imaging and diagnostic radiology.' ),
-		array( 'labor-delivery-rooms', 'Labour & Delivery Rooms', '/labor-delivery-rooms/', $u . 'and-delivery-room-2.webp', 'Comfortable, safe childbirth.' ),
+		array( 'labor-delivery-rooms', 'Labor & Delivery Rooms', '/labor-delivery-rooms/', $u . 'and-delivery-room-2.webp', 'Comfortable, safe childbirth.' ),
 		array( 'laboratory', 'Laboratory', '/laboratory/', '', 'Accurate laboratory testing.' ),
 		array( 'operating-theatres', 'Operating Theatres', '/operating-theatres/', '', 'Modern operating theatres.' ),
 		array( 'pharmacy', 'Pharmacy', '/pharmacy/', '', 'In-hospital pharmacy.' ),

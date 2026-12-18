@@ -33,60 +33,57 @@ def mcta(title, text, btn, href, second=None):
 pages = {}
 
 # ---------- Check-up packages ----------
-rows = """Consultation (OPD)|1|1|1|1|1
-HBsAg rapid test|1|1|1|1|1
-HCV rapid test|1|1|1|1|1
-HIV rapid test|1|1|1|1|1
-Malaria (rapid, thick smear)|1|1|1|1|1
-Urinalysis|1|1|1|1|1
-Sedimentation (ESR)|1|1|1|1|1
-Full blood count|1|1|1|1|1
-TSH|1|1|1|1|1
-Fasting blood glucose|1|1|1|1|1
-Urea|1|1|1|1|1
-Creatinine|1|1|1|1|1
-ALT|1|1|1|1|1
-AST|1|1|1|1|1
-Total cholesterol|1|1|1|1|1
-Triglyceride|1|1|1|1|1
-LDL cholesterol|1|1|1|1|1
-HDL cholesterol|1|1|1|1|1
-Calcium|1|1|1|1|1
-Free T4|1|1|1|1|1
-Vitamin D|1|1|1|1|1
-Potassium|1|1|1|1|1
-Abdominopelvic ultrasound|1|1|1|1|1
-Chest X-ray|1|1|1|1|1
-ECG|1|1|1|1|1
-Sodium|0|1|1|1|1
-Uric acid|0|1|1|1|1
-Stool occult blood|0|1|1|1|1
-Total PSA|0|0|0|1|1
-Pap smear|0|1|1|0|0
-Bilateral mammography|0|1|1|0|0
-Ferritin|0|0|1|0|1
-Insulin|0|0|1|0|1
-HbA1c|0|0|1|0|1
-CEA|0|0|1|0|1
-Total protein|0|0|1|0|1
-Albumin|0|0|1|0|1
-Phosphorus|0|0|1|0|1
-Transthoracic echocardiography|0|0|1|0|1
-Dietitian consultation|0|0|1|0|1
-Dental consultation|0|0|1|0|1
-Breast ultrasound|0|0|1|0|0
-CA 15-3|0|0|1|0|0"""
-cols = ['Comprehensive', 'Comprehensive 40+ Male', 'Comprehensive 40+ Female', 'Exclusive Male', 'Exclusive Female']
-tick = '<span class="nzm-yes" aria-label="Included">%s</span>' % svg('alert').replace(I['alert'], '<path d="M5 12l5 5L20 7"/>')
-no = '<span class="nzm-no" aria-label="Not included">–</span>'
-trs = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (r.split('|')[0], ''.join('<td>%s</td>' % (tick if x == '1' else no) for x in r.split('|')[1:])) for r in rows.split('\n'))
-table = '<div class="nzm-table alignwide"><table><thead><tr><th scope="col">Test</th>%s</tr></thead><tbody>%s</tbody></table></div>' % (''.join('<th scope="col">%s</th>' % c for c in cols), trs)
-pages['checkup'] = intro('Why have a check-up?', 'Early detection means more successful treatment',
-  'Regular check-ups identify risk factors, detect disease early and catch complications of chronic illness before they progress. Medical counselling during a check-up can also help change habits such as smoking, alcohol use and an unhealthy diet.') + \
- html('<blockquote class="nzm-highlight alignwide"><p>The sooner a disease is noticed, the higher the success rate of treatment. Protect your health with a check-up once or twice a year, as your doctor advises.</p></blockquote>') + \
- head('Check-up packages', 'Compare what each package includes') + html(table) + \
+# Package contents from the old table, with its columns put in the right order (the old headers were swapped:
+# Pap smear/mammography were ticked under "Male", PSA under "Female"). Same packages as Anderson's Hospital.
+I.update({
+ 'fast': '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+ 'noalc': '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M9 21h6"/><path d="M4 4l16 16"/>',
+ 'pill': '<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/>',
+ 'bag': '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M12 11v5M9.5 13.5h5"/>',
+ 'woman': '<circle cx="12" cy="6" r="3"/><path d="M12 9c-3 0-4 3-4 5h8c0-2-1-5-4-5zM10 14v7M14 14v7"/>',
+})
+ALL = ['C', 'F40', 'M40', 'EF', 'EM']; P40 = ['F40', 'M40', 'EF', 'EM']; EXC = ['EF', 'EM']
+cu_groups = [
+ ('Consultations', [('Doctor consultation', ALL), ('Dietitian consultation', EXC), ('Dental consultation', EXC)]),
+ ('Infection screening', [('Hepatitis B (HBsAg) rapid test', ALL), ('Hepatitis C (HCV) rapid test', ALL), ('HIV rapid test', ALL), ('Malaria (rapid test, thick smear)', ALL)]),
+ ('Blood and urine', [('Full blood count', ALL), ('ESR (sedimentation rate)', ALL), ('Urinalysis', ALL), ('Stool occult blood', P40)]),
+ ('Diabetes and thyroid', [('Fasting blood glucose', ALL), ('HbA1c', EXC), ('Insulin', EXC), ('TSH', ALL), ('Free T4', ALL)]),
+ ('Kidney and liver', [('Urea', ALL), ('Creatinine', ALL), ('Uric acid', P40), ('ALT', ALL), ('AST', ALL), ('Total protein', EXC), ('Albumin', EXC)]),
+ ('Cholesterol', [('Total cholesterol', ALL), ('Triglycerides', ALL), ('LDL cholesterol', ALL), ('HDL cholesterol', ALL)]),
+ ('Minerals and vitamins', [('Calcium', ALL), ('Potassium', ALL), ('Sodium', P40), ('Phosphorus', EXC), ('Ferritin', EXC), ('Vitamin D', ALL)]),
+ ('Imaging and heart', [('ECG', ALL), ('Chest X-ray', ALL), ('Abdominal and pelvic ultrasound', ALL), ('Echocardiography (transthoracic)', EXC), ('Mammography (both breasts)', ['F40', 'EF']), ('Breast ultrasound', ['EF'])]),
+ ('Cancer screening', [('Pap smear', ['F40', 'EF']), ('PSA (prostate)', ['M40', 'EM']), ('CEA', EXC), ('CA 15-3', ['EF'])]),
+]
+cu_pk = [('M40', 'Comprehensive 40+', 'Men', 'Adds a PSA prostate test and more.', '40+'),
+         ('EM', 'Exclusive', 'Men', 'Our most complete check-up for men.', 'Exclu&shy;sive'),
+         ('F40', 'Comprehensive 40+', 'Women', 'Adds Pap smear, mammography and more.', '40+'),
+         ('EF', 'Exclusive', 'Women', 'Our most complete check-up for women.', 'Exclu&shy;sive'),
+         ('C', 'Comprehensive', 'Everyone', 'A complete yearly picture of your health.', 'Compre&shy;hensive')]
+def cu_count(k): return sum(1 for g, rs in cu_groups for n, ks in rs if k in ks)
+cu_yes = '<span class="nzm-cu__yes" aria-label="Included">✓</span>'
+cu_no = '<span class="nzm-cu__no" aria-label="Not included">–</span>'
+cu_table = '<table class="nzm-cu__table" aria-label="Check-up packages compared"><thead><tr><th scope="col" class="nzm-cu__testcol">Test</th>%s</tr></thead>%s</table>' % (
+  ''.join('<th scope="col"><small><span class="nzm-cu__l">%s</span><span class="nzm-cu__s">%s</span></small><span class="nzm-cu__l">%s</span><span class="nzm-cu__s">%s</span></th>' % (w, 'All' if w == 'Everyone' else w, n, sh) for k, n, w, d, sh in cu_pk),
+  ''.join('<tbody><tr class="nzm-cu__grp"><th colspan="6" scope="colgroup"><span>%s</span></th></tr>' % g + ''.join('<tr><th scope="row">%s</th>%s</tr>' % (n, ''.join('<td>%s</td>' % (cu_yes if k in ks else cu_no) for k, *_ in cu_pk)) for n, ks in rs) + '</tbody>' for g, rs in cu_groups))
+cu_prep = [('fast', 'Fast for at least 6 hours', 'before your appointment.'),
+        ('file', 'Bring previous reports', 'and any medical documents you have.'),
+        ('noalc', 'No alcohol or hard exercise', 'for at least 24 hours before.'),
+        ('pill', 'Pause non-prescribed vitamins', 'and supplements 48 hours before.'),
+        ('bag', 'Bring your current medicines', 'so your doctor can see them.'),
+        ('woman', 'Tell us if you might be pregnant', 'before any test or X-ray.'),
+        ('calendar', 'Avoid your period', 'female patients: book for a day outside menstruation.')]
+pages['checkup'] = html('''<div class="nzm-cu-intro alignwide">
+<div><p class="nzm-cu__eyebrow">Why have a check-up?</p><h2>Early detection means more successful treatment</h2>
+<p class="nzm-lead">Regular check-ups identify risk factors, detect disease early and catch complications of chronic illness before they progress.</p>
+<p>Medical counselling during a check-up can also help change habits such as smoking, alcohol use and an unhealthy diet.</p>
+<p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Book a Check-up</a><a class="nzm-btn nzm-btn--ghost" href="#packages">See the packages</a></p></div>
+<aside class="nzm-cu__note"><span class="nzm-cu__big">1–2×</span><strong>a year</strong><p>The sooner a disease is noticed, the higher the success rate of treatment. Protect your health with a check-up once or twice a year, as your doctor advises.</p></aside>
+</div>''' % WA) + \
  head('Before your check-up', 'A little preparation gives faster, more reliable results') + \
- html('<div class="nzm-prep alignwide">%s</div>' % checks(['Fast for at least 6 hours.', 'Bring your previous medical documents.', 'Avoid vigorous sport and alcohol for at least 24 hours.', 'Stop non-prescribed vitamins or supplements at least 48 hours before.', 'If you take any medication, bring it with you.', 'Tell your doctor if there is any chance you may be pregnant.', 'Women are advised not to have a check-up during their period.'], 'nzm-checks--grid')) + \
+ html('<div class="nzm-cu-prep alignwide">%s</div>' % ''.join('<div class="nzm-cu-prep__item"><span class="nzm-cu-prep__ico">%s</span><div><strong>%s</strong><span>%s</span></div></div>' % (svg(i), t, d) for i, t, d in cu_prep)) + \
+ html('<div id="packages"></div>') + head('Check-up packages', 'Every package starts with a doctor consultation. The 40+ and Exclusive packages add tests that matter more with age.') + \
+ html('<div class="nzm-cu-pk alignwide">%s</div>' % ''.join('<div class="nzm-cu-pk__card%s"><span class="nzm-cu-pk__who">%s</span><h3>%s</h3><p>%s</p><div class="nzm-cu-pk__count"><b>%d</b> tests and consultations</div></div>' % (' nzm-cu-pk__card--top' if k in EXC else '', w, n, d, cu_count(k)) for k, n, w, d, sh in cu_pk)) + \
+ html('<h3 class="nzm-cu__title alignwide">Compare what is included</h3><div class="nzm-cu__wrap alignwide">' + cu_table + '</div>') + \
  mcta('Book your check-up', 'Check-ups can be done on the day you visit. Message us to plan yours.', 'Book a Check-up', WA, ('Find a Doctor', '/doctors/'))
 
 # ---------- Telemedicine ----------

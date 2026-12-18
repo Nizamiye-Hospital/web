@@ -234,7 +234,7 @@ I['drip'] = '<path d="M9 3h6v8a3 3 0 0 1-6 0z"/><path d="M12 14v7M9 21h6"/>'
 amen = {'bed': 'Adjustable bed', 'bed2': 'Two beds', 'ac': '24/7 air conditioning', 'wardrobe': 'Wardrobe', 'bath': 'Private bathroom', 'monitor': 'Monitoring', 'shield': 'Isolation systems', 'drip': 'Infusion systems'}
 def tags(keys): return '<ul class="and-room__tags">%s</ul>' % ''.join('<li>%s%s</li>' % (ic('bed' if k == 'bed2' else k, 'and-room__tagico'), amen[k]) for k in keys)
 def room(img, title, text, keys, badge=''):
-    media = ('<img src="%s%s.webp" alt="%s at Anderson’s Hospital" loading="lazy">' % (P, img, title)) if img else '<span class="and-room__noimg">%s</span>' % ic('baby', 'and-room__bigico')
+    media = ('<img src="%s%s.webp" alt="%s at Anderson’s Hospital" loading="lazy">' % (P, img, title)) if img else '<span class="and-room__noimg">%s</span>' % ic('baby' if 'Baby' in title else 'drip', 'and-room__bigico')
     return '<article class="and-room">%s<div class="and-room__media">%s</div><div class="and-room__body"><h3>%s</h3><p>%s</p>%s</div></article>' % ('<span class="and-room__badge">%s</span>' % badge if badge else '', media, title, text, tags(keys))
 patient_rooms = [
  room('and-room-king', 'King Room', 'Our most exclusive room – spacious and private, with a lounge area for family and visitors.', ['bed', 'ac', 'wardrobe', 'bath'], 'Premium'),

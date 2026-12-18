@@ -133,6 +133,34 @@ quality = section(html('''<div class="and-feature">
 <figure class="and-quote and-quote--dark"><span class="and-quote__mark">“</span><blockquote>Discharge the illness, not the patient.</blockquote><figcaption>How we approach every treatment</figcaption></figure>
 </div>'''), 'and-section--white') + \
  section(html('<div class="nzm-cta alignwide"><h2>Building trust through quality</h2><p>For every patient, every time. Call our patient team to book an appointment – emergencies are open 24/7.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/contact/">Contact us</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality)):
+I['quote'] = '<path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/>'
+I['shieldh'] = '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>'
+I['respect'] = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+director = section(html('''<div class="and-letter alignwide">
+<aside class="and-letter__side">
+<figure class="and-letter__photo"><img src="/wp-content/uploads/2025/07/MG_3241-1030x686.jpg" alt="The Medical Director of Anderson’s Hospital in his office" loading="lazy"></figure>
+<div class="and-letter__card"><p class="nzm-eyebrow">A message from</p><strong>The Medical Director</strong><span>Anderson’s Hospital, Port Harcourt</span>
+<a class="nzm-btn" href="%s">Book an Appointment</a></div>
+</aside>
+<article class="and-letter__body">
+<p class="nzm-eyebrow">Dear patients and families</p>
+<h2>We are here for you, <em class="and-em">mind, body and spirit</em></h2>
+<p class="and-letter__lead">Health is one of life’s greatest treasures, yet even with the best intentions and precautions, illness can strike when we least expect it. It disrupts our daily routine, unsettles our families, and challenges us emotionally, mentally, and physically. Whether the condition is brief or long-lasting, mild or life-altering, one thing remains clear – there are times when we simply can’t face it alone.</p>
+<p>In these moments, we turn to those who have the skill and compassion to help us heal: doctors, nurses, and other health professionals. We come with questions, fears, and uncertainty – will we be diagnosed correctly? Will we recover? Where can we receive the care we deserve? Beyond treatment and medicine, what we truly need is reassurance, kindness, and a genuine human connection.</p>
+<blockquote class="and-pull">%s<p>At Anderson’s Hospital, we believe healing goes beyond prescriptions.</p></blockquote>
+<p>True care embraces the mind, body, and spirit. That’s why we are committed to delivering exceptional healthcare services powered by modern technology, while holding fast to the values of empathy, trust, and respect. We align ourselves with the WHO’s vision of health – not just the absence of disease, but a complete state of well-being.</p>
+<p>Our mission is to provide Nigerians with accessible, reliable, and ethical medical care. More than a hospital, Anderson’s is a symbol of compassion, innovation, and unwavering support on your journey to better health.</p>
+<p class="and-letter__close">Here’s to a future filled with strength, comfort, and good health.</p>
+<p class="and-letter__sign"><span>With warm regards,</span><strong>The Medical Director</strong><small>Anderson’s Hospital</small></p>
+</article>
+</div>''' % (TEL, ic('quote', 'and-pull__ico'))), 'and-section--white') + \
+ section(html('<div class="and-head"><p class="nzm-eyebrow">The values we hold fast to</p><h2>Empathy, trust and respect</h2></div>') +
+   html('<div class="and-values alignwide">%s</div>' % ''.join(
+     '<div class="and-value">%s<h3>%s</h3><p>%s</p></div>' % (ic(i, 'and-pledge__ico'), t, d) for i, t, d in [
+       ('heart', 'Empathy', 'Reassurance, kindness and a genuine human connection at every visit.'),
+       ('shieldh', 'Trust', 'Accessible, reliable and ethical medical care you can count on.'),
+       ('respect', 'Respect', 'Care for the whole person – mind, body and spirit.')])), 'and-section--sand') + \
+ section(html('<div class="nzm-cta alignwide"><h2>Your journey to better health starts here</h2><p>Call our patient team to book an appointment – emergencies are open 24/7.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/doctors/">Meet our doctors</a></p></div>' % TEL))
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

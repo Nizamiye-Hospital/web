@@ -421,3 +421,9 @@ add_action( 'wp_footer', function () {
 	if ( ! is_page( 'insurance' ) ) { return; }
 	echo '<script>(function(){var i=document.querySelector("[data-nzm-ins-search]");if(!i)return;var it=[].slice.call(document.querySelectorAll("[data-nzm-ins-item]")),n=document.querySelector(".nzm-ins__none");i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),a=0;it.forEach(function(x){var m=!q||x.getAttribute("data-nzm-ins-item").indexOf(q)>-1;x.hidden=!m;if(m)a++;});n.hidden=a>0;});})();</script>';
 } );
+
+/* Insurance page: search the insurer list */
+add_action( 'wp_footer', function () {
+	if ( ! is_page( 'insurance' ) ) { return; }
+	echo '<script>(function(){var i=document.querySelector("[data-aso-ins-search]");if(!i)return;var it=[].slice.call(document.querySelectorAll("[data-aso-ins-item]")),n=document.querySelector(".aso-ins__none");i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),a=0;it.forEach(function(x){var m=!q||x.getAttribute("data-aso-ins-item").indexOf(q)>-1;x.hidden=!m;if(m)a++;});n.hidden=a>0;});})();</script>';
+} );

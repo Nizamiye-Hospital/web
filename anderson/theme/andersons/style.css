@@ -1022,3 +1022,40 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .and-room__tagico svg { width: 14px; height: 14px; fill: none; stroke: var(--nzm-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 1000px) { .and-rooms, .and-rooms--patient { grid-template-columns: 1fr 1fr; } .and-rooms--patient .and-room, .and-rooms--patient .and-room:nth-child(-n+2) { grid-column: auto; } }
 @media (max-width: 640px) { .and-rooms, .and-rooms--patient { grid-template-columns: 1fr; } }
+
+/* Visiting hours */
+.and-vh { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.and-vh__cards { display: grid; gap: 1rem; }
+.and-vh__card { display: flex; align-items: center; gap: 1.3rem; background: var(--nzm-sand); border-radius: 28px; padding: 1.6rem 1.75rem; }
+.and-vh__card--dark { background: linear-gradient(145deg, var(--nzm-navy) 0%, var(--nzm-blue) 100%); color: #fff; }
+.and-vh__ico { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 24px; background: #fff; }
+.and-vh__ico svg { width: 38px; height: 38px; fill: none; stroke: var(--nzm-accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.and-vh__card--dark .and-vh__ico { background: rgba(255,255,255,.12); }
+.and-vh__card--dark .and-vh__ico svg { stroke: #FFC7B6; }
+.and-vh__label { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--nzm-accent); }
+.and-vh__card--dark .and-vh__label { color: #FFC7B6; }
+.and-vh__time { display: block; font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; color: var(--nzm-navy); margin: .2rem 0; font-weight: 600; }
+.and-vh__time small { font-size: .45em; letter-spacing: .05em; }
+.and-vh__card--dark .and-vh__time { color: #fff; }
+.and-vh__sub { display: block; font-size: .9rem; color: var(--nzm-muted); }
+.and-vh__card--dark .and-vh__sub { color: #C9D5F2; }
+.and-tl { background: #fff; border-radius: 28px; padding: clamp(1.4rem, 3vw, 2.2rem); box-shadow: 0 16px 40px -30px rgba(20, 42, 79, .55); display: grid; gap: 1rem; }
+.and-tl__row { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 1rem; }
+.and-tl__name { font-weight: 700; color: var(--nzm-navy); }
+.and-tl__track { position: relative; height: 48px; border-radius: 14px; background: repeating-linear-gradient(90deg, var(--nzm-sky-2) 0, var(--nzm-sky-2) calc(12.5% - 1px), #EFE4D6 calc(12.5% - 1px), #EFE4D6 12.5%); }
+.and-tl__bar { position: absolute; top: 5px; bottom: 5px; display: grid; place-items: center; border-radius: 11px; background: var(--nzm-accent); color: #fff; font-weight: 700; font-size: .9rem; white-space: nowrap; box-shadow: 0 8px 20px -10px rgba(232, 121, 94, .8); }
+.and-tl__bar--dark { background: var(--nzm-navy); box-shadow: 0 8px 20px -10px rgba(20, 42, 79, .8); }
+.and-tl__track--scale { height: 20px; background: none; }
+.and-tl__track--scale span { position: absolute; top: 0; transform: translateX(-50%); font-size: .78rem; color: var(--nzm-muted); white-space: nowrap; }
+.and-tl__track--scale span:first-child { transform: none; }
+.and-tl__track--scale span:last-child { transform: translateX(-100%); }
+@media (max-width: 781px) { .and-vh { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+	.and-vh__card { padding: 1.2rem 1.25rem; gap: 1rem; border-radius: 22px; }
+	.and-vh__ico { width: 60px; height: 60px; border-radius: 20px; }
+	.and-vh__ico svg { width: 32px; height: 32px; }
+	.and-tl__row { grid-template-columns: 46px 1fr; gap: .6rem; }
+	.and-tl__name { font-size: .85rem; }
+	.and-tl__bar { font-size: .74rem; }
+	.and-tl__track--scale span { font-size: .66rem; }
+}

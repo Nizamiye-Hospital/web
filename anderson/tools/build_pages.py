@@ -269,6 +269,35 @@ rooms = section(html('''<div class="and-feature">
  section(html('<div class="and-head" id="intensive-care"><p class="nzm-eyebrow">Critical care</p><h2>Intensive care</h2><p>Round-the-clock monitoring and life-saving care for adults, heart patients and newborns.</p></div>') +
    html('<div class="and-rooms alignwide">%s</div>' % ''.join(icu_rooms)), 'and-section--sand') + \
  section(html('<div class="nzm-cta alignwide"><h2>Planning a stay or a visit?</h2><p>Call our patient team to ask about rooms, or check visiting hours before you come.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/visiting-hours/">Visiting hours</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms)):
+# Visiting hours
+I['ward'] = '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>'
+I['icu'] = '<path d="M3 12h4l2-5 4 10 2-5h6"/>'
+I['quiet'] = '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>'
+I['team'] = '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5"/>'
+I['change'] = '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'
+VH0, VH1 = 12, 20   # timeline from 12 noon to 8 PM
+def vbar(a, b): return 'left:%.2f%%;width:%.2f%%' % ((a - VH0) * 100 / (VH1 - VH0), (b - a) * 100 / (VH1 - VH0))
+def hlabel(h): return '%d %s' % (h - 12 if h > 12 else h, 'PM' if h >= 12 else 'AM')
+visiting = section(html('''<div class="and-vh alignwide">
+<div class="and-vh__intro"><p class="nzm-eyebrow">Plan your visit</p><h2>Visit your loved ones <em class="and-em">at the right time</em></h2>
+<p class="nzm-lead">Family and friends are welcome during the hours below. Keeping to these times helps every patient rest and get uninterrupted care.</p></div>
+<div class="and-vh__cards">
+<div class="and-vh__card">%s<div><span class="and-vh__label">Wards</span><strong class="and-vh__time">4:00 – 7:00 <small>PM</small></strong><span class="and-vh__sub">Every day</span></div></div>
+<div class="and-vh__card and-vh__card--dark">%s<div><span class="and-vh__label">ICU (Intensive Care Unit)</span><strong class="and-vh__time">3:00 – 5:00 <small>PM</small></strong><span class="and-vh__sub">Every day</span></div></div>
+</div>
+</div>''' % (ic('ward', 'and-vh__ico'), ic('icu', 'and-vh__ico'))), 'and-section--white') + \
+ section(html('''<div class="and-head"><p class="nzm-eyebrow">At a glance</p><h2>Visiting times through the day</h2></div>
+<div class="and-tl alignwide" role="img" aria-label="Wards open to visitors 4 to 7 PM; ICU 3 to 5 PM">
+<div class="and-tl__row"><span class="and-tl__name">Wards</span><div class="and-tl__track"><span class="and-tl__bar" style="%s">4 – 7 PM</span></div></div>
+<div class="and-tl__row"><span class="and-tl__name">ICU</span><div class="and-tl__track"><span class="and-tl__bar and-tl__bar--dark" style="%s">3 – 5 PM</span></div></div>
+<div class="and-tl__row and-tl__row--scale"><span class="and-tl__name"></span><div class="and-tl__track and-tl__track--scale">%s</div></div>
+</div>''' % (vbar(16, 19), vbar(15, 17), ''.join('<span style="left:%.2f%%">%s</span>' % ((h - VH0) * 100 / (VH1 - VH0), hlabel(h)) for h in range(VH0, VH1 + 1, 2)))), 'and-section--sand') + \
+ section(html('<div class="and-head"><p class="nzm-eyebrow">Good to know</p><h2>When you visit</h2></div>') +
+   html('<div class="and-values alignwide">%s</div>' % ''.join('<div class="and-value">%s<h3>%s</h3><p>%s</p></div>' % (ic(i, 'and-pledge__ico'), t, d) for i, t, d in [
+     ('quiet', 'Keep it peaceful', 'Help us keep a calm, restful environment for every patient.'),
+     ('team', 'Follow our team', 'Please follow hospital guidelines and the instructions of our medical team.'),
+     ('change', 'Times can change', 'Visiting may be adjusted for a patient’s condition or special medical needs.')])), 'and-section--white') + \
+ section(html('<div class="nzm-cta alignwide"><h2>Not sure if you can visit?</h2><p>Call our patient team before you come – we will tell you the best time to see your loved one.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/rooms-and-suits/">Rooms &amp; Suites</a></p></div>' % TEL))
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms), ('visiting-hours', visiting)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

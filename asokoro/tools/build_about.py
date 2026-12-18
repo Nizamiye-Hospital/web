@@ -91,7 +91,7 @@ pages['our-quality-policy'] = feature('Our commitment', 'Safe, ethical, <em clas
 # ---------- From the Medical Director (Nizamiye's letter) ----------
 pages['from-the-medical-director'] = section(html('''<div class="and-letter alignwide">
 <aside class="and-letter__side">
-<figure class="and-letter__photo"><img src="%snzm-photo-prof-dr-ibrahim-yanmis.webp" alt="Prof. Dr. Ibrahim Yanmış, Medical Director of Nizamiye Exclusive Clinics" style="object-position:50% 22%" loading="lazy"></figure>
+<figure class="and-letter__photo"><img src="%snzm-photo-prof-dr-ibrahim-yanmis.webp" alt="Prof. Dr. Ibrahim Yanmış, Medical Director of Nizamiye Exclusive Clinics" style="object-position:50%% 22%%" loading="lazy"></figure>
 <div class="and-letter__card"><p class="nzm-eyebrow">A message from</p><strong>Prof. Dr. Ibrahim Yanmış</strong><span>Medical Director, Nizamiye Exclusive Clinics</span>
 <a class="nzm-btn" href="%s">Book a Consultation</a></div>
 </aside>

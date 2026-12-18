@@ -1,0 +1,222 @@
+[
+ {
+  "name": "Prof. Dr. Ibrahim Yanmış",
+  "slug": "prof-dr-ibrahim-yanmis",
+  "job": "Medical Director",
+  "terms": [],
+  "term_names": [],
+  "photo": "",
+  "photo_url": "/wp-content/uploads/2025/07/MG_3241-1030x686.jpg",
+  "order": -1
+ },
+ {
+  "name": "Dr. Shaat Ashraf",
+  "slug": "dr-shaat-ashraf",
+  "job": "Cardiologist",
+  "terms": [
+   "cardiology"
+  ],
+  "term_names": [
+   "Cardiology"
+  ],
+  "photo": "and-dr-shaat-ashraf.webp",
+  "order": 0
+ },
+ {
+  "name": "Dr. Ahmad Shahwan",
+  "slug": "dr-ahmad-shahwan",
+  "job": "General Surgeon",
+  "terms": [
+   "general-surgery"
+  ],
+  "term_names": [
+   "General Surgery"
+  ],
+  "photo": "and-dr-ahmad-shahwan.webp",
+  "order": 1
+ },
+ {
+  "name": "Dr. Abdelrahman Alfarra",
+  "slug": "dr-abdelrahman-alfarra",
+  "job": "Orthopaedic Surgeon",
+  "terms": [
+   "orthopaedics-traumatology"
+  ],
+  "term_names": [
+   "Orthopaedic Surgery"
+  ],
+  "photo": "and-dr-abdelrahman-alfarra.webp",
+  "order": 2
+ },
+ {
+  "name": "Dr. Ahmed Abuzarifa",
+  "slug": "dr-ahmed-abuzarifa",
+  "job": "Urologist",
+  "terms": [
+   "urology"
+  ],
+  "term_names": [
+   "Urology"
+  ],
+  "photo": "and-dr-ahmed-abuzarifa.webp",
+  "order": 3
+ },
+ {
+  "name": "Dr. Erol Dermitas",
+  "slug": "dr-erol-dermitas",
+  "job": "ENT Surgeon",
+  "terms": [
+   "ent"
+  ],
+  "term_names": [
+   "ENT (Ear, Nose & Throat)"
+  ],
+  "photo": "and-dr-erol-dermitas.webp",
+  "order": 4
+ },
+ {
+  "name": "Dr. Abdullah Mohamed Wajih El-Kishawi",
+  "slug": "dr-abdullah-mohamed-wajih-el-kishawi",
+  "job": "Internal Medicine Specialist & Nephrologist",
+  "terms": [
+   "internal-medicine",
+   "nephrology"
+  ],
+  "term_names": [
+   "Internal Medicine",
+   "Nephrology & Dialysis"
+  ],
+  "photo": "and-dr-abdullah-mohamed-wajih-el-kishawi.webp",
+  "order": 5
+ },
+ {
+  "name": "Dr. Mahmoud Said Salih Shbair",
+  "slug": "dr-mahmoud-said-salih-shbair",
+  "job": "Paediatrician",
+  "terms": [
+   "pediatrics"
+  ],
+  "term_names": [
+   "Paediatrics"
+  ],
+  "photo": "and-dr-mahmoud-said-salih-shbair.webp",
+  "order": 6
+ },
+ {
+  "name": "Dr. Salam Zedan Abdel Yehia",
+  "slug": "dr-salam-zedan-abdel-yehia",
+  "job": "Radiologist",
+  "terms": [
+   "radiology"
+  ],
+  "term_names": [
+   "Radiology"
+  ],
+  "photo": "and-dr-salam-zedan-abdel-yehia.webp",
+  "order": 7
+ },
+ {
+  "name": "Dr. Anyanwu Edna",
+  "slug": "dr-anyanwu-edna",
+  "job": "Dentist",
+  "terms": [
+   "dentistry"
+  ],
+  "term_names": [
+   "Dentistry"
+  ],
+  "photo": "and-dr-anyanwu-edna.webp",
+  "order": 8
+ },
+ {
+  "name": "Dr. Salman Sallam",
+  "slug": "dr-salman-sallam",
+  "job": "Dentist",
+  "terms": [
+   "dentistry"
+  ],
+  "term_names": [
+   "Dentistry"
+  ],
+  "photo": "and-dr-salman-sallam.webp",
+  "order": 8
+ },
+ {
+  "name": "Dr. Agulehi Felicia Nkemdirim",
+  "slug": "dr-agulehi-felicia-nkemdirim",
+  "job": "General Practitioner",
+  "terms": [
+   "general-practice"
+  ],
+  "term_names": [
+   "General Practice"
+  ],
+  "photo": "and-dr-agulehi-felicia-nkemdirim.webp",
+  "order": 9
+ },
+ {
+  "name": "Dr. Onyeukwu Treasure Munachimso",
+  "slug": "dr-onyeukwu-treasure-munachimso",
+  "job": "General Practitioner",
+  "terms": [
+   "general-practice"
+  ],
+  "term_names": [
+   "General Practice"
+  ],
+  "photo": "and-dr-onyeukwu-treasure-munachimso.webp",
+  "order": 9
+ },
+ {
+  "name": "Dr. Oyakhire Aizenosa Olohita",
+  "slug": "dr-oyakhire-aizenosa-olohita",
+  "job": "General Practitioner",
+  "terms": [
+   "general-practice"
+  ],
+  "term_names": [
+   "General Practice"
+  ],
+  "photo": "and-dr-oyakhire-aizenosa-olohita.webp",
+  "order": 9
+ },
+ {
+  "name": "Dr. Chukwuka Ogudia Obeme",
+  "slug": "dr-chukwuka-ogudia-obeme",
+  "job": "General Practitioner",
+  "terms": [
+   "general-practice"
+  ],
+  "term_names": [
+   "General Practice"
+  ],
+  "photo": "",
+  "order": 9
+ },
+ {
+  "name": "Dr. Marcus Biebele",
+  "slug": "dr-marcus-biebele",
+  "job": "General Practitioner",
+  "terms": [
+   "general-practice"
+  ],
+  "term_names": [
+   "General Practice"
+  ],
+  "photo": "",
+  "order": 9
+ },
+ {
+  "name": "Dr. Ray Desire Offiong",
+  "slug": "dr-ray-desire-offiong",
+  "job": "General Practitioner",
+  "terms": [
+   "general-practice"
+  ],
+  "term_names": [
+   "General Practice"
+  ],
+  "photo": "",
+  "order": 9
+ }
+]

@@ -1108,3 +1108,36 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .and-faq__chips { list-style: none; padding: 0 !important; margin: .2rem 0 1rem !important; display: flex; flex-wrap: wrap; gap: .4rem; }
 .and-faq__chips li { background: var(--nzm-sky-2); border: 1px solid #EFE4D6; border-radius: 999px; padding: .3rem .8rem; font-size: .88rem; color: var(--nzm-navy); }
 .and-faq__item[hidden], .and-faq__group[hidden] { display: none; }
+
+/* Feedback */
+.and-shifts { display: grid; gap: .9rem; }
+.and-shifts__title { font-family: Fraunces, Georgia, serif; font-size: 1.35rem; color: var(--nzm-navy); margin: 0; }
+.and-shift { display: flex; align-items: center; gap: 1.1rem; background: var(--nzm-sand); border: 2px solid transparent; border-radius: 24px; padding: 1.2rem 1.4rem; transition: border-color .2s, background .2s; }
+.and-shift__ico { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 20px; background: #fff; }
+.and-shift__ico svg { width: 30px; height: 30px; fill: none; stroke: var(--nzm-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.and-shift div > strong { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.15rem; color: var(--nzm-navy); }
+.and-shift__when { display: block; color: var(--nzm-muted); font-size: .9rem; }
+.and-shift div > a { display: inline-block; margin-top: .25rem; font-weight: 700; color: var(--nzm-accent); text-decoration: none; font-size: 1.05rem; }
+.and-shift__now { display: none; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #1F8A55; background: #E2F4EA; border-radius: 999px; padding: .15rem .6rem; margin-bottom: .3rem; }
+.and-shift.is-now { background: #fff; border-color: var(--nzm-accent); box-shadow: 0 14px 34px -24px rgba(232, 121, 94, .8); }
+.and-shift.is-now .and-shift__now { display: inline-block; }
+.and-shift.is-now .and-shift__ico { background: #FCE6DF; }
+.and-fb { max-width: 860px; margin-left: auto !important; margin-right: auto !important; background: #fff; border-radius: 32px; padding: clamp(1.6rem, 4vw, 3rem); box-shadow: 0 20px 50px -34px rgba(20, 42, 79, .55); scroll-margin-top: 130px; }
+.and-fb__head h2 { margin: .2rem 0 .5rem !important; }
+.and-fb__head p:last-child { color: var(--nzm-muted); margin: 0 0 1.6rem; }
+.and-fb__form { display: grid; gap: 1.2rem; }
+.and-fb__types { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.and-fb__types legend { font-weight: 700; color: var(--nzm-navy); margin-bottom: .6rem; padding: 0; }
+.and-fb__type input { position: absolute; opacity: 0; pointer-events: none; }
+.and-fb__type span { display: inline-block; padding: .6rem 1.15rem; border-radius: 999px; border: 1.5px solid #EFE4D6; background: var(--nzm-sky-2); font-weight: 600; color: var(--nzm-navy); cursor: pointer; transition: all .15s; }
+.and-fb__type input:checked + span { background: var(--nzm-accent); border-color: var(--nzm-accent); color: #fff; }
+.and-fb__type input:focus-visible + span { outline: 3px solid rgba(232, 121, 94, .35); outline-offset: 2px; }
+.and-fb__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.and-fb__form label > span { display: block; font-weight: 600; color: var(--nzm-navy); font-size: .92rem; margin-bottom: .35rem; }
+.and-fb__form input[type="text"], .and-fb__form input[type="date"], .and-fb__form textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--nzm-ink); background: var(--nzm-sky-2); border: 1.5px solid #EFE4D6; border-radius: 16px; padding: .8rem 1rem; transition: border-color .15s, background .15s; }
+.and-fb__form input:focus, .and-fb__form textarea:focus { outline: 0; border-color: var(--nzm-accent); background: #fff; }
+.and-fb__form textarea { resize: vertical; min-height: 140px; }
+.and-fb__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; }
+.and-fb__actions .nzm-btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.and-fb__note { color: var(--nzm-muted); font-size: .85rem; }
+@media (max-width: 640px) { .and-fb__grid { grid-template-columns: 1fr; } .and-shift { padding: 1rem 1.1rem; } }

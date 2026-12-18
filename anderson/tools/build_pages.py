@@ -354,6 +354,38 @@ faq = section(html('''<div class="and-feature">
 </div>''' % ic('siren', 'and-hours__ico')), 'and-section--white') + \
  section(html('<div class="and-faq alignwide">%s<p class="and-dir__none" data-and-faq-none hidden>No question matches your search. Call us on <a href="%s">+234 813 182 1516</a> and we will help.</p></div>' % (''.join('<section class="and-faq__group" data-and-faq-group><h2>%s</h2>%s</section>' % (g, ''.join(faq_q(q, a) for q, a in items)) for g, items in faq_items), TEL)), 'and-section--sand') + \
  section(html('<div class="nzm-cta alignwide"><h2>Still have a question?</h2><p>Our team is happy to help – call us, or send us a message on Instagram.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="https://www.instagram.com/andersonshospital/">Message us on Instagram</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms), ('visiting-hours', visiting), ('patients-right', prights), ('faq', faq)):
+# Feedback
+I['sun'] = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+I['moon'] = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+I['insta'] = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'
+def shift(icon, who, when, num, tel, key):
+    return '<div class="and-shift" data-and-shift="%s">%s<div><span class="and-shift__now">On duty now</span><strong>%s</strong><span class="and-shift__when">%s</span><a href="tel:%s">%s</a></div></div>' % (key, ic(icon, 'and-shift__ico'), who, when, tel, num)
+fb_types = [('compliment', 'Compliment'), ('suggestion', 'Suggestion'), ('complaint', 'Complaint')]
+feedback = section(html('''<div class="and-feature">
+<div><p class="nzm-eyebrow">Your voice matters</p><h2>We would love to <em class="and-em">hear from you</em></h2>
+<p class="nzm-lead">Tell us what went well, what we can do better, or anything that worried you. Every message is read by our management team.</p>
+<p class="and-hero__btns"><a class="nzm-btn" href="#feedback-form">Write to us</a></p></div>
+<div class="and-shifts"><p class="and-shifts__title">Speak to a shift manager</p>%s%s</div>
+</div>''' % (shift('sun', 'Day Shift Manager', 'Before 5:00 PM', '+234 811 695 0787', '+2348116950787', 'day'), shift('moon', 'Night Shift Manager', 'After 5:00 PM', '+234 706 999 9298', '+2347069999298', 'night'))), 'and-section--white') + \
+ section(html('''<div class="and-fb alignwide" id="feedback-form">
+<div class="and-fb__head"><p class="nzm-eyebrow">Feedback form</p><h2>Share your experience</h2><p>When you press send, your email app opens with your message ready – just press send there.</p></div>
+<form class="and-fb__form" data-and-feedback data-to="info@andersonshospital.com">
+<fieldset class="and-fb__types"><legend>What would you like to share?</legend>%s</fieldset>
+<div class="and-fb__grid">
+<label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+<label><span>Phone or email</span><input type="text" name="contact" autocomplete="email" placeholder="So we can reply"></label>
+<label><span>Department or service</span><input type="text" name="dept" placeholder="For example, Emergency"></label>
+<label><span>Date of your visit</span><input type="date" name="date"></label>
+</div>
+<label class="and-fb__msg"><span>Your message</span><textarea name="message" rows="6" required placeholder="Tell us what happened"></textarea></label>
+<div class="and-fb__actions"><button type="submit" class="nzm-btn">Send feedback</button><span class="and-fb__note">Please don’t include card numbers or other sensitive details.</span></div>
+</form>
+</div>''' % ''.join('<label class="and-fb__type"><input type="radio" name="type" value="%s"%s><span>%s</span></label>' % (n, ' checked' if n == 'suggestion' else '', l) for n, l in fb_types)), 'and-section--sand') + \
+ section(html('<div class="and-head"><p class="nzm-eyebrow">Other ways to reach us</p><h2>We are always listening</h2></div>') +
+   html('<div class="and-values alignwide">%s</div>' % ''.join('<div class="and-value">%s<h3>%s</h3><p>%s</p></div>' % (ic(i, 'and-pledge__ico'), t, d) for i, t, d in [
+     ('phone', 'Call us', '<a href="%s">+234 813 182 1516</a><br>Open 24/7' % TEL),
+     ('mail', 'Email us', '<a href="mailto:info@andersonshospital.com">info@andersonshospital.com</a>'),
+     ('insta', 'Message us', '<a href="https://www.instagram.com/andersonshospital/">@andersonshospital</a> on Instagram')])), 'and-section--white')
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms), ('visiting-hours', visiting), ('patients-right', prights), ('faq', faq), ('feedback', feedback)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

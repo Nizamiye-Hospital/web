@@ -1314,3 +1314,6 @@ h1, h2 { font-weight: 600; }
 @media (max-width: 560px) { .aso-ins__grid { grid-template-columns: 1fr; } }
 
 .and-pull__ico { line-height: 0; display: inline-flex; }
+
+/* Dark call-to-action band: hovered main button turns white with dark text (it used to go pale blue with white text) */
+.nzm-cta .nzm-btn:hover { background: #fff; border-color: #fff; color: var(--nzm-navy) !important; }

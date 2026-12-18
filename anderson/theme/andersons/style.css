@@ -1289,3 +1289,6 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .nzm-dp__ico svg, .nzm-dp__chipico svg { stroke: var(--nzm-accent); }
 
 .and-pull__ico { line-height: 0; display: inline-flex; }
+
+/* Dark call-to-action band: hovered main button turns white with red text (it used to go pale blue with white text) */
+.nzm-cta .nzm-btn:hover { background: #fff; border-color: #fff; color: var(--nzm-accent) !important; }

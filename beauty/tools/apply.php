@@ -12,7 +12,7 @@ $up    = wp_upload_dir( '2026/12' )['path'];
 
 // Attachment for a file already in uploads/2026/12 (created once, then reused).
 function nb_attachment( $name, $title ) {
-	global $up;
+	$up = wp_upload_dir( '2026/12' )['path'];
 	$ex = get_posts( array( 'post_type' => 'attachment', 'name' => sanitize_title( $name ), 'numberposts' => 1, 'post_status' => 'inherit' ) );
 	if ( $ex ) { return $ex[0]->ID; }
 	$file = "$up/$name-1600.webp";

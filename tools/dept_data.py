@@ -441,7 +441,7 @@ D['pediatrics'] = dict(
   outro=outro('Pediatrics Department'), reviews=True, **walkin('pediatricians'))
 
 D['pharmacy'] = dict(
-  name='Pharmacy', photos=['/wp-content/uploads/2025/01/MG_3322-Enhanced-NR-1.png'],
+  name='Pharmacy', photos=[],
   lead='A fully stocked pharmacy supporting every specialty at Nizamiye Hospital.',
   intro=['Our pharmacy stocks a wide range of medicines so patients and doctors have the quality treatments they need, when they need them.',
          'We are not just a dispensing unit – our pharmacists are part of your care team, and are happy to explain how to take your medicines and what side effects to look out for.'],

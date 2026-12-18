@@ -1292,3 +1292,6 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 
 /* Dark call-to-action band: hovered main button turns white with red text (it used to go pale blue with white text) */
 .nzm-cta .nzm-btn:hover { background: #fff; border-color: #fff; color: var(--nzm-accent) !important; }
+/* Call-to-action band: the second button stays an outline button */
+.nzm-cta .nzm-btn.nzm-btn--ghost-light { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff !important; }
+.nzm-cta .nzm-btn.nzm-btn--ghost-light:hover { background: rgba(255, 255, 255, .12); border-color: #fff; color: #fff !important; }

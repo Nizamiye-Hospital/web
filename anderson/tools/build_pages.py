@@ -206,7 +206,7 @@ prep = [('fast', 'Fast for at least 6 hours', 'before your appointment.'),
 tick = '<span class="and-cu__yes" aria-label="Included">✓</span>'
 dash = '<span class="and-cu__no" aria-label="Not included">–</span>'
 table = '<table class="and-cu__table" aria-label="Check-up packages compared"><thead><tr><th scope="col" class="and-cu__testcol">Test</th>%s</tr></thead>%s</table>' % (
-  ''.join('<th scope="col"><small>%s</small><span class="and-cu__l">%s</span><span class="and-cu__s">%s</span></th>' % (w, n, sh) for k, n, w, d, sh in cu_pk),
+  ''.join('<th scope="col"><small><span class="and-cu__l">%s</span><span class="and-cu__s">%s</span></small><span class="and-cu__l">%s</span><span class="and-cu__s">%s</span></th>' % (w, 'All' if w == 'Everyone' else w, n, sh) for k, n, w, d, sh in cu_pk),
   ''.join('<tbody><tr class="and-cu__grp"><th colspan="6" scope="colgroup"><span>%s</span></th></tr>' % g + ''.join('<tr><th scope="row">%s</th>%s</tr>' % (n, ''.join('<td>%s</td>' % (tick if k in ks else dash) for k, *_ in cu_pk)) for n, ks in rows) + '</tbody>' for g, rows in cu_groups))
 checkup = section(html('''<div class="and-feature">
 <div><p class="nzm-eyebrow">Why check up?</p><h2>Catch problems early, <em class="and-em">stay well</em></h2>

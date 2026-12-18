@@ -812,3 +812,6 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 @media (max-width: 900px) { .and-net { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 781px) { .and-mv { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .and-net { grid-template-columns: 1fr; } }
+.and-designed .entry-content > .and-section:first-child, .and-designed .wp-block-post-content > .and-section:first-child { margin-top: 0; }
+.and-designed .wp-block-post-content > * { margin-block-start: 0; }
+.and-net__here { position: static; display: inline-block; margin-bottom: .7rem; }

@@ -338,6 +338,13 @@
    "postTypes": [
     "page"
    ]
+  },
+  {
+   "name": "designed",
+   "title": "Designed page (full width)",
+   "postTypes": [
+    "page"
+   ]
   }
  ]
 }

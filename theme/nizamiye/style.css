@@ -970,3 +970,9 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 .nzm-dp__outro { margin-top: 2rem !important; font-size: 1.05rem; color: var(--nzm-navy); font-style: italic; }
 @media (max-width: 900px) { .nzm-dp__why { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .nzm-dp__treat, .nzm-dp__services, .nzm-dp__why { grid-template-columns: 1fr; } .nzm-dp__gallery { aspect-ratio: 4 / 3; } }
+.nzm-dp__why { grid-template-columns: 1fr 1fr; }
+.nzm-dp__wcard:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 1.1rem; align-items: center; }
+.nzm-dp__wcard:first-child .nzm-dp__ico { grid-row: 1 / 3; margin: 0; width: 60px; height: 60px; }
+.nzm-dp__wcard:first-child h3 { font-size: 1.2rem !important; }
+@media (max-width: 900px) { .nzm-dp__why { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .nzm-dp__why { grid-template-columns: 1fr; } .nzm-dp__wcard:first-child { grid-template-columns: 1fr; } .nzm-dp__wcard:first-child .nzm-dp__ico { grid-row: auto; margin-bottom: .9rem; } }

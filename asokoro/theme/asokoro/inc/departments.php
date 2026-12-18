@@ -18,10 +18,10 @@ return array(
 	),
 	'Wellness' => array(
 		array( 'physiotherapy', 'Physiotherapy', '/physiotherapy/', $u . 'aso-physio-1-1600.webp', 'Rehabilitation, pain relief and movement.' ),
-		array( 'dietitian-services', 'Dietitian Services', '/dietitian-services/', $u . 'aso-dietician-1600.webp', 'Nutrition advice and diet plans.' ),
+		array( 'dietitian-services', 'Dietitian Services', '/internal-branches/dietitian-services/', $u . 'aso-dietician-1600.webp', 'Nutrition advice and diet plans.' ),
 	),
 	'Diagnostics & Services' => array(
-		array( 'radiology', 'Radiology', '/radiology/', '', 'Imaging for accurate diagnosis.' ),
+		array( 'radiology', 'Radiology', '/units/radiology/', '', 'Imaging for accurate diagnosis.' ),
 		array( 'pharmacy', 'Pharmacy', '/pharmacy/', $u . 'aso-pharmacy-1600.webp', 'In-clinic pharmacy.' ),
 		array( 'checkup', 'Check-up', '/checkup/', '', 'Health check-up packages.' ),
 	),

@@ -24,8 +24,8 @@ def tile(img, title, text, href='', wide=False):
 
 clinics = [('Internal Medicine', '/internal-medicine/'), ('Cardiology', '/cardiology/'), ('Dermatology', '/dermatology/'),
            ('Obstetrics &amp; Gynaecology', '/obstetrics-gynaecology/'), ('Pediatrics', '/pediatrics/'), ('Eye Clinic', '/ophthalmology-eye-clinic/'),
-           ('ENT', '/ent/'), ('Dental Clinic', '/dental-clinic/'), ('Physiotherapy', '/physiotherapy/'), ('Dietitian Services', '/dietitian-services/'),
-           ('Radiology', '/radiology/'), ('Pharmacy', '/pharmacy/'), ('Check-up', '/checkup/')]
+           ('ENT', '/ent/'), ('Dental Clinic', '/dental-clinic/'), ('Physiotherapy', '/physiotherapy/'), ('Dietitian Services', '/internal-branches/dietitian-services/'),
+           ('Radiology', '/units/radiology/'), ('Pharmacy', '/pharmacy/'), ('Check-up', '/checkup/')]
 
 home = section(html('''
 <div class="and-hero__grid">

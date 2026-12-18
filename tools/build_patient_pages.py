@@ -309,10 +309,22 @@ def mono(n):
         if k in n: return v
     w = [x for x in n.replace('–', ' ').replace('(', ' ').split() if x[:1].isalpha()]
     return (w[0][:2] if len(w) == 1 else w[0][0] + w[1][0]).upper() if not n.startswith('MSO') else 'MSO'
+I['building'] = '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>'
+I['flag'] = '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'
+I['landmark'] = '<path d="M3 21h18M5 18h14M6 18v-7M10 18v-7M14 18v-7M18 18v-7M3 10l9-6 9 6z"/>'
+I['wallet'] = '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18M6 6l9-3 1 3"/>'
+I['handshake'] = '<path d="M2 12l4-4 4 2 3-2 3 2 4-2 2 2"/><path d="M7 13l3 3a1.5 1.5 0 0 0 2-2M10 16l2 2a1.5 1.5 0 0 0 2-2l-1-1M13 17l1 1a1.5 1.5 0 0 0 2-2l-3-3"/>'
 I['idcard'] = '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h4"/>'
 I['check2'] = '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/>'
 pages['insurance'] = intro('Insurance', 'Use your health insurance at Nizamiye Hospital',
-    'We work with %d Nigerian HMOs and international insurers, so you can focus on getting better. Find your insurer below, and talk to our patient team if you have any questions about your cover.' % len(INSURERS)) + \
+    'We work with %d Nigerian HMOs and international insurers, as well as companies, embassies, government bodies and foundations – so you can focus on getting better. Find your insurer below, and talk to our patient team if you have any questions about your cover.' % len(INSURERS)) + \
+  head('Beyond insurance', 'Other organisations we work with, and ways to pay') + \
+  grid([card('building', 'Companies and corporates', 'Many organisations have agreements with us to cover their staff – and often their families. Ask your HR team, or ask us to check.'),
+        card('flag', 'Embassies and international organisations', 'We care for diplomatic staff, their families and the staff of international organisations, under their own cover or agreements.'),
+        card('landmark', 'Government and state bodies', 'We work with federal and state agencies and public institutions that cover care for their staff or the people they support.'),
+        card('heart', 'Foundations and NGOs', 'We partner with foundations, charities and non-governmental organisations that fund treatment for their beneficiaries.'),
+        card('wallet', 'Private patients', 'No insurance? You can pay for your care directly – our team will explain costs before treatment.'),
+        card('handshake', 'Become a partner', 'If your organisation would like an agreement with Nizamiye Hospital, message us and our team will get in touch.')]) + \
   head('Before your visit', 'Three things that make your visit smoother') + \
   grid([card('idcard', 'Bring your insurance card', 'Bring your insurance or HMO card and a photo ID to every visit.'),
         card('file', 'Check if you need approval', 'Some plans need an authorisation code from your insurer before tests or treatment. Ask your insurer, or ask us to help.'),

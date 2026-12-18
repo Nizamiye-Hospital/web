@@ -11,8 +11,8 @@ P = '/wp-content/uploads/2026/12/'
 TEL = 'tel:+2348131475461'
 PHONE = '+234 813 147 5461'
 WA = 'https://wa.me/2348131475461'
-ADDR = '129 Yakubu Gowon Crescent, Asokoro, Abuja'
-MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Nizamiye+Exclusive+Clinics+129+Yakubu+Gowon+Crescent+Asokoro+Abuja'
+ADDR = '129 Yakubu Gowon Crescent, Asokoro, Abuja 900103'
+MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=129+Yakubu+Gowon+Cres%2C+Asokoro%2C+Aso+900103%2C+Federal+Capital+Territory'
 I['diamond'] = '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12"/>'
 I['leaf'] = '<path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21l8-8"/>'
 I['lock'] = '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
@@ -84,7 +84,7 @@ contact = section(html('''<div class="and-contact alignwide">
    cinfo('phone', 'Phone', '<a href="%s">%s</a>' % (TEL, PHONE)),
    cinfo('chat', 'WhatsApp', '<a href="%s">Chat with us on WhatsApp</a>' % WA),
    cinfo('mail', 'Email', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>')]), WA, TEL, MAPS, P, ic('phone'), PHONE)), 'and-section--white') + \
- html('<div class="nzm-map alignwide"><iframe data-nzm-map loading="lazy" title="Map to Nizamiye Exclusive Clinics, Asokoro" src="https://maps.google.com/maps?q=129%20Yakubu%20Gowon%20Crescent%2C%20Asokoro%2C%20Abuja&amp;z=16&amp;output=embed" allowfullscreen></iframe></div>') + \
+ html('<div class="nzm-map alignwide"><iframe data-nzm-map loading="lazy" title="Map to Nizamiye Exclusive Clinics, Asokoro" src="https://maps.google.com/maps?q=129%%20Yakubu%%20Gowon%%20Cres%%2C%%20Asokoro%%2C%%20Aso%%20900103%%2C%%20Federal%%20Capital%%20Territory&amp;z=16&amp;output=embed" allowfullscreen></iframe></div>') + \
  section(html('<div class="and-head"><p class="nzm-eyebrow">Nizamiye Group of Hospitals</p><h2>Our hospitals and clinics</h2><p>Nizamiye Exclusive Clinics is part of a network across Nigeria, Uganda and Kenya. Contact a branch directly – or call us and we will connect you.</p></div>') +
    html('<div class="and-branches alignwide">%s</div>' % branches) +
    html('<p style="text-align:center;margin-top:1.75rem"><a class="nzm-btn nzm-btn--ghost" href="https://nizamiye.group/">Visit Nizamiye Group</a></p>'), 'and-section--sand')

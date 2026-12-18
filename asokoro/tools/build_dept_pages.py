@@ -45,11 +45,11 @@ A['radiology']['services'] = [('Your doctor requests the scan', 'Bring the reque
 A['radiology']['book_title'] = 'Need a scan?'
 A['radiology']['book_text'] = 'Bring your doctor’s request, or message us to ask about a scan and book a time.'
 A['cardiology'].update(
-  intro='Our cardiologists see patients for high blood pressure, heart rhythm problems, chest pain, heart failure and heart check-ups. When you need a procedure such as angiography or a stent, we arrange it at Nizamiye Hospital’s cath lab in Life Camp.',
+  intro='Our cardiologists see patients for high blood pressure, heart rhythm problems, chest pain, heart failure and heart check-ups. When you need a procedure such as angiography or a stent, we arrange it in the cath lab of Nizamiye Hospital, our main hospital in Life Camp.',
   chips=['Echocardiography', 'Heart check-ups', '24-hour ECG and blood pressure monitoring'],
   services=[('Cardiac check-up packages', ''), ('Transthoracic echocardiography', ''), ('24-hour blood pressure monitoring', ''),
             ('24-hour ECG (Holter)', ''), ('Cardiac stress test', ''),
-            ('Procedures at Nizamiye Hospital', 'Angiography, stenting and pacemakers are done at our main hospital’s cath lab, with the same team caring for you.')])
+            ('Procedures at our main hospital', 'Angiography, stenting and pacemakers are done in the cath lab of Nizamiye Hospital, with the same team caring for you.')])
 A['pharmacy']['lead'] = 'An in-clinic pharmacy, so you can collect your medicines before you leave.'
 A['physiotherapy']['chips'] = ['Post-surgery rehabilitation', 'Sports injuries', 'Back and neck pain']
 

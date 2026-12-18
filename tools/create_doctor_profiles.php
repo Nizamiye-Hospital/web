@@ -24,7 +24,7 @@ function nzm_photo_set( $id, $file, $title ) {
 	set_post_thumbnail( $id, $att );
 }
 $gopd = nzm_term( 'general-outpatient', 'General Outpatient (GOPD)' );
-$diet = nzm_term( 'nutrition-dietetics', 'Nutrition & Dietetics' );
+$diet = nzm_term( 'dietitian-services', 'Dietitian Services' );
 $em   = nzm_term( 'emergency-services', 'Emergency Services' );
 $people = array(
 	array( 'dr-zena-mussa-samali', 'Dr. Zena Mussa Samali', 'Emergency Physician', $em, 'cares for patients in the Emergency Department, where urgent cases are seen 24 hours a day.' ),

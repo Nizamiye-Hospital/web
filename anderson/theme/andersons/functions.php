@@ -6,7 +6,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 define( 'NZM_HOTLINE', '+234 813 182 1516' );
-define( 'NZM_WHATSAPP', 'tel:+2348131821516' ); // booking link: phone until a WhatsApp number is confirmed
+define( 'NZM_WHATSAPP', 'https://wa.me/2348131821516' ); // WhatsApp: the default for booking and messages
 
 /* -------------------------------------------------------------------------
  * Setup, assets
@@ -408,5 +408,5 @@ add_action( 'wp_footer', function () {
 
 /* Feedback page: highlight the shift manager on duty (Lagos time) and send the form by email */
 add_action( 'wp_footer', function () {
-	echo '<script>(function(){var s=document.querySelectorAll("[data-and-shift]");if(s.length){var h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:"Africa/Lagos"}).format(new Date()),10);var k=(h>=8&&h<17)?"day":"night";s.forEach(function(e){if(e.getAttribute("data-and-shift")===k)e.classList.add("is-now");});}var f=document.querySelector("[data-and-feedback]");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),t=(f.querySelector("input[name=type]:checked")||{}).nextElementSibling;var type=t?t.textContent:"Feedback";var body="Type: "+type+"\nName: "+(d.get("name")||"")+"\nPhone or email: "+(d.get("contact")||"")+"\nDepartment or service: "+(d.get("dept")||"")+"\nDate of visit: "+(d.get("date")||"")+"\n\n"+(d.get("message")||"");window.location.href="mailto:"+f.getAttribute("data-to")+"?subject="+encodeURIComponent(type+" from the website")+"&body="+encodeURIComponent(body);});})();</script>';
+	echo '<script>(function(){var s=document.querySelectorAll("[data-and-shift]");if(s.length){var h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:"Africa/Lagos"}).format(new Date()),10);var k=(h>=8&&h<17)?"day":"night";s.forEach(function(e){if(e.getAttribute("data-and-shift")===k)e.classList.add("is-now");});}var f=document.querySelector("[data-and-feedback]");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),t=(f.querySelector("input[name=type]:checked")||{}).nextElementSibling;var type=t?t.textContent:"Feedback";var body="Type: "+type+"\nName: "+(d.get("name")||"")+"\nPhone or email: "+(d.get("contact")||"")+"\nDepartment or service: "+(d.get("dept")||"")+"\nDate of visit: "+(d.get("date")||"")+"\n\n"+(d.get("message")||"");window.open(f.getAttribute("data-wa")+"?text="+encodeURIComponent(type+" from the website\n\n"+body),"_blank","noopener");});})();</script>';
 }, 99 );

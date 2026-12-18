@@ -410,12 +410,10 @@ add_action( 'wp_footer', function () {
 	echo '<script>(function(){var s=document.querySelectorAll("[data-nzm-shift]");if(s.length){var h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:"Africa/Lagos"}).format(new Date()),10);var k=(h>=8&&h<17)?"day":"night";s.forEach(function(e){if(e.getAttribute("data-nzm-shift")===k)e.classList.add("is-now");});}var f=document.querySelector("[data-nzm-feedback]");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),t=(f.querySelector("input[name=type]:checked")||{}).nextElementSibling;var type=t?t.textContent:"Feedback";var body="Type: "+type+"\nName: "+(d.get("name")||"")+"\nPhone or email: "+(d.get("contact")||"")+"\nDepartment or service: "+(d.get("dept")||"")+"\nDate of visit: "+(d.get("date")||"")+"\n\n"+(d.get("message")||"");window.open(f.getAttribute("data-wa")+"?text="+encodeURIComponent(type+" from the website\n\n"+body),"_blank","noopener");});})();</script>';
 }, 99 );
 
-/* Cookie tool (Complianz): always show the Google Maps location map.
-   Treat the Google Maps embed as "functional" so it is never held back by cookie choices.
-   Other services keep their normal consent rules. */
-add_filter( 'cmplz_known_script_tags', function ( $tags ) {
-	foreach ( $tags as $i => $tag ) {
-		if ( isset( $tag['name'] ) && 'google-maps' === $tag['name'] ) { $tags[ $i ]['category'] = 'functional'; }
-	}
+/* Cookie tool (Complianz): always show our location map.
+   Complianz skips any embed whose HTML contains a whitelisted marker, so the map carries data-nzm-map
+   and that marker is whitelisted here. Other embeds and services keep their normal consent rules. */
+add_filter( 'cmplz_whitelisted_script_tags', function ( $tags ) {
+	$tags[] = 'data-nzm-map';
 	return $tags;
-}, 99 );
+} );

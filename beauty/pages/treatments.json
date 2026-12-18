@@ -1,0 +1,82 @@
+{
+ "ultherapy": [
+  "Ultherapy",
+  "A non-surgical lift for the brow, jawline and neck",
+  "nb-ult-1"
+ ],
+ "morpheus8": [
+  "Morpheus8",
+  "Radiofrequency microneedling for firmer, smoother skin",
+  "nb-room-3"
+ ],
+ "anti-wrinkle-injections": [
+  "Anti-wrinkle injections",
+  "Soften expression lines \u2013 given by a doctor",
+  "nb-room-1"
+ ],
+ "dermal-fillers": [
+  "Dermal fillers",
+  "Natural-looking volume for lips, cheeks and folds",
+  "nb-room-4"
+ ],
+ "hydra-facial": [
+  "Hydra Beauty Facial",
+  "Cleanse, exfoliate and hydrate in one session",
+  "nb-hydra-1"
+ ],
+ "medical-facials-peels": [
+  "Medical facials & peels",
+  "Targeted care for acne, dark spots and uneven skin",
+  "nb-facial-1"
+ ],
+ "microneedling": [
+  "Microneedling",
+  "Collagen induction for scars, pores and texture",
+  "nb-micro-1"
+ ],
+ "mesotherapy": [
+  "Mesotherapy",
+  "Vitamin and nutrient treatments for skin and hair",
+  "nb-shelves"
+ ],
+ "evolvex": [
+  "EvolveX body contouring",
+  "Tone muscle and tighten skin \u2013 hands-free",
+  "nb-evx-1"
+ ],
+ "coolsculpting": [
+  "CoolSculpting",
+  "Reduce stubborn fat by freezing \u2013 no surgery",
+  "nb-cool-1"
+ ],
+ "velashape": [
+  "VelaShape",
+  "Smooth cellulite and reshape the body",
+  "nb-vela-1"
+ ],
+ "pressotherapy": [
+  "Pressotherapy",
+  "Lymphatic drainage for lighter, less swollen legs",
+  "nb-press"
+ ],
+ "g5-massage": [
+  "G5 massage",
+  "Deep vibration massage for the body",
+  "nb-g5"
+ ],
+ "laser-hair-removal": [
+  "Laser hair removal",
+  "Long-lasting hair reduction, safe for darker skin",
+  "nb-optimas"
+ ],
+ "lumecca": [
+  "Lumecca IPL",
+  "Light treatment for sun spots, redness and thread veins",
+  "nb-device"
+ ],
+ "cosmetic-surgery": [
+  "Cosmetic surgery",
+  "Face, breast and body surgery at Nizamiye Hospital",
+  "nb-room-2"
+ ]
+}

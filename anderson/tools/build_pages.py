@@ -61,17 +61,30 @@ home = section(html('''
  section(html('<div class="nzm-cta alignwide"><h2>We are here for you, day and night</h2><p>Call our patient team to book an appointment, or come straight to our emergency entrance – we are open 24/7.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="%s">Get directions</a></p></div>' % (TEL, MAPS)))
 
 def cinfo(icon, label, value): return '<li>%s<span><strong>%s</strong>%s</span></li>' % (ic(icon), label, value)
-contact = section(html('''<div class="and-feature">
-<div><p class="nzm-tag">We would love to hear from you</p><h2>Get in touch</h2><p>Call us for appointments, questions and directions. For emergencies, come straight to our emergency entrance – we are open 24 hours a day.</p>
-<ul class="nzm-contact-list">%s</ul></div>
-<div class="and-feature__img"><img src="%sand-emergency-entrance.webp" alt="The emergency entrance and ambulance at Anderson’s Hospital" loading="lazy"></div>
+def branch(img, name, place, lines, site='', flag=''):
+    body = ''.join('<li>%s<span>%s</span></li>' % (ic(i, 'and-branch__ico'), t) for i, t in lines)
+    return '<article class="and-branch"><div class="and-branch__media"><img src="%s%s" alt="%s" loading="lazy"><span class="and-branch__flag">%s</span></div><div class="and-branch__body"><h3>%s</h3><p class="and-branch__place">%s</p><ul>%s</ul>%s</div></article>' % (P, img, name, flag, name, place, body, ('<a class="and-branch__link" href="%s">Visit website →</a>' % site) if site else '')
+branches = ''.join([
+  branch('and-branch-nizamiye-hospital-abuja-1600.webp', 'Nizamiye Hospital', 'Abuja, Nigeria – the group’s main hospital', [('pin', 'Plot 113, Sector S, Cadastral Zone, Life Camp, Abuja'), ('phone', '<a href="tel:+2348056339444">+234 805 633 9444</a>')], 'https://nizamiye.ng/', 'Nigeria'),
+  branch('and-branch-nizamiye-exclusive-clinics-asokoro-1600.webp', 'Nizamiye Exclusive Clinics', 'Asokoro, Abuja', [('pin', '129 Yakubu Gowon Crescent, Asokoro, Abuja'), ('phone', '<a href="tel:+2348131475461">+234 813 147 5461</a>')], 'https://asokoro.nizamiye.ng/', 'Nigeria'),
+  branch('and-branch-nizamiye-beauty-clinic.avif', 'Nizamiye Beauty Clinic', 'Asokoro, Abuja', [('pin', '129 Yakubu Gowon Crescent, Asokoro, Abuja'), ('phone', '<a href="tel:+2349123333376">+234 912 333 3376</a>')], 'https://beauty.nizamiye.ng/', 'Nigeria'),
+  branch('and-branch-nile-international-hospital-1600.webp', 'Nile International Hospital', 'Jinja, Uganda', [('pin', 'Scott Road, Plot 2-16, Walukuba, Jinja'), ('phone', '<a href="tel:+256706202590">+256 706 202 590</a>'), ('mail', '<a href="mailto:info@nih.co.ug">info@nih.co.ug</a>')], 'https://nih.co.ug/', 'Uganda'),
+  branch('and-branch-afya-international-hospital-1600.webp', 'AFYA International Hospital', 'Malindi, Kenya', [('pin', 'Malindi, Kenya')], '', 'Kenya')])
+contact = section(html('''<div class="and-contact alignwide">
+<div class="and-contact__card"><p class="nzm-tag">We are open 24/7</p><h2>Anderson’s Hospital, <em class="and-em">Port Harcourt</em></h2>
+<p class="and-contact__lead">Call, message or visit us – our team will gladly help with appointments, questions and directions.</p>
+<ul class="nzm-contact-list">%s</ul>
+<div class="and-contact__actions"><a class="nzm-btn" href="%s">WhatsApp us</a><a class="nzm-btn nzm-btn--ghost" href="%s">Call now</a><a class="nzm-btn nzm-btn--ghost" href="%s">Directions</a></div></div>
+<div class="and-contact__photo"><img src="%sand-branch-andersons-hospital-port-harcourt-1600.webp" alt="Anderson’s Hospital building in New GRA, Port Harcourt" loading="lazy"><span class="and-contact__badge">%s<span><strong>Emergency 24/7</strong>+234 813 182 1516</span></span></div>
 </div>''' % (''.join([cinfo('pin', 'Address', '<a href="%s">3-5 Amaji Street, New GRA, Port Harcourt 500271, Rivers State</a>' % MAPS),
    cinfo('phone', 'Phone (24/7)', '<a href="%s">+234 813 182 1516</a>' % TEL),
    cinfo('chat', 'WhatsApp', '<a href="%s">Chat with us on WhatsApp</a>' % WA),
    cinfo('mail', 'Email', '<a href="mailto:info@andersonshospital.com">info@andersonshospital.com</a>'),
-   cinfo('clock', 'Emergency', 'Open 24 hours, 7 days a week')]), P))) + \
+   cinfo('clock', 'Opening hours', 'Emergency: 24 hours, 7 days a week<br>Clinics: Monday–Friday 9 am–5 pm, Saturday 9 am–2 pm')]), WA, TEL, MAPS, P, ic('phone'))), 'and-section--white') + \
  html('<div class="nzm-map alignwide"><iframe loading="lazy" title="Map to Anderson’s Hospital, Port Harcourt" src="https://maps.google.com/maps?q=3-5%20Amaji%20Street%2C%20New%20GRA%2C%20Port%20Harcourt&amp;z=15&amp;output=embed" allowfullscreen></iframe></div>') + \
- section(html('<div class="and-group alignwide"><div><strong>Part of the Nizamiye Group of Hospitals</strong><p>Looking for our hospitals in Abuja, Uganda or Kenya?</p></div><a class="nzm-btn nzm-btn--ghost" href="https://nizamiye.group/">See all group hospitals</a></div>'))
+ section(html('<div class="and-head"><p class="nzm-eyebrow">Nizamiye Group of Hospitals</p><h2>Our other hospitals and clinics</h2><p>Anderson’s Hospital is part of a network across Nigeria, Uganda and Kenya. Contact a branch directly – or call us and we will connect you.</p></div>') +
+   html('<div class="and-branches alignwide">%s</div>' % branches) +
+   html('<p style="text-align:center;margin-top:1.75rem"><a class="nzm-btn nzm-btn--ghost" href="https://nizamiye.group/">Visit Nizamiye Group</a></p>'), 'and-section--sand')
 I['target'] = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'
 I['eye'] = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 def net(name, place, text, href='', here=False):

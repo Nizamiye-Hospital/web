@@ -161,6 +161,12 @@ director = section(html('''<div class="and-letter alignwide">
        ('shieldh', 'Trust', 'Accessible, reliable and ethical medical care you can count on.'),
        ('respect', 'Respect', 'Care for the whole person – mind, body and spirit.')])), 'and-section--sand') + \
  section(html('<div class="nzm-cta alignwide"><h2>Your journey to better health starts here</h2><p>Call our patient team to book an appointment – emergencies are open 24/7.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/doctors/">Meet our doctors</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director)):
+alldepts = section(html('[and_dept_directory]'), 'and-section--sand') + \
+ section(html('''<div class="and-feature">
+<div class="and-feature__img"><img src="%sand-emergency-entrance.webp" alt="The emergency entrance at Anderson’s Hospital" loading="lazy"></div>
+<div><p class="nzm-eyebrow">Not sure where to start?</p><h2>We will guide you to the <em class="and-em">right doctor</em></h2><p class="nzm-lead">Tell our patient team what you are experiencing and we will book you with the right specialist. In an emergency, come straight to our emergency entrance – we are open 24/7.</p>
+<p class="and-hero__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost" href="/doctors/">Find a Doctor</a></p></div>
+</div>''' % (P, TEL)), 'and-section--white')
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

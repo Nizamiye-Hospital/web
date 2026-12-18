@@ -394,3 +394,4 @@ add_shortcode( 'nzm_year', function () { return gmdate( 'Y' ); } );
 
 /* Make sure shortcodes inside template-part HTML blocks are processed */
 add_filter( 'render_block_core/html', 'do_shortcode' );
+require_once __DIR__ . '/inc/dept-directory.php';

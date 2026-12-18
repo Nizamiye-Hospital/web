@@ -733,3 +733,24 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 	.nzm-cu-prep__ico svg { width: 32px; height: 32px; }
 }
 @media (max-width: 420px) { .nzm-cu-pk { grid-template-columns: 1fr; } }
+
+/* Footer on phones: same layout as Anderson's */
+@media (max-width: 781px) {
+	.nzm-footer { padding: 2.75rem clamp(1.1rem, 4vw, 2rem) 0 !important; }
+	.nzm-footer__cols { display: grid !important; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem !important; }
+	.nzm-footer__cols > .wp-block-column { flex-basis: auto !important; margin: 0 !important; }
+	.nzm-footer__cols > .wp-block-column:first-child, .nzm-footer__cols > .wp-block-column:last-child { grid-column: 1 / -1; }
+	.nzm-footer__cols > .wp-block-column:first-child { padding-bottom: 1.75rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+	.nzm-footer__cols > .wp-block-column:first-child p { font-size: .95rem; line-height: 1.6; margin-top: 1rem !important; }
+	.nzm-footer__logo img { width: 160px !important; height: auto; }
+	.nzm-footer h4 { margin-bottom: .8rem !important; font-size: .75rem !important; color: #9FD3F2; }
+	.nzm-footer ul { gap: .5rem; }
+	.nzm-footer__cols > .wp-block-column:last-child { background: rgba(255, 255, 255, .06); border-radius: 22px; padding: 1.3rem 1.25rem; }
+	.nzm-footer__contact { gap: .8rem !important; }
+	.nzm-footer__contact li { align-items: flex-start; }
+	.nzm-footer__bottom { margin-top: 2rem !important; padding: 1.2rem 4.75rem 1.6rem 0 !important; flex-direction: column; gap: .6rem !important; line-height: 1.5; }
+	.nzm-footer__sep { display: none; }
+	.nzm-footer__member { display: block; }
+	.nzm-footer__legal { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+	.nzm-footer__dot { display: none; }
+}

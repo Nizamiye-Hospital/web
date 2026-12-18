@@ -313,6 +313,25 @@ function nzm_doctor_card( $p ) {
 		. '</span></a>';
 }
 
+/* Doctors list order: Prof. first, then Assoc. Prof., then Dr., then other staff (e.g. dietitians); A–Z by name within each. */
+function nzm_doctor_rank( $title ) {
+	$t = strtolower( trim( $title ) );
+	if ( 0 === strpos( $t, 'assoc' ) ) { return 1; }
+	if ( 0 === strpos( $t, 'prof' ) ) { return 0; }
+	if ( preg_match( '/^dr\b/', $t ) ) { return 2; }
+	return 3;
+}
+function nzm_doctor_sort_name( $title ) {
+	return strtolower( trim( preg_replace( '/^((assoc\.?|prof\.?|dr\.?)\s*)+/i', '', trim( $title ) ) ) );
+}
+function nzm_sort_doctors( $docs ) {
+	usort( $docs, function ( $a, $b ) {
+		$r = nzm_doctor_rank( $a->post_title ) <=> nzm_doctor_rank( $b->post_title );
+		return $r ? $r : strcmp( nzm_doctor_sort_name( $a->post_title ), nzm_doctor_sort_name( $b->post_title ) );
+	} );
+	return $docs;
+}
+
 /* [nzm_doctors department="auto|slug" limit="0" filter="0" heading="1"] */
 add_shortcode( 'nzm_doctors', function ( $atts ) {
 	$a = shortcode_atts( array( 'department' => '', 'limit' => 0, 'filter' => '0', 'heading' => '0' ), $atts );
@@ -326,7 +345,10 @@ add_shortcode( 'nzm_doctors', function ( $atts ) {
 	if ( $dept ) {
 		$args['tax_query'] = array( array( 'taxonomy' => 'doctor_department', 'field' => 'slug', 'terms' => $dept ) );
 	}
-	$docs = get_posts( $args );
+	$limit = (int) $args['posts_per_page'];
+	$args['posts_per_page'] = -1;
+	$docs = nzm_sort_doctors( get_posts( $args ) );
+	if ( $limit > 0 ) { $docs = array_slice( $docs, 0, $limit ); }
 	if ( ! $docs ) {
 		return '1' === $a['filter'] ? '<p class="nzm-doc-empty-all">Our doctor profiles are being updated. Please call <a href="tel:+2348056339444">' . NZM_HOTLINE . '</a> to book with a specialist.</p>' : '';
 	}

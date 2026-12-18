@@ -1013,3 +1013,13 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 .nzm-dir__chips a[aria-current] { background: var(--nzm-blue); border-color: var(--nzm-blue); color: #fff; }
 .nzm-dir__chips a[aria-current] span { background: rgba(255,255,255,.25); color: #fff; }
 .nzm-dcard__body strong { font-weight: 700; }
+
+/* Insurance page */
+.nzm-ins .nzm-dir__search { max-width: 560px; margin: 0 auto 1.6rem; }
+.nzm-ins__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.nzm-ins__grid li { display: flex; align-items: center; gap: .9rem; background: #fff; border: 1px solid var(--nzm-line); border-radius: 18px; padding: .9rem 1rem; font-weight: 600; color: var(--nzm-navy); line-height: 1.35; }
+.nzm-ins__grid li[hidden] { display: none; }
+.nzm-ins__mono { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--nzm-sky); color: var(--nzm-blue); font-weight: 800; font-size: .85rem; letter-spacing: .02em; }
+.nzm-ins__none { text-align: center; padding: 1.5rem; background: #fff; border-radius: 18px; color: var(--nzm-muted); margin-top: 1rem; }
+@media (max-width: 900px) { .nzm-ins__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .nzm-ins__grid { grid-template-columns: 1fr; } }

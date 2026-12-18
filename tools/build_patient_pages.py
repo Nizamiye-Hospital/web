@@ -298,6 +298,30 @@ pages['contact'] = html('''<div class="nzm-ct alignwide">
   head('Our hospitals and clinics', 'Contact a branch directly – or call the main hospital and we will connect you') + \
   html('<div class="nzm-brs alignwide">%s</div>' % branches)
 
+# ---------- Insurance (list from NIZAMIYE_INSURANCE_LIST.xlsx, names tidied) ----------
+INSURERS = ['Allianz', 'Ally Healthcare', 'Aman Health HMO', 'Avon', 'Cigna International', 'DavidShield', 'Eurocenter',
+            'GGA (Groupement de Gestion et d’Assurance)', 'Healix International', 'Henner', 'Hygeia', 'International SOS', 'Leadway',
+            'MetroHealth Insurance', 'MSH International', 'MSO – Aetna', 'MSO – Bupa', 'MSO – Cigna', 'NextCare', 'NEM Health Limited',
+            'Precious Health Care Ltd', 'Tertiary Education Trust Fund (TETFund)', 'Total Health Trust', 'United Healthcare',
+            'World Health Organization (WHO)']
+def mono(n):
+    for k, v in (('WHO', 'WHO'), ('GGA', 'GGA'), ('TETFund', 'TET'), ('International SOS', 'SOS')):
+        if k in n: return v
+    w = [x for x in n.replace('–', ' ').replace('(', ' ').split() if x[:1].isalpha()]
+    return (w[0][:2] if len(w) == 1 else w[0][0] + w[1][0]).upper() if not n.startswith('MSO') else 'MSO'
+I['idcard'] = '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5M13 14h4"/>'
+I['check2'] = '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/>'
+pages['insurance'] = intro('Insurance', 'Use your health insurance at Nizamiye Hospital',
+    'We work with %d Nigerian HMOs and international insurers, so you can focus on getting better. Find your insurer below, and talk to our patient team if you have any questions about your cover.' % len(INSURERS)) + \
+  head('Before your visit', 'Three things that make your visit smoother') + \
+  grid([card('idcard', 'Bring your insurance card', 'Bring your insurance or HMO card and a photo ID to every visit.'),
+        card('file', 'Check if you need approval', 'Some plans need an authorisation code from your insurer before tests or treatment. Ask your insurer, or ask us to help.'),
+        card('help', 'Ask what is covered', 'Cover differs from plan to plan. Our patient team can check your cover with your insurer before your treatment.')]) + \
+  head('Insurers we work with', 'Search for your insurer or HMO') + \
+  html('<div class="nzm-ins alignwide"><label class="nzm-dir__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="screen-reader-text">Search insurers</span><input type="search" placeholder="Search %d insurers, e.g. Leadway, Bupa" data-nzm-ins-search></label><ul class="nzm-ins__grid">%s</ul><p class="nzm-ins__none" hidden>Your insurer isn’t on this list. Message us on WhatsApp or call 0805 633 9444 – we may still be able to help, and you can always pay for your care directly.</p></div>' % (
+      len(INSURERS), ''.join('<li data-nzm-ins-item="%s"><span class="nzm-ins__mono" aria-hidden="true">%s</span><span>%s</span></li>' % (n.lower(), mono(n), n) for n in INSURERS))) + \
+  mcta('Questions about your cover?', 'Our patient team will check your insurance and help you plan your visit.', 'WhatsApp us', WA, ('Call 0805 633 9444', 'tel:+2348056339444'))
+
 for slug, c in pages.items():
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built', len(pages), 'pages')

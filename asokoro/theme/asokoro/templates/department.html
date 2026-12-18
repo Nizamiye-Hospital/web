@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group"><!-- wp:cover {"useFeaturedImage":true,"dimRatio":70,"overlayColor":"navy","minHeight":400,"contentPosition":"bottom left","isDark":true,"className":"nzm-pagehero--image","style":{"spacing":{"padding":{"top":"4rem","bottom":"3.25rem"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-cover is-dark has-custom-content-position is-position-bottom-left nzm-pagehero--image" style="padding-top:4rem;padding-bottom:3.25rem;min-height:400px"><span aria-hidden="true" class="wp-block-cover__background has-navy-background-color has-background-dim-70 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:shortcode -->
+[nzm_eyebrow]
+<!-- /wp:shortcode -->
+
+<!-- wp:post-title {"level":1} /-->
+
+<!-- wp:shortcode -->
+[nzm_tagline]
+<!-- /wp:shortcode --></div></div>
+<!-- /wp:cover -->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
+<div class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:columns {"className":"nzm-dept-layout"} -->
+<div class="wp-block-columns nzm-dept-layout"><!-- wp:column {"width":"68%"} -->
+<div class="wp-block-column" style="flex-basis:68%"><!-- wp:post-content {"className":"nzm-content","layout":{"type":"default"}} /-->
+
+<!-- wp:shortcode -->
+[nzm_doctors department="auto" heading="1"]
+<!-- /wp:shortcode --></div>
+<!-- /wp:column -->
+
+<!-- wp:column {"width":"32%"} -->
+<div class="wp-block-column" style="flex-basis:32%"><!-- wp:template-part {"slug":"department-sidebar","tagName":"aside"} /--></div>
+<!-- /wp:column --></div>
+<!-- /wp:columns --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

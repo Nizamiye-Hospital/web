@@ -1059,3 +1059,22 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 	.and-tl__bar { font-size: .74rem; }
 	.and-tl__track--scale span { font-size: .66rem; }
 }
+
+/* Patient rights */
+.and-rights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: start; }
+.and-right { background: #fff; border-radius: 26px; padding: 1.7rem 1.6rem; box-shadow: 0 16px 40px -30px rgba(20, 42, 79, .55); }
+.and-right:nth-child(2) { background: linear-gradient(145deg, var(--nzm-navy) 0%, var(--nzm-blue) 100%); }
+.and-right__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.and-right__num { font-family: Fraunces, Georgia, serif; font-size: 2.6rem; line-height: 1; font-weight: 600; color: var(--nzm-sand); }
+.and-right h3 { font-family: Fraunces, Georgia, serif; font-size: 1.3rem !important; color: var(--nzm-navy); margin: 0 0 .8rem !important; }
+.and-right > p { color: var(--nzm-muted); margin: 0 0 .6rem; font-weight: 600; }
+.and-right__list { list-style: none; margin: 0 !important; padding: 0 !important; display: grid; gap: .7rem; }
+.and-right__list li { position: relative; padding-left: 1.9rem; color: #4A5468; line-height: 1.55; }
+.and-right__list li::before { content: "✓"; position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #E2F4EA; color: #1F8A55; font-size: .75rem; font-weight: 700; }
+.and-right:nth-child(2) h3, .and-right:nth-child(2) .and-right__list li { color: #fff; }
+.and-right:nth-child(2) .and-right__list li { color: #DCE4F3; }
+.and-right:nth-child(2) .and-right__list li::before { background: rgba(255,255,255,.14); color: #FFC7B6; }
+.and-right:nth-child(2) .and-right__num { color: rgba(255,255,255,.16); }
+.and-right:nth-child(2) .and-pledge__ico { background: rgba(255,255,255,.12); }
+.and-right:nth-child(2) .and-pledge__ico svg { stroke: #FFC7B6; }
+@media (max-width: 1000px) { .and-rights { grid-template-columns: 1fr; max-width: 640px; margin-left: auto !important; margin-right: auto !important; } }

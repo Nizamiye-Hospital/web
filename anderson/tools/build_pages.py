@@ -298,6 +298,32 @@ visiting = section(html('''<div class="and-vh alignwide">
      ('team', 'Follow our team', 'Please follow hospital guidelines and the instructions of our medical team.'),
      ('change', 'Times can change', 'Visiting may be adjusted for a patient’s condition or special medical needs.')])), 'and-section--white') + \
  section(html('<div class="nzm-cta alignwide"><h2>Not sure if you can visit?</h2><p>Call our patient team before you come – we will tell you the best time to see your loved one.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/rooms-and-suits/">Rooms &amp; Suites</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms), ('visiting-hours', visiting)):
+# Patient rights
+I['star'] = '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
+I['folder'] = '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'
+I['bulb'] = '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>'
+I['ask'] = '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>'
+I['speak'] = '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5h.01"/>'
+I['thanks'] = '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'
+def right(n, icon, title, intro, items):
+    return '<article class="and-right"><div class="and-right__top">%s<span class="and-right__num">%02d</span></div><h3>%s</h3>%s<ul class="and-right__list">%s</ul></article>' % (ic(icon, 'and-pledge__ico'), n, title, ('<p>%s</p>' % intro) if intro else '', ''.join('<li>%s</li>' % i for i in items))
+prights = section(html('''<div class="and-feature">
+<div><p class="nzm-eyebrow">Rights and responsibilities</p><h2>Working together, <em class="and-em">in trust</em></h2>
+<p class="nzm-lead">Our goal is to support your health and well-being – helping you stay healthy, and guiding you through recovery when you are unwell.</p>
+<p>The best outcomes happen when patients and caregivers work together with trust and understanding. Here is a summary of your rights and responsibilities as our patient.</p></div>
+<aside class="and-cu__note"><span class="and-cu__note-big">3</span><strong>rights every patient has</strong><p>Quality care and fair treatment, access to your medical information, and a clear understanding of your care.</p></aside>
+</div>'''), 'and-section--white') + \
+ section(html('<div class="and-head"><p class="nzm-eyebrow">Your rights</p><h2>What you can expect from us</h2></div>') +
+   html('<div class="and-rights alignwide">%s</div>' % ''.join([
+     right(1, 'star', 'Quality care and fair treatment', '', ['High-quality, evidence-based medical care.', 'Dignity, respect and compassion – whatever your age, gender, religion, ethnicity or social status.', 'Your beliefs, privacy and personal values respected at all times.']),
+     right(2, 'folder', 'Access to your medical information', '', ['To be told about your health, diagnosis and treatment options without needing to ask.', 'To refuse a medical report if you choose.', 'To review your medical records and ask for corrections if anything is wrong.', 'An interpreter if there is a language barrier, or a speech or sensory difficulty.']),
+     right(3, 'bulb', 'A clear understanding', 'You are entitled to full explanations of:', ['Your condition and how we plan to manage it.', 'Any test or procedure – its purpose, risks and alternatives.', 'Whether a procedure is experimental or part of research.', 'The expected outcomes and possible complications.', 'An itemized breakdown of your charges and our payment policies.'])])), 'and-section--sand') + \
+ section(html('<div class="and-head"><p class="nzm-eyebrow">Your role</p><h2>A partner in your care</h2><p>Being an informed, active part of your healthcare matters. We encourage you to:</p></div>') +
+   html('<div class="and-values alignwide">%s</div>' % ''.join('<div class="and-value">%s<h3>%s</h3><p>%s</p></div>' % (ic(i, 'and-pledge__ico'), t, d) for i, t, d in [
+     ('ask', 'Ask questions', 'Whenever anything about your care is not clear.'),
+     ('speak', 'Speak up', 'If something does not feel right, tell us straight away.'),
+     ('thanks', 'Share your thanks', 'Let us know when our care exceeds your expectations.')])), 'and-section--white') + \
+ section(html('<div class="nzm-cta alignwide"><h2>Were your rights not respected?</h2><p>If you have a concern, a suggestion or feedback, fill in our feedback form or speak with our Patient Relations team.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="/feedback/">Give feedback</a><a class="nzm-btn nzm-btn--ghost-light" href="%s">Call +234 813 182 1516</a></p></div>' % TEL))
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms), ('visiting-hours', visiting), ('patients-right', prights)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

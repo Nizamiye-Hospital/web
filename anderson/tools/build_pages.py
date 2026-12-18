@@ -167,6 +167,61 @@ alldepts = section(html('[and_dept_directory]'), 'and-section--sand') + \
 <div><p class="nzm-eyebrow">Not sure where to start?</p><h2>We will guide you to the <em class="and-em">right doctor</em></h2><p class="nzm-lead">Tell our patient team what you are experiencing and we will book you with the right specialist. In an emergency, come straight to our emergency entrance – we are open 24/7.</p>
 <p class="and-hero__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost" href="/doctors/">Find a Doctor</a></p></div>
 </div>''' % (P, TEL)), 'and-section--white')
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts)):
+# Check-up: package contents read from the old table, with its columns put in the right order
+# (old headers were swapped: Pap smear/mammography were ticked under "Male", PSA under "Female").
+# Package keys: C = Comprehensive, F40 = 40+ Female, M40 = 40+ Male, EF = Exclusive Female, EM = Exclusive Male
+ALL = ['C', 'F40', 'M40', 'EF', 'EM']; P40 = ['F40', 'M40', 'EF', 'EM']; EXC = ['EF', 'EM']
+cu_groups = [
+ ('Consultations', [('Doctor consultation', ALL), ('Dietitian consultation', EXC), ('Dental consultation', EXC)]),
+ ('Infection screening', [('Hepatitis B (HBsAg) rapid test', ALL), ('Hepatitis C (HCV) rapid test', ALL), ('HIV rapid test', ALL), ('Malaria (rapid test, thick smear)', ALL)]),
+ ('Blood and urine', [('Full blood count', ALL), ('ESR (sedimentation rate)', ALL), ('Urinalysis', ALL), ('Stool occult blood', P40)]),
+ ('Diabetes and thyroid', [('Fasting blood glucose', ALL), ('HbA1c', EXC), ('Insulin', EXC), ('TSH', ALL), ('Free T4', ALL)]),
+ ('Kidney and liver', [('Urea', ALL), ('Creatinine', ALL), ('Uric acid', P40), ('ALT', ALL), ('AST', ALL), ('Total protein', EXC), ('Albumin', EXC)]),
+ ('Cholesterol', [('Total cholesterol', ALL), ('Triglycerides', ALL), ('LDL cholesterol', ALL), ('HDL cholesterol', ALL)]),
+ ('Minerals and vitamins', [('Calcium', ALL), ('Potassium', ALL), ('Sodium', P40), ('Phosphorus', EXC), ('Ferritin', EXC), ('Vitamin D', ALL)]),
+ ('Imaging and heart', [('ECG', ALL), ('Chest X-ray', ALL), ('Abdominal and pelvic ultrasound', ALL), ('Echocardiography (transthoracic)', EXC), ('Mammography (both breasts)', ['F40', 'EF']), ('Breast ultrasound', ['EF'])]),
+ ('Cancer screening', [('Pap smear', ['F40', 'EF']), ('PSA (prostate)', ['M40', 'EM']), ('CEA', EXC), ('CA 15-3', ['EF'])]),
+]
+cu_pk = [('C', 'Comprehensive', 'For everyone', 'A complete yearly picture of your health.'),
+         ('F40', 'Comprehensive 40+', 'Women', 'Adds Pap smear, mammography and more.'),
+         ('M40', 'Comprehensive 40+', 'Men', 'Adds a PSA prostate test and more.'),
+         ('EF', 'Exclusive', 'Women', 'Our most complete check-up for women.'),
+         ('EM', 'Exclusive', 'Men', 'Our most complete check-up for men.')]
+def cu_count(k): return sum(1 for g, rows in cu_groups for n, ks in rows if k in ks)
+I['flask'] = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>'
+I['file'] = '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'
+I['noalc'] = '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 13v7M9 21h6"/><path d="M4 4l16 16"/>'
+I['pill'] = '<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/>'
+I['bag'] = '<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M12 11v5M9.5 13.5h5"/>'
+I['woman'] = '<circle cx="12" cy="6" r="3"/><path d="M12 9c-3 0-4 3-4 5h8c0-2-1-5-4-5zM10 14v7M14 14v7"/>'
+I['cal'] = '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'
+I['fast'] = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'
+prep = [('fast', 'Fast for at least 6 hours', 'before your appointment.'),
+        ('file', 'Bring previous reports', 'and any medical documents you have.'),
+        ('noalc', 'No alcohol or hard exercise', 'for at least 24 hours before.'),
+        ('pill', 'Pause non-prescribed vitamins', 'and supplements 48 hours before.'),
+        ('bag', 'Bring your current medicines', 'so your doctor can see them.'),
+        ('woman', 'Tell us if you might be pregnant', 'before any test or X-ray.'),
+        ('cal', 'Avoid your period', 'female patients: book for a day outside menstruation.')]
+tick = '<span class="and-cu__yes" aria-label="Included">✓</span>'
+dash = '<span class="and-cu__no" aria-label="Not included">–</span>'
+table = '<div class="and-cu__tablewrap" tabindex="0" role="region" aria-label="Check-up packages compared"><table class="and-cu__table"><thead><tr><th scope="col">Test</th>%s</tr></thead><tbody>%s</tbody></table></div>' % (
+  ''.join('<th scope="col"><span>%s</span><small>%s</small></th>' % (n, w) for k, n, w, d in cu_pk),
+  ''.join('<tr class="and-cu__grp"><th colspan="6" scope="colgroup">%s</th></tr>' % g + ''.join('<tr><th scope="row">%s</th>%s</tr>' % (n, ''.join('<td>%s</td>' % (tick if k in ks else dash) for k, *_ in cu_pk)) for n, ks in rows) for g, rows in cu_groups))
+checkup = section(html('''<div class="and-feature">
+<div><p class="nzm-eyebrow">Why check up?</p><h2>Catch problems early, <em class="and-em">stay well</em></h2>
+<p class="nzm-lead">Regular check-ups help us find risk factors, detect diseases early and manage long-term conditions before complications arise.</p>
+<p>Early diagnosis and treatment stop many diseases from getting worse. A check-up is also a good moment to get professional help with habits such as smoking, alcohol and diet.</p>
+<p class="and-hero__btns"><a class="nzm-btn" href="%s">Book a Check-up</a><a class="nzm-btn nzm-btn--ghost" href="#packages">See the packages</a></p></div>
+<aside class="and-cu__note"><span class="and-cu__note-big">1–2×</span><strong>a year</strong><p>The earlier a disease is found, the more successful its treatment. Book a check-up once or twice a year, as your doctor recommends.</p></aside>
+</div>''' % TEL), 'and-section--white') + \
+ section(html('<div class="and-head"><p class="nzm-eyebrow">Before your check-up</p><h2>How to prepare</h2><p>A little preparation gives accurate results and a smoother visit.</p></div>') +
+   html('<div class="and-prep alignwide">%s</div>' % ''.join('<div class="and-prep__item">%s<div><strong>%s</strong><span>%s</span></div></div>' % (ic(i, 'and-pledge__ico'), t, d) for i, t, d in prep)), 'and-section--sand') + \
+ section(html('<div class="and-head" id="packages"><p class="nzm-eyebrow">Our packages</p><h2>Choose your check-up</h2><p>Every package starts with a doctor consultation. The 40+ and Exclusive packages add tests that matter more with age.</p></div>') +
+   html('<div class="and-pk alignwide">%s</div>' % ''.join('<div class="and-pk__card%s"><span class="and-pk__who">%s</span><h3>%s</h3><p>%s</p><div class="and-pk__count"><b>%d</b> tests and consultations</div></div>' % (' and-pk__card--top' if k in EXC else '', w, n, d, cu_count(k)) for k, n, w, d in cu_pk)) +
+   html('<h3 class="and-cu__title alignwide">Compare what is included</h3>' + table.replace('<div class="and-cu__tablewrap"', '<div class="and-cu__tablewrap alignwide"')) +
+   html('<p class="and-cu__foot alignwide">Swipe the table sideways on your phone to see every package. For prices and appointments, call our patient team.</p>'), 'and-section--white') + \
+ section(html('<div class="nzm-cta alignwide"><h2>Book your check-up today</h2><p>Call our patient team to choose a package and a date that suits you.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/contact/">Contact us</a></p></div>' % TEL))
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

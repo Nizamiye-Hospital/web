@@ -928,3 +928,39 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 	.and-footer__sep { display: none; }
 	.and-footer__member { display: block; }
 }
+
+/* Check-up page */
+.and-cu__note { background: linear-gradient(145deg, var(--nzm-navy) 0%, var(--nzm-blue) 100%); color: #DCE4F3; border-radius: 32px; padding: clamp(2rem, 4vw, 3rem); position: relative; overflow: hidden; }
+.and-cu__note::after { content: ""; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.06); }
+.and-cu__note-big { display: block; font-family: Fraunces, Georgia, serif; font-size: clamp(3.5rem, 8vw, 5.5rem); line-height: 1; color: #FFC7B6; font-weight: 600; }
+.and-cu__note strong { display: block; color: #fff; font-family: Fraunces, Georgia, serif; font-size: 1.5rem; margin: .2rem 0 1rem; }
+.and-cu__note p { margin: 0; position: relative; z-index: 1; color: #DCE4F3; }
+.and-prep { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .9rem; }
+.and-prep__item { display: flex; gap: 1rem; align-items: center; background: #fff; border-radius: 22px; padding: 1.1rem 1.2rem; box-shadow: 0 12px 34px -28px rgba(20, 42, 79, .5); }
+.and-prep__item .and-pledge__ico { margin: 0; flex: none; }
+.and-prep__item strong { display: block; color: var(--nzm-navy); font-weight: 700; line-height: 1.35; }
+.and-prep__item span { display: block; color: var(--nzm-muted); font-size: .92rem; }
+.and-pk { display: grid; grid-template-columns: repeat(5, 1fr); gap: .9rem; margin-bottom: 3rem; }
+.and-pk__card { background: var(--nzm-sky-2); border: 1.5px solid #EFE4D6; border-radius: 24px; padding: 1.4rem 1.25rem; display: flex; flex-direction: column; }
+.and-pk__card--top { background: #fff; border-color: var(--nzm-accent); }
+.and-pk__who { align-self: flex-start; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--nzm-accent); background: #FCE6DF; padding: .2rem .65rem; border-radius: 999px; }
+.and-pk__card h3 { font-family: Fraunces, Georgia, serif; font-size: 1.2rem !important; color: var(--nzm-navy); margin: .8rem 0 .35rem !important; }
+.and-pk__card p { color: var(--nzm-muted); font-size: .92rem; margin: 0 0 1rem; }
+.and-pk__count { margin-top: auto; color: var(--nzm-navy); font-size: .88rem; }
+.and-pk__count b { font-family: Fraunces, Georgia, serif; font-size: 1.8rem; color: var(--nzm-blue); margin-right: .3rem; }
+.and-cu__title { font-family: Fraunces, Georgia, serif; font-size: clamp(1.35rem, 2.4vw, 1.7rem) !important; color: var(--nzm-navy); margin: 0 0 1rem !important; }
+.and-cu__tablewrap { overflow-x: auto; border-radius: 22px; border: 1px solid #EFE4D6; background: #fff; -webkit-overflow-scrolling: touch; }
+.and-cu__table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: .95rem; }
+.and-cu__table th, .and-cu__table td { padding: .7rem .9rem; border-bottom: 1px solid #F3ECE2; text-align: center; }
+.and-cu__table tbody th[scope="row"] { text-align: left; font-weight: 500; color: var(--nzm-ink); position: sticky; left: 0; background: #fff; z-index: 1; min-width: 190px; }
+.and-cu__table thead th { position: sticky; top: 0; background: var(--nzm-navy); color: #fff; font-weight: 700; vertical-align: bottom; z-index: 2; }
+.and-cu__table thead th:first-child { left: 0; z-index: 3; text-align: left; }
+.and-cu__table thead th small { display: block; font-weight: 600; color: #FFC7B6; font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; }
+.and-cu__grp th { text-align: left !important; background: var(--nzm-sand); color: var(--nzm-navy); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; position: sticky; left: 0; }
+.and-cu__yes { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #E2F4EA; color: #1F8A55; font-weight: 700; font-size: .85rem; }
+.and-cu__no { color: #C9C2B8; }
+.and-cu__table tbody tr:not(.and-cu__grp):hover td, .and-cu__table tbody tr:not(.and-cu__grp):hover th { background: #FFF8F3; }
+.and-cu__foot { color: var(--nzm-muted); font-size: .9rem; margin-top: .9rem; }
+@media (max-width: 1100px) { .and-pk { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .and-pk { grid-template-columns: 1fr 1fr; } .and-cu__table tbody th[scope="row"] { min-width: 150px; } }
+@media (max-width: 420px) { .and-pk { grid-template-columns: 1fr; } }

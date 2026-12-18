@@ -17,7 +17,7 @@ return array(
 	),
 	'Women & Children' => array(
 		array( 'obstetrics-gynaecology', 'Obstetrics & Gynaecology', '/obstetrics-gynaecology/', $u . 'and-delivery-room.webp', 'Pregnancy, birth and women’s health.' ),
-		array( 'pediatrics', 'Paediatrics', '/pediatrics/', '', 'Care for babies, children and teens.' ),
+		array( 'pediatrics', 'Pediatrics', '/pediatrics/', '', 'Care for babies, children and teens.' ),
 	),
 	'Specialist Clinics' => array(
 		array( 'ophthalmology-eye-clinic', 'Ophthalmology – Eye Clinic', '/ophthalmology-eye-clinic/', '', 'Eye examinations, treatment and surgery.' ),

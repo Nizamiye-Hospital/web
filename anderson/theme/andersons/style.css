@@ -1179,3 +1179,8 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 @media (max-width: 1000px) { .and-branches { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 781px) { .and-contact { grid-template-columns: 1fr; } .and-contact__photo { min-height: 260px; order: -1; } }
 @media (max-width: 600px) { .and-branches { grid-template-columns: 1fr; } }
+.and-branches { display: flex; flex-wrap: wrap; justify-content: center; }
+.and-branch { flex: 0 1 calc((100% - 2.2rem) / 3); }
+.and-contact__photo img { object-position: center 65%; }
+@media (max-width: 1000px) { .and-branch { flex-basis: calc((100% - 1.1rem) / 2); } }
+@media (max-width: 600px) { .and-branch { flex-basis: 100%; } }

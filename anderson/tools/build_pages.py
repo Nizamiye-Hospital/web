@@ -222,6 +222,53 @@ checkup = section(html('''<div class="and-feature">
    html('<h3 class="and-cu__title alignwide">Compare what is included</h3><div class="and-cu__tablewrap alignwide">' + table + '</div>') +
    html('<p class="and-cu__foot alignwide">For prices and appointments, call our patient team.</p>'), 'and-section--white') + \
  section(html('<div class="nzm-cta alignwide"><h2>Book your check-up today</h2><p>Call our patient team to choose a package and a date that suits you.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/contact/">Contact us</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup)):
+# Rooms & Suites
+I['ac'] = '<path d="M3 5h18v7H3z"/><path d="M6 9h12M7 15c0 1.5-1 2-1 3M12 15v4M17 15c0 1.5 1 2 1 3"/>'
+I['wardrobe'] = '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/>'
+I['bath'] = '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/>'
+I['bed'] = '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>'
+I['monitor'] = '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M6.5 10h3l1.5-2.5 2 5 1.5-2.5h3"/>'
+I['shield'] = '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>'
+I['baby'] = '<circle cx="12" cy="8" r="4"/><path d="M10.5 7.5h.01M13.5 7.5h.01M10.5 9.5a2 2 0 0 0 3 0"/><path d="M6 21a6 6 0 0 1 12 0"/>'
+I['drip'] = '<path d="M9 3h6v8a3 3 0 0 1-6 0z"/><path d="M12 14v7M9 21h6"/>'
+amen = {'bed': 'Adjustable bed', 'bed2': 'Two beds', 'ac': '24/7 air conditioning', 'wardrobe': 'Wardrobe', 'bath': 'Private bathroom', 'monitor': 'Monitoring', 'shield': 'Isolation systems', 'drip': 'Infusion systems'}
+def tags(keys): return '<ul class="and-room__tags">%s</ul>' % ''.join('<li>%s%s</li>' % (ic('bed' if k == 'bed2' else k, 'and-room__tagico'), amen[k]) for k in keys)
+def room(img, title, text, keys, badge=''):
+    media = ('<img src="%s%s.webp" alt="%s at Anderson’s Hospital" loading="lazy">' % (P, img, title)) if img else '<span class="and-room__noimg">%s</span>' % ic('baby', 'and-room__bigico')
+    return '<article class="and-room">%s<div class="and-room__media">%s</div><div class="and-room__body"><h3>%s</h3><p>%s</p>%s</div></article>' % ('<span class="and-room__badge">%s</span>' % badge if badge else '', media, title, text, tags(keys))
+patient_rooms = [
+ room('and-room-king', 'King Room', 'Our most exclusive room – spacious and private, with a lounge area for family and visitors.', ['bed', 'ac', 'wardrobe', 'bath'], 'Premium'),
+ room('and-room-vip', 'VIP Room', 'Enhanced privacy and comfort for patients who want a premium stay.', ['bed', 'ac', 'wardrobe', 'bath'], 'Premium'),
+ room('and-room-big-single', 'Big Bed Single Room', 'A private room with an advanced hospital bed, designed for comfort and privacy.', ['bed', 'ac', 'wardrobe', 'bath']),
+ room('and-room-small-single', 'Small Bed Single Room', 'A cosy, well-equipped room for a comfortable stay.', ['bed', 'ac', 'wardrobe', 'bath']),
+ room('and-room-double', 'Double Room', 'Two patients with equal comfort and privacy, each bed with its own controls.', ['bed2', 'ac', 'wardrobe', 'bath'])]
+treat_rooms = [
+ room('and-angio-suite', 'Angio Room', 'Equipped with the technology needed for angiography procedures.', ['bed', 'ac']),
+ room('and-emergency-ward', 'Emergency Room', 'Ready for immediate medical attention, focused on urgent treatment.', ['bed', 'ac']),
+ room('and-emergency-bay', 'Emergency VIP Room', 'Immediate medical attention with more privacy.', ['bed', 'ac']),
+ room('and-delivery-room', 'Delivery Room', 'A private, hygienic room for labor and childbirth, with an adjustable delivery bed and monitoring.', ['bed', 'monitor', 'ac']),
+ room('and-room-recovery', 'Recovery Room', 'A quiet, comfortable space to recover after surgery.', ['bed', 'monitor', 'ac']),
+ room('', 'Chemotherapy Room', 'A calm, supportive space for cancer treatment, monitored by trained staff.', ['bed', 'drip', 'ac'])]
+icu_rooms = [
+ room('and-icu-adult', 'Adult ICU', 'Fully equipped for critical, life-saving care.', ['bed', 'monitor', 'ac']),
+ room('and-icu-cardio', 'KVC ICU (Cardiovascular)', 'For patients recovering from heart procedures.', ['bed', 'monitor', 'ac']),
+ room('and-icu-hdu', 'High Dependency Unit', 'A higher level of care for seriously ill patients.', ['bed', 'monitor', 'ac']),
+ room('and-icu-isolation', 'Isolation ICU', 'Intensive care with systems that keep isolation safe.', ['bed', 'shield', 'ac']),
+ room('', 'Baby ICU', 'Neonatal intensive care with beds designed for babies.', ['bed', 'monitor', 'ac']),
+ room('', 'Baby Incubator ICU', 'Advanced incubators for the best neonatal care environment.', ['bed', 'monitor', 'ac'])]
+rooms = section(html('''<div class="and-feature">
+<div><p class="nzm-eyebrow">Rooms and suites</p><h2>Comfort for every <em class="and-em">stage of care</em></h2>
+<p class="nzm-lead">From private King and VIP rooms to intensive care for adults and babies, every room is designed for safe medical care and a comfortable stay.</p>
+<nav class="and-rooms__jump" aria-label="Room types"><a href="#patient-rooms">Patient rooms <span>5</span></a><a href="#treatment-rooms">Treatment rooms <span>6</span></a><a href="#intensive-care">Intensive care <span>6</span></a></nav></div>
+<div class="and-feature__img"><img src="%sand-room-king-lounge.webp" alt="The King Room lounge at Anderson’s Hospital" loading="lazy"></div>
+</div>''' % P), 'and-section--white') + \
+ section(html('<div class="and-head" id="patient-rooms"><p class="nzm-eyebrow">Stay with us</p><h2>Patient rooms</h2><p>Every patient room has an adjustable hospital bed, 24/7 air conditioning, a wardrobe and a private bathroom.</p></div>') +
+   html('<div class="and-rooms and-rooms--patient alignwide">%s</div>' % ''.join(patient_rooms)), 'and-section--sand') + \
+ section(html('<div class="and-head" id="treatment-rooms"><p class="nzm-eyebrow">Care and treatment</p><h2>Treatment rooms</h2><p>Specialised rooms equipped for procedures, emergencies, childbirth and recovery.</p></div>') +
+   html('<div class="and-rooms alignwide">%s</div>' % ''.join(treat_rooms)), 'and-section--white') + \
+ section(html('<div class="and-head" id="intensive-care"><p class="nzm-eyebrow">Critical care</p><h2>Intensive care</h2><p>Round-the-clock monitoring and life-saving care for adults, heart patients and newborns.</p></div>') +
+   html('<div class="and-rooms alignwide">%s</div>' % ''.join(icu_rooms)), 'and-section--sand') + \
+ section(html('<div class="nzm-cta alignwide"><h2>Planning a stay or a visit?</h2><p>Call our patient team to ask about rooms, or check visiting hours before you come.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/visiting-hours/">Visiting hours</a></p></div>' % TEL))
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

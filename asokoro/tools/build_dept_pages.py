@@ -19,9 +19,16 @@ KEYS = {'internal-medicine': 'internal-medicine', 'cardiology': 'cardiology', 'd
         'ent': 'ent', 'dental-clinic': 'dentistry', 'physiotherapy': 'physiotherapy', 'dietitian-services': 'internal-branches/dietitian-services',
         'pharmacy': 'pharmacy', 'radiology': 'units/radiology'}
 A = {s: dict(depts[k]) for s, k in KEYS.items()}
-photos = {'obstetrics-gynaecology': ph('aso-gynecology'), 'pediatrics': ph('aso-pediatrics-clinic'), 'ophthalmology-eye-clinic': ph('aso-eye-clinic'),
-          'ent': ph('aso-e-n-t-clinic'), 'dental-clinic': ph('aso-dental-clinic'), 'physiotherapy': ph('aso-physio-1', 'aso-physio-3', 'aso-physio-5'),
-          'dietitian-services': ph('aso-dietician'), 'pharmacy': ph('aso-pharmacy')}
+photos = {'cardiology': ph('aso-cardio-1', 'aso-cardio-2', 'aso-cardio-3'),
+          'internal-medicine': ph('aso-intmed-1', 'aso-intmed-2', 'aso-intmed-3'),
+          'obstetrics-gynaecology': ph('aso-gyn-1', 'aso-gyn-2', 'aso-gyn-3'),
+          'pediatrics': ph('aso-peds-1', 'aso-peds-2', 'aso-peds-3'),
+          'ophthalmology-eye-clinic': ph('aso-eye-1', 'aso-eye-2', 'aso-eye-clinic'),
+          'ent': ph('aso-ent-1', 'aso-ent-2', 'aso-ent-3'),
+          'dental-clinic': ph('aso-dental-1', 'aso-dental-clinic'),
+          'physiotherapy': ph('aso-physio-1', 'aso-physio-3', 'aso-physio-5'),
+          'dietitian-services': ph('aso-dietician'),
+          'pharmacy': ph('aso-pharm-1', 'aso-pharm-2', 'aso-pharmacy')}
 for s in A:
     A[s]['photos'] = photos.get(s, [])
     A[s].pop('prep', None)   # surgery preparation belongs to the main hospital's theatres

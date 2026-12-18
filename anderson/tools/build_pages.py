@@ -182,11 +182,11 @@ cu_groups = [
  ('Imaging and heart', [('ECG', ALL), ('Chest X-ray', ALL), ('Abdominal and pelvic ultrasound', ALL), ('Echocardiography (transthoracic)', EXC), ('Mammography (both breasts)', ['F40', 'EF']), ('Breast ultrasound', ['EF'])]),
  ('Cancer screening', [('Pap smear', ['F40', 'EF']), ('PSA (prostate)', ['M40', 'EM']), ('CEA', EXC), ('CA 15-3', ['EF'])]),
 ]
-cu_pk = [('C', 'Comprehensive', 'For everyone', 'A complete yearly picture of your health.'),
-         ('F40', 'Comprehensive 40+', 'Women', 'Adds Pap smear, mammography and more.'),
-         ('M40', 'Comprehensive 40+', 'Men', 'Adds a PSA prostate test and more.'),
-         ('EF', 'Exclusive', 'Women', 'Our most complete check-up for women.'),
-         ('EM', 'Exclusive', 'Men', 'Our most complete check-up for men.')]
+cu_pk = [('M40', 'Comprehensive 40+', 'Men', 'Adds a PSA prostate test and more.', '40+'),
+         ('EM', 'Exclusive', 'Men', 'Our most complete check-up for men.', 'Exclu&shy;sive'),
+         ('F40', 'Comprehensive 40+', 'Women', 'Adds Pap smear, mammography and more.', '40+'),
+         ('EF', 'Exclusive', 'Women', 'Our most complete check-up for women.', 'Exclu&shy;sive'),
+         ('C', 'Comprehensive', 'Everyone', 'A complete yearly picture of your health.', 'Compre&shy;hensive')]
 def cu_count(k): return sum(1 for g, rows in cu_groups for n, ks in rows if k in ks)
 I['flask'] = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>'
 I['file'] = '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'
@@ -205,9 +205,9 @@ prep = [('fast', 'Fast for at least 6 hours', 'before your appointment.'),
         ('cal', 'Avoid your period', 'female patients: book for a day outside menstruation.')]
 tick = '<span class="and-cu__yes" aria-label="Included">✓</span>'
 dash = '<span class="and-cu__no" aria-label="Not included">–</span>'
-table = '<div class="and-cu__tablewrap" tabindex="0" role="region" aria-label="Check-up packages compared"><table class="and-cu__table"><thead><tr><th scope="col">Test</th>%s</tr></thead><tbody>%s</tbody></table></div>' % (
-  ''.join('<th scope="col"><span>%s</span><small>%s</small></th>' % (n, w) for k, n, w, d in cu_pk),
-  ''.join('<tr class="and-cu__grp"><th colspan="6" scope="colgroup">%s</th></tr>' % g + ''.join('<tr><th scope="row">%s</th>%s</tr>' % (n, ''.join('<td>%s</td>' % (tick if k in ks else dash) for k, *_ in cu_pk)) for n, ks in rows) for g, rows in cu_groups))
+table = '<table class="and-cu__table" aria-label="Check-up packages compared"><thead><tr><th scope="col" class="and-cu__testcol">Test</th>%s</tr></thead>%s</table>' % (
+  ''.join('<th scope="col"><small>%s</small><span class="and-cu__l">%s</span><span class="and-cu__s">%s</span></th>' % (w, n, sh) for k, n, w, d, sh in cu_pk),
+  ''.join('<tbody><tr class="and-cu__grp"><th colspan="6" scope="colgroup"><span>%s</span></th></tr>' % g + ''.join('<tr><th scope="row">%s</th>%s</tr>' % (n, ''.join('<td>%s</td>' % (tick if k in ks else dash) for k, *_ in cu_pk)) for n, ks in rows) + '</tbody>' for g, rows in cu_groups))
 checkup = section(html('''<div class="and-feature">
 <div><p class="nzm-eyebrow">Why check up?</p><h2>Catch problems early, <em class="and-em">stay well</em></h2>
 <p class="nzm-lead">Regular check-ups help us find risk factors, detect diseases early and manage long-term conditions before complications arise.</p>
@@ -218,9 +218,9 @@ checkup = section(html('''<div class="and-feature">
  section(html('<div class="and-head"><p class="nzm-eyebrow">Before your check-up</p><h2>How to prepare</h2><p>A little preparation gives accurate results and a smoother visit.</p></div>') +
    html('<div class="and-prep alignwide">%s</div>' % ''.join('<div class="and-prep__item">%s<div><strong>%s</strong><span>%s</span></div></div>' % (ic(i, 'and-pledge__ico'), t, d) for i, t, d in prep)), 'and-section--sand') + \
  section(html('<div class="and-head" id="packages"><p class="nzm-eyebrow">Our packages</p><h2>Choose your check-up</h2><p>Every package starts with a doctor consultation. The 40+ and Exclusive packages add tests that matter more with age.</p></div>') +
-   html('<div class="and-pk alignwide">%s</div>' % ''.join('<div class="and-pk__card%s"><span class="and-pk__who">%s</span><h3>%s</h3><p>%s</p><div class="and-pk__count"><b>%d</b> tests and consultations</div></div>' % (' and-pk__card--top' if k in EXC else '', w, n, d, cu_count(k)) for k, n, w, d in cu_pk)) +
-   html('<h3 class="and-cu__title alignwide">Compare what is included</h3>' + table.replace('<div class="and-cu__tablewrap"', '<div class="and-cu__tablewrap alignwide"')) +
-   html('<p class="and-cu__foot alignwide">Swipe the table sideways on your phone to see every package. For prices and appointments, call our patient team.</p>'), 'and-section--white') + \
+   html('<div class="and-pk alignwide">%s</div>' % ''.join('<div class="and-pk__card%s"><span class="and-pk__who">%s</span><h3>%s</h3><p>%s</p><div class="and-pk__count"><b>%d</b> tests and consultations</div></div>' % (' and-pk__card--top' if k in EXC else '', w, n, d, cu_count(k)) for k, n, w, d, sh in cu_pk)) +
+   html('<h3 class="and-cu__title alignwide">Compare what is included</h3><div class="and-cu__tablewrap alignwide">' + table + '</div>') +
+   html('<p class="and-cu__foot alignwide">For prices and appointments, call our patient team.</p>'), 'and-section--white') + \
  section(html('<div class="nzm-cta alignwide"><h2>Book your check-up today</h2><p>Call our patient team to choose a package and a date that suits you.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/contact/">Contact us</a></p></div>' % TEL))
 for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)

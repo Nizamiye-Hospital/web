@@ -395,3 +395,8 @@ add_shortcode( 'nzm_year', function () { return gmdate( 'Y' ); } );
 /* Make sure shortcodes inside template-part HTML blocks are processed */
 add_filter( 'render_block_core/html', 'do_shortcode' );
 require_once __DIR__ . '/inc/dept-directory.php';
+
+/* Sticky helpers: share the sticky header's height (and a table head's height) with CSS */
+add_action( 'wp_footer', function () {
+	echo '<script>(function(){var r=document.documentElement;function m(){var h=document.querySelector(".wp-site-blocks > header");if(h){r.style.setProperty("--and-head-h",h.getBoundingClientRect().height+"px");}var t=document.querySelector(".and-cu__table thead");if(t){r.style.setProperty("--and-thead-h",t.getBoundingClientRect().height+"px");}}m();window.addEventListener("load",m);window.addEventListener("resize",m);})();</script>';
+}, 99 );

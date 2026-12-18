@@ -318,6 +318,9 @@ I['idcard'] = '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" c
 I['check2'] = '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/>'
 pages['insurance'] = intro('Insurance', 'Use your health insurance at Nizamiye Hospital',
     'We work with %d Nigerian HMOs and international insurers, as well as companies, embassies, government bodies and foundations – so you can focus on getting better. Find your insurer below, and talk to our patient team if you have any questions about your cover.' % len(INSURERS)) + \
+  head('Insurers we work with', 'Search for your insurer or HMO') + \
+  html('<div class="nzm-ins alignwide"><label class="nzm-dir__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="screen-reader-text">Search insurers</span><input type="search" placeholder="Search %d insurers, e.g. Leadway, Bupa" data-nzm-ins-search></label><ul class="nzm-ins__grid">%s</ul><p class="nzm-ins__none" hidden>Your insurer isn’t on this list. Message us on WhatsApp or call 0805 633 9444 – we may still be able to help, and you can always pay for your care directly.</p></div>' % (
+      len(INSURERS), ''.join('<li data-nzm-ins-item="%s"><span class="nzm-ins__mono" aria-hidden="true">%s</span><span>%s</span></li>' % (n.lower(), mono(n), n) for n in INSURERS))) + \
   head('Beyond insurance', 'Other organisations we work with, and ways to pay') + \
   grid([card('building', 'Companies and corporates', 'Many organisations have agreements with us to cover their staff – and often their families. Ask your HR team, or ask us to check.'),
         card('flag', 'Embassies and international organisations', 'We care for diplomatic staff, their families and the staff of international organisations, under their own cover or agreements.'),
@@ -329,9 +332,6 @@ pages['insurance'] = intro('Insurance', 'Use your health insurance at Nizamiye H
   grid([card('idcard', 'Bring your insurance card', 'Bring your insurance or HMO card and a photo ID to every visit.'),
         card('file', 'Check if you need approval', 'Some plans need an authorisation code from your insurer before tests or treatment. Ask your insurer, or ask us to help.'),
         card('help', 'Ask what is covered', 'Cover differs from plan to plan. Our patient team can check your cover with your insurer before your treatment.')]) + \
-  head('Insurers we work with', 'Search for your insurer or HMO') + \
-  html('<div class="nzm-ins alignwide"><label class="nzm-dir__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="screen-reader-text">Search insurers</span><input type="search" placeholder="Search %d insurers, e.g. Leadway, Bupa" data-nzm-ins-search></label><ul class="nzm-ins__grid">%s</ul><p class="nzm-ins__none" hidden>Your insurer isn’t on this list. Message us on WhatsApp or call 0805 633 9444 – we may still be able to help, and you can always pay for your care directly.</p></div>' % (
-      len(INSURERS), ''.join('<li data-nzm-ins-item="%s"><span class="nzm-ins__mono" aria-hidden="true">%s</span><span>%s</span></li>' % (n.lower(), mono(n), n) for n in INSURERS))) + \
   mcta('Questions about your cover?', 'Our patient team will check your insurance and help you plan your visit.', 'WhatsApp us', WA, ('Call 0805 633 9444', 'tel:+2348056339444'))
 
 for slug, c in pages.items():

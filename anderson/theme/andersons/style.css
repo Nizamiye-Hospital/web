@@ -774,7 +774,7 @@ h4, .nzm-eyebrow, .nzm-btn, .wp-block-button__link, .nzm-nav { font-family: "Nun
 }
 
 /* Mobile fixes: hero side padding, longer email in the top bar */
-.and-hero { padding-left: clamp(1.1rem, 4vw, 2rem); padding-right: clamp(1.1rem, 4vw, 2rem); }
+.and-hero, .and-section { padding-left: clamp(1.1rem, 4vw, 2rem); padding-right: clamp(1.1rem, 4vw, 2rem); }
 @media (max-width: 480px) {
 	.and-em-label { display: none; }
 	.nzm-topbar__mail, .nzm-topbar__em { font-size: .76rem; }

@@ -91,8 +91,8 @@ pages['our-quality-policy'] = feature('Our commitment', 'Safe, ethical, <em clas
 # ---------- From the Medical Director (Nizamiye's letter) ----------
 pages['from-the-medical-director'] = section(html('''<div class="and-letter alignwide">
 <aside class="and-letter__side">
-<figure class="and-letter__photo"><img src="%saso-medical-director-1600.webp" alt="The Medical Director’s office at Nizamiye Exclusive Clinics, Asokoro" loading="lazy"></figure>
-<div class="and-letter__card"><p class="nzm-eyebrow">A message from</p><strong>The Medical Director</strong><span>Nizamiye Exclusive Clinics, Asokoro</span>
+<figure class="and-letter__photo"><img src="%snzm-photo-prof-dr-ibrahim-yanmis.webp" alt="Prof. Dr. Ibrahim Yanmış, Medical Director of Nizamiye Exclusive Clinics" style="object-position:50% 22%" loading="lazy"></figure>
+<div class="and-letter__card"><p class="nzm-eyebrow">A message from</p><strong>Prof. Dr. Ibrahim Yanmış</strong><span>Medical Director, Nizamiye Exclusive Clinics</span>
 <a class="nzm-btn" href="%s">Book a Consultation</a></div>
 </aside>
 <article class="and-letter__body">
@@ -107,7 +107,7 @@ pages['from-the-medical-director'] = section(html('''<div class="and-letter alig
 <p>At Nizamiye, we are committed to providing Nigerians with <strong>high-quality healthcare supported by modern technology</strong>, while remaining deeply rooted in humanitarian values. Our clinics represent a balance of <strong>advanced medical care and genuine compassion</strong>, working together to promote healing and well-being.</p>
 <p>We strive to be a role model in healthcare by upholding the core human values of love, trust and compassion, as we contribute to the journey toward a healthier Nigeria.</p>
 <p class="and-letter__close">Wishing you a healthy and fulfilling life ahead.</p>
-<p class="and-letter__sign"><span>With warm regards,</span><strong>The Medical Director</strong><small>Nizamiye Exclusive Clinics, Asokoro</small></p>
+<p class="and-letter__sign"><span>With warm regards,</span><strong>Prof. Dr. Ibrahim Yanmış</strong><small>Medical Director, Nizamiye Exclusive Clinics</small></p>
 </article>
 </div>''' % (P, WA, ic('quote', 'and-pull__ico'))), 'and-section--white') + \
  section(head('The values we hold fast to', 'Love, trust and compassion') +

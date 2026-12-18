@@ -410,3 +410,14 @@ add_action( 'wp_footer', function () {
 add_action( 'wp_footer', function () {
 	echo '<script>(function(){var s=document.querySelectorAll("[data-and-shift]");if(s.length){var h=parseInt(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:"Africa/Lagos"}).format(new Date()),10);var k=(h>=8&&h<17)?"day":"night";s.forEach(function(e){if(e.getAttribute("data-and-shift")===k)e.classList.add("is-now");});}var f=document.querySelector("[data-and-feedback]");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),t=(f.querySelector("input[name=type]:checked")||{}).nextElementSibling;var type=t?t.textContent:"Feedback";var body="Type: "+type+"\nName: "+(d.get("name")||"")+"\nPhone or email: "+(d.get("contact")||"")+"\nDepartment or service: "+(d.get("dept")||"")+"\nDate of visit: "+(d.get("date")||"")+"\n\n"+(d.get("message")||"");window.open(f.getAttribute("data-wa")+"?text="+encodeURIComponent(type+" from the website\n\n"+body),"_blank","noopener");});})();</script>';
 }, 99 );
+
+/* Department pages: "Show all" for the list of treatments */
+add_action( 'wp_footer', function () {
+	echo '<script>(function(){document.querySelectorAll("[data-nzm-more-btn]").forEach(function(b){var l=b.closest("p").previousElementSibling;var t=b.textContent;b.addEventListener("click",function(){var o=l.classList.toggle("is-open");b.textContent=o?"Show fewer":t;});});})();</script>';
+}, 99 );
+
+/* Insurance page: search the insurer list */
+add_action( 'wp_footer', function () {
+	if ( ! is_page( 'insurance' ) ) { return; }
+	echo '<script>(function(){var i=document.querySelector("[data-nzm-ins-search]");if(!i)return;var it=[].slice.call(document.querySelectorAll("[data-nzm-ins-item]")),n=document.querySelector(".nzm-ins__none");i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),a=0;it.forEach(function(x){var m=!q||x.getAttribute("data-nzm-ins-item").indexOf(q)>-1;x.hidden=!m;if(m)a++;});n.hidden=a>0;});})();</script>';
+} );

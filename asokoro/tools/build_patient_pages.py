@@ -10,7 +10,7 @@ R = [('We are at 3-5 Amaji Street, New GRA, Port Harcourt, Rivers State.', 'We a
      ('<div class="and-hours__row"><span>Monday – Friday</span><strong>9:00 AM – 5:00 PM</strong></div>\n<div class="and-hours__row"><span>Saturday</span><strong>9:00 AM – 2:00 PM</strong></div>',
       '<div class="and-hours__row"><span>Monday – Saturday</span><strong>8:00 AM – 8:00 PM</strong></div>'),
      ('<strong>Emergency: open 24/7</strong><span>Our emergency doctors and staff work around the clock.</span>',
-      '<strong>Emergency? Nizamiye Hospital is open 24/7</strong><span>Our main hospital in Life Camp – call <a href="tel:+2349123333376">+234 912 333 3376</a>.</span>'),
+      '<strong>Emergency? Nizamiye Hospital is open 24/7</strong><span>Our main hospital in Life Camp – call <a href="tel:+2348056339444">+234 805 633 9444</a>.</span>'),
      ('placeholder="For example, Emergency"', 'placeholder="For example, Cardiology"'),
      ('info@andersonshospital.com', 'info@nizamiye.ng'),
      ('wa.me/2348131821516', 'wa.me/2348131475461'), ('tel:+2348131821516', 'tel:+2348131475461'), ('+234 813 182 1516', '+234 813 147 5461'),

@@ -1097,6 +1097,8 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .and-hours__ico svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .and-hours__em div > strong { display: block; color: #fff; }
 .and-hours__em div > span { display: block; font-size: .9rem; }
+.and-hours__em a { color: #E6CF9F; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.and-hours__em a:hover { color: #fff; }
 .and-faq { max-width: 860px; margin-left: auto !important; margin-right: auto !important; display: grid; gap: 2rem; }
 .and-faq__group h2 { font-size: clamp(1.3rem, 2.4vw, 1.6rem) !important; margin: 0 0 .9rem !important; }
 .and-faq__item { background: #fff; border-radius: 20px; margin-bottom: .7rem; box-shadow: 0 12px 34px -28px rgba(15, 27, 61, .5); border: 1.5px solid transparent; transition: border-color .2s; }

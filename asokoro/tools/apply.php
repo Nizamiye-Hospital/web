@@ -10,7 +10,7 @@ $page_exists = function ( $url ) { return (bool) get_page_by_path( trim( $url, '
 $about = '';
 foreach ( array( 'Mission & Vision' => '/mission-vision/', 'Quality Policy' => '/our-quality-policy/', 'From the Medical Director' => '/from-the-medical-director/', 'Insurance' => '/insurance/' ) as $k => $u ) { if ( $page_exists( $u ) ) { $about .= $l( $k, $u ); } }
 $dm = $l( 'All Clinics', '/all-departments/' );
-foreach ( $depts as $g => $items ) { $in = ''; foreach ( $items as $d ) { if ( 'checkup' !== $d[0] && $page_exists( $d[2] ) ) { $in .= $l( $d[1], $d[2] ); } } if ( $in ) { $dm .= $sub( $g, '/all-departments/?group=' . sanitize_title( $g ), $in ); } }
+foreach ( $depts as $g => $items ) { $in = ''; foreach ( $items as $d ) { if ( 'checkup' !== $d[0] && $page_exists( $d[2] ) ) { $in .= $l( $d[1], $d[2] ); } } if ( ! $in ) { continue; } if ( 'Diagnostics & Services' === $g ) { $dm .= $in; } else { $dm .= $sub( $g, '/all-departments/?group=' . sanitize_title( $g ), $in ); } }
 $pv = '';
 foreach ( array( 'Patient Rights' => '/patients-right/', 'FAQ' => '/faq/', 'Feedback' => '/feedback/' ) as $k => $u ) { if ( $page_exists( $u ) ) { $pv .= $l( $k, $u ); } }
 $nav = $sub( 'About', '/mission-vision/', $about ) . $sub( 'Clinics', '/all-departments/', $dm ) . $l( 'Doctors', '/doctors/' ) . $l( 'Check-up', '/checkup/' ) . $sub( 'Patients', '/patients-right/', $pv ) . $l( 'Contact', '/contact/' );

@@ -183,6 +183,13 @@ add_shortcode( 'nzm_dept_nav', function () {
 	$current = untrailingslashit( wp_parse_url( get_permalink(), PHP_URL_PATH ) ?: '' );
 	$html    = '<nav class="nzm-deptnav" aria-label="Departments">';
 	foreach ( nzm_departments() as $group => $items ) {
+		if ( nzm_is_flat_group( $group ) ) {   // Radiology, Pharmacy, Check-up: their own rows, not a fold-out group
+			foreach ( $items as $d ) {
+				$is   = untrailingslashit( $d[2] ) === $current;
+				$html .= '<a class="nzm-deptnav__link" href="' . esc_url( home_url( $d[2] ) ) . '"' . ( $is ? ' aria-current="page"' : '' ) . '>' . esc_html( $d[1] ) . '</a>';
+			}
+			continue;
+		}
 		$html .= '<details' . ( nzm_group_has( $items, $current ) ? ' open' : '' ) . '><summary>' . esc_html( $group ) . '</summary><ul>';
 		foreach ( $items as $d ) {
 			$is   = untrailingslashit( $d[2] ) === $current;
@@ -192,6 +199,7 @@ add_shortcode( 'nzm_dept_nav', function () {
 	}
 	return $html . '<a class="nzm-deptnav__all" href="' . esc_url( home_url( '/all-departments/' ) ) . '">View all departments →</a></nav>';
 } );
+function nzm_is_flat_group( $group ) { return 'Diagnostics & Services' === $group; }
 function nzm_group_has( $items, $current ) {
 	foreach ( $items as $d ) { if ( untrailingslashit( $d[2] ) === $current ) { return true; } }
 	return false;
@@ -215,7 +223,7 @@ add_shortcode( 'nzm_eyebrow', function () {
 	foreach ( nzm_departments() as $group => $items ) {
 		foreach ( $items as $d ) {
 			if ( untrailingslashit( $d[2] ) === $path ) {
-				return '<p class="nzm-eyebrow"><a href="' . esc_url( home_url( '/all-departments/' ) ) . '">Departments</a> <span>/</span> ' . esc_html( $group ) . '</p>';
+				return '<p class="nzm-eyebrow"><a href="' . esc_url( home_url( '/all-departments/' ) ) . '">Departments</a>' . ( nzm_is_flat_group( $group ) ? '' : ' <span>/</span> ' . esc_html( $group ) ) . '</p>';
 			}
 		}
 	}

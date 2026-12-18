@@ -305,6 +305,11 @@ details.wp-block-details > summary + * { margin-top: 1rem; }
 .nzm-deptnav li a { display: block; padding: .32rem .7rem; border-radius: 8px; color: var(--nzm-muted); text-decoration: none; font-size: .93rem; }
 .nzm-deptnav li a:hover { background: #fff; color: var(--nzm-blue); }
 .nzm-deptnav li a[aria-current="page"] { background: var(--nzm-blue); color: #fff; font-weight: 600; }
+.nzm-deptnav__link { display: flex; justify-content: space-between; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--nzm-line); font-weight: 600; font-size: .96rem; color: inherit; text-decoration: none; }
+.nzm-deptnav__link::after { content: "→"; color: var(--nzm-blue); font-weight: 500; }
+.nzm-deptnav__link:hover { color: var(--nzm-blue); }
+.nzm-deptnav__link[aria-current="page"] { color: var(--nzm-blue); }
+.nzm-deptnav__link[aria-current="page"]::after { content: "•"; }
 .nzm-deptnav__all { display: inline-block; margin-top: .9rem; font-weight: 600; font-size: .93rem; text-decoration: none; }
 
 /* ---------- Doctors ---------- */

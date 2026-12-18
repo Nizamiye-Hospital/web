@@ -142,8 +142,32 @@ pages['accommodation'] = intro('Accommodation', 'A comfortable stay, close to yo
  mcta('Need help with accommodation?', 'Contact us and our team will help you arrange your stay.', 'Contact Us', WA, ('International Patients', '/nizamiye-international/'))
 
 # ---------- Visiting hours ----------
-pages['visiting-hours'] = intro('Visiting hours', 'Plan your visit to a patient', 'Please visit within these hours so patients can rest and receive care.') + \
- html('<div class="nzm-hours alignwide"><div class="nzm-hours__card"><span class="nzm-ico">%s</span><h3>Wards</h3><p class="nzm-hours__time">4:00 pm – 7:00 pm</p></div><div class="nzm-hours__card nzm-hours__card--dark"><span class="nzm-ico nzm-ico--dark">%s</span><h3>ICU</h3><p class="nzm-hours__time">3:00 pm – 5:00 pm</p></div></div>' % (svg('bed'), svg('heart'))) + \
+I.update({
+ 'icu': '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+ 'quiet': '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
+ 'team': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5"/>',
+})
+VH0, VH1 = 12, 20   # timeline from 12 noon to 8 PM
+def vbar(a, b): return 'left:%.2f%%;width:%.2f%%' % ((a - VH0) * 100 / (VH1 - VH0), (b - a) * 100 / (VH1 - VH0))
+def hlabel(h): return '%d %s' % (h - 12 if h > 12 else h, 'PM' if h >= 12 else 'AM')
+pages['visiting-hours'] = html('''<div class="nzm-vh alignwide">
+<div><p class="nzm-cu__eyebrow">Plan your visit</p><h2>Visit your loved ones at the right time</h2>
+<p class="nzm-lead">Family and friends are welcome during the hours below. Visiting within these times lets patients rest and receive care.</p></div>
+<div class="nzm-vh__cards">
+<div class="nzm-vh__card"><span class="nzm-vh__ico">%s</span><div><span class="nzm-vh__label">Wards</span><strong class="nzm-vh__time">4:00 – 7:00 <small>PM</small></strong><span class="nzm-vh__sub">Every day</span></div></div>
+<div class="nzm-vh__card nzm-vh__card--dark"><span class="nzm-vh__ico">%s</span><div><span class="nzm-vh__label">ICU (Intensive Care Unit)</span><strong class="nzm-vh__time">3:00 – 5:00 <small>PM</small></strong><span class="nzm-vh__sub">Every day</span></div></div>
+</div></div>''' % (svg('bed'), svg('icu'))) + \
+ head('Visiting times through the day', 'See at a glance when each area is open to visitors') + \
+ html('''<div class="nzm-tl alignwide" role="img" aria-label="Wards open to visitors 4 to 7 PM; ICU 3 to 5 PM">
+<div class="nzm-tl__row"><span class="nzm-tl__name">Wards</span><div class="nzm-tl__track"><span class="nzm-tl__bar" style="%s">4 – 7 PM</span></div></div>
+<div class="nzm-tl__row"><span class="nzm-tl__name">ICU</span><div class="nzm-tl__track"><span class="nzm-tl__bar nzm-tl__bar--dark" style="%s">3 – 5 PM</span></div></div>
+<div class="nzm-tl__row"><span class="nzm-tl__name"></span><div class="nzm-tl__track nzm-tl__track--scale">%s</div></div>
+</div>''' % (vbar(16, 19), vbar(15, 17), ''.join('<span style="left:%.2f%%">%s</span>' % ((h - VH0) * 100 / (VH1 - VH0), hlabel(h)) for h in range(VH0, VH1 + 1, 2)))) + \
+ head('When you visit', 'A few things that help every patient') + \
+ html('<div class="nzm-vh__tips alignwide">%s</div>' % ''.join('<div class="nzm-vh__tip"><span class="nzm-cu-prep__ico">%s</span><h3>%s</h3><p>%s</p></div>' % (svg(i), t, d) for i, t, d in [
+   ('quiet', 'Keep it peaceful', 'Help us keep a calm, restful environment for every patient.'),
+   ('team', 'Follow our team', 'Please follow hospital guidelines and the instructions of our medical team.'),
+   ('refresh', 'Times can change', 'Visiting may be adjusted for a patient’s condition or special medical needs.')])) + \
  mcta('Questions about your visit?', 'Call us or send a message and we will be happy to help.', 'Contact Us', WA, ('Get directions', '/contact/'))
 
 # ---------- Patient rights ----------

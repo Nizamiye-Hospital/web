@@ -417,3 +417,8 @@ add_filter( 'cmplz_whitelisted_script_tags', function ( $tags ) {
 	$tags[] = 'data-nzm-map';
 	return $tags;
 } );
+
+/* Department pages: "Show all" for the list of treatments */
+add_action( 'wp_footer', function () {
+	echo '<script>(function(){document.querySelectorAll("[data-nzm-more-btn]").forEach(function(b){var l=b.closest("p").previousElementSibling;var t=b.textContent;b.addEventListener("click",function(){var o=l.classList.toggle("is-open");b.textContent=o?"Show fewer":t;});});})();</script>';
+}, 99 );

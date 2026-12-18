@@ -754,3 +754,4 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 	.nzm-footer__legal { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 	.nzm-footer__dot { display: none; }
 }
+@media (max-width: 781px) { .nzm-footer__bottom { padding-bottom: 4.75rem !important; } }

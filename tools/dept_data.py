@@ -80,7 +80,7 @@ D['cardiovascular-surgery'] = dict(
   prep=SURG_PREP, outro=outro('Cardiovascular Surgery Department'), reviews=True, **walkin('surgeons'))
 
 D['cath-lab-2'] = dict(
-  name='Cath Lab', photos=['/wp-content/uploads/2025/11/AngioRoom-1.jpg'],
+  name='Cath Lab', photos=['/wp-content/uploads/2025/05/AngioRoom-1.jpg', '/wp-content/uploads/2025/05/IMG_6904-1030x687.jpg', '/wp-content/uploads/2025/05/IMG_6916-1030x687.jpg'],
   lead='A high-tech unit where our cardiologists and interventional radiologists treat heart and blood vessel conditions without open surgery – 24 hours a day.',
   intro=['Our Catheterization Laboratory (Cath Lab) is shared by the Cardiology and Interventional Radiology teams. It is equipped for a wide range of minimally invasive, image-guided procedures for heart and vascular conditions.',
          'Along with planned procedures such as coronary angiography, the Cath Lab provides emergency balloon angioplasty and stenting around the clock – which means faster recovery, shorter hospital stays and better outcomes.'],
@@ -441,7 +441,7 @@ D['pediatrics'] = dict(
   outro=outro('Pediatrics Department'), reviews=True, **walkin('pediatricians'))
 
 D['pharmacy'] = dict(
-  name='Pharmacy', photos=[],
+  name='Pharmacy', photos=['/wp-content/uploads/2025/01/MG_3322-Enhanced-NR-1.png'],
   lead='A fully stocked pharmacy supporting every specialty at Nizamiye Hospital.',
   intro=['Our pharmacy stocks a wide range of medicines so patients and doctors have the quality treatments they need, when they need them.',
          'We are not just a dispensing unit – our pharmacists are part of your care team, and are happy to explain how to take your medicines and what side effects to look out for.'],

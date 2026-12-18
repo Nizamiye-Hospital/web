@@ -28,7 +28,7 @@ photos = {'cardiology': ph('aso-cardio-1', 'aso-cardio-2', 'aso-cardio-3'),
           'dental-clinic': ph('aso-dental-1', 'aso-dental-clinic'),
           'physiotherapy': ph('aso-physio-1', 'aso-physio-3', 'aso-physio-5'),
           'dietitian-services': ph('aso-dietician'),
-          'pharmacy': ph('aso-pharm-1', 'aso-pharm-2', 'aso-pharmacy')}
+          'pharmacy': ph('aso-pharm-1', 'aso-pharm-2', 'aso-pharm-4')}
 for s in A:
     A[s]['photos'] = photos.get(s, [])
     A[s].pop('prep', None)   # surgery preparation belongs to the main hospital's theatres

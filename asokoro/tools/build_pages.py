@@ -47,7 +47,7 @@ home = section(html('''
      tile('aso-dental-clinic', 'Dental Clinic', 'Dental care for the whole family', '/dental-clinic/'),
      tile('aso-pediatrics-clinic', 'Pediatrics', 'A friendly clinic for children', '/pediatrics/'),
      tile('aso-physio-1', 'Physiotherapy', 'Rehabilitation and pain relief', '/physiotherapy/'),
-     tile('aso-pharmacy', 'Pharmacy', 'Your prescriptions, on site', '/pharmacy/')]))) + \
+     tile('aso-pharm-1', 'Pharmacy', 'Your prescriptions, on site', '/pharmacy/')]))) + \
  section(html('<div class="and-head"><p class="nzm-eyebrow">Our clinics</p><h2>Specialists, under one elegant roof</h2><p>Choose a clinic to learn more – or message us and we will match you with the right specialist.</p></div>') +
    html('<div class="and-depts alignwide">%s</div>' % ''.join('<a href="%s">%s</a>' % (u, n) for n, u in clinics)) +
    html('<p style="text-align:center;margin-top:1.5rem"><a class="nzm-btn nzm-btn--ghost" href="/all-departments/">All clinics</a></p>'), 'and-section--sand') + \

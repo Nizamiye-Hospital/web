@@ -917,3 +917,4 @@ div.nzm-fac:hover { transform: none; box-shadow: none; }
 .nzm-map__blocked p strong { display: block; color: var(--nzm-navy); font-size: 1.1rem; margin-bottom: .2rem; }
 .nzm-map__btns { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: .4rem !important; }
 .nzm-map__btns button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.nzm-shift__now { color: #13633C; }

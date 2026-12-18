@@ -1185,3 +1185,4 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .and-contact__photo img { object-position: center 65%; }
 @media (max-width: 1000px) { .and-branch { flex-basis: calc((100% - 1.1rem) / 2); } }
 @media (max-width: 600px) { .and-branch { flex-basis: 100%; } }
+.and-shift__now { color: #13633C; }

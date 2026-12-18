@@ -903,3 +903,5 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); }
 @media (max-width: 1000px) { .and-dir__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .and-dir__grid { grid-template-columns: 1fr; } .and-dir__tools { position: static; } .and-dir__chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; } .and-dir__chips a { white-space: nowrap; } }
+.and-dir__chips a[aria-current] { background: var(--nzm-accent); border-color: var(--nzm-accent); color: #fff; }
+.and-dir__chips a[aria-current] span { background: rgba(255,255,255,.25); color: #fff; }

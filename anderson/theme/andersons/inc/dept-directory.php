@@ -31,21 +31,26 @@ add_shortcode( 'and_dept_directory', function () {
 	$groups = nzm_departments();
 	$arrow  = '<svg class="and-dcard__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 	$kw     = array( 'pediatrics' => 'baby child kids', 'obstetrics-gynaecology' => 'baby pregnant pregnancy maternity antenatal', 'labor-delivery-rooms' => 'baby birth maternity', 'cardiology' => 'heart chest blood pressure', 'cath-lab-2' => 'heart angio stent', 'nephrology' => 'kidney dialysis', 'urology' => 'kidney prostate bladder', 'orthopaedics-traumatology' => 'bone joint knee back fracture', 'ophthalmology-eye-clinic' => 'eye vision cataract glasses', 'ent' => 'ear nose throat hearing', 'dentistry' => 'teeth tooth dental', 'neurology' => 'brain headache stroke epilepsy', 'neurosurgery' => 'brain spine', 'radiology' => 'x-ray scan ultrasound ct mri', 'laboratory' => 'blood test lab', 'emergency-services' => 'accident ambulance urgent', 'pharmacy' => 'medicine drugs', 'internal-medicine' => 'diabetes fever general' );
+	$active = isset( $_GET['group'] ) ? sanitize_title( wp_unslash( $_GET['group'] ) ) : '';
+	$slugs  = array_map( 'sanitize_title', array_keys( $groups ) );
+	if ( ! in_array( $active, $slugs, true ) ) { $active = ''; }
 	$total  = 0;
 	foreach ( $groups as $items ) { $total += count( $items ); }
 	$h  = '<div class="and-dir">';
 	$h .= '<div class="and-dir__tools"><label class="and-dir__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="screen-reader-text">Search departments</span><input type="search" placeholder="Search ' . (int) $total . ' departments and units, e.g. heart, eye, baby" data-and-dir-search></label>';
-	$h .= '<nav class="and-dir__chips" aria-label="Department groups">';
-	foreach ( $groups as $g => $items ) { $h .= '<a href="#' . esc_attr( sanitize_title( $g ) ) . '">' . esc_html( $g ) . '<span>' . count( $items ) . '</span></a>'; }
+	$base = get_permalink();
+	$h .= '<nav class="and-dir__chips" aria-label="Filter by group">';
+	$h .= '<a href="' . esc_url( $base ) . '" data-and-dir-group=""' . ( '' === $active ? ' aria-current="true"' : '' ) . '>All<span>' . (int) $total . '</span></a>';
+	foreach ( $groups as $g => $items ) { $gs = sanitize_title( $g ); $h .= '<a href="' . esc_url( add_query_arg( 'group', $gs, $base ) ) . '" data-and-dir-group="' . esc_attr( $gs ) . '"' . ( $gs === $active ? ' aria-current="true"' : '' ) . '>' . esc_html( $g ) . '<span>' . count( $items ) . '</span></a>'; }
 	$h .= '</nav></div>';
 	foreach ( $groups as $g => $items ) {
-		$h .= '<section class="and-dir__group" id="' . esc_attr( sanitize_title( $g ) ) . '"><header><h2>' . esc_html( $g ) . '</h2><span>' . count( $items ) . ' ' . ( 1 === count( $items ) ? 'service' : 'services' ) . '</span></header><div class="and-dir__grid">';
+		$h .= '<section class="and-dir__group" id="' . esc_attr( sanitize_title( $g ) ) . '"' . ( $active && sanitize_title( $g ) !== $active ? ' hidden' : '' ) . '><header><h2>' . esc_html( $g ) . '</h2><span>' . count( $items ) . ' ' . ( 1 === count( $items ) ? 'service' : 'services' ) . '</span></header><div class="and-dir__grid">';
 		foreach ( $items as $d ) {
 			$h .= '<a class="and-dcard" href="' . esc_url( home_url( $d[2] ) ) . '" data-and-dir-item="' . esc_attr( strtolower( $d[1] . ' ' . $d[4] . ' ' . $g . ' ' . ( $kw[ $d[0] ] ?? '' ) ) ) . '"><span class="and-dcard__ico">' . and_dept_icon( $d[0] ) . '</span><span class="and-dcard__body"><strong>' . esc_html( $d[1] ) . '</strong><small>' . esc_html( $d[4] ) . '</small></span>' . $arrow . '</a>';
 		}
 		$h .= '</div></section>';
 	}
 	$h .= '<p class="and-dir__none" hidden>No department matches your search. Call us on <a href="tel:+2348131821516">+234 813 182 1516</a> and we will guide you.</p></div>';
-	$h .= '<script>(function(){var i=document.querySelector("[data-and-dir-search]");if(!i)return;var cards=[].slice.call(document.querySelectorAll("[data-and-dir-item]")),groups=[].slice.call(document.querySelectorAll(".and-dir__group")),none=document.querySelector(".and-dir__none");i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),any=false;cards.forEach(function(c){var m=!q||c.getAttribute("data-and-dir-item").indexOf(q)>-1;c.hidden=!m;if(m)any=true;});groups.forEach(function(g){g.hidden=!g.querySelector("[data-and-dir-item]:not([hidden])");});none.hidden=any;});})();</script>';
+	$h .= '<script>(function(){var i=document.querySelector("[data-and-dir-search]");if(!i)return;var cards=[].slice.call(document.querySelectorAll("[data-and-dir-item]")),groups=[].slice.call(document.querySelectorAll(".and-dir__group")),chips=[].slice.call(document.querySelectorAll("[data-and-dir-group]")),none=document.querySelector(".and-dir__none"),active=(document.querySelector("[data-and-dir-group][aria-current]")||{}).getAttribute?document.querySelector("[data-and-dir-group][aria-current]").getAttribute("data-and-dir-group"):"";function run(){var q=i.value.trim().toLowerCase(),any=false;groups.forEach(function(g){var inG=!active||g.id===active,vis=false;[].forEach.call(g.querySelectorAll("[data-and-dir-item]"),function(c){var m=inG&&(!q||c.getAttribute("data-and-dir-item").indexOf(q)>-1);c.hidden=!m;if(m)vis=true;});g.hidden=!vis;if(vis)any=true;});none.hidden=any;}chips.forEach(function(c){c.addEventListener("click",function(e){e.preventDefault();active=c.getAttribute("data-and-dir-group");chips.forEach(function(x){x.removeAttribute("aria-current");});c.setAttribute("aria-current","true");if(history.replaceState)history.replaceState(null,"",c.href);run();});});i.addEventListener("input",run);run();})();</script>';
 	return $h;
 } );

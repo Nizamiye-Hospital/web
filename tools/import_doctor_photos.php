@@ -9,7 +9,9 @@ require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
 $dir  = getenv( 'HOME' ) . '/nzm-doctor-photos';
 $list = json_decode( file_get_contents( "$dir/doctor-photos.json" ), true );
+$skip = array_map( 'intval', array_filter( explode( ',', (string) getenv( 'NZM_SKIP' ) ) ) );
 foreach ( $list as $d ) {
+	if ( in_array( (int) $d['id'], $skip, true ) ) { echo "held {$d['id']}\n"; continue; }
 	$p = get_post( $d['id'] );
 	if ( ! $p || 'doctor' !== $p->post_type || $p->post_name !== $d['slug'] ) { echo "skip {$d['id']} (not found / slug mismatch)\n"; continue; }
 	$cur = get_post_thumbnail_id( $p->ID );

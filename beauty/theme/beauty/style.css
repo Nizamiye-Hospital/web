@@ -1353,8 +1353,8 @@ h1, h2, h3 { color: var(--nzm-navy); }
 /* Areas: five tiles in one row on wide screens */
 .nb-areas { grid-template-columns: repeat(5, 1fr); }
 .nb-areas .and-service { min-height: 340px; }
-@media (max-width: 1100px) { .nb-areas { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 700px) { .nb-areas { grid-template-columns: 1fr 1fr; } .nb-areas .and-service { min-height: 240px; } }
+@media (max-width: 1100px) { .nb-areas { grid-template-columns: repeat(6, 1fr); } .nb-areas .and-service { grid-column: span 2; } .nb-areas .and-service:nth-child(n+4) { grid-column: span 3; } }
+@media (max-width: 700px) { .nb-areas { grid-template-columns: 1fr 1fr; } .nb-areas .and-service, .nb-areas .and-service:nth-child(n+4) { grid-column: auto; min-height: 240px; } .nb-areas .and-service:last-child { grid-column: span 2; } }
 @media (max-width: 420px) { .nb-areas { grid-template-columns: 1fr; } }
 
 /* First-visit steps */

@@ -1287,3 +1287,5 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 @media (max-width: 640px) { .nzm-dp__why { grid-template-columns: 1fr; } .nzm-dp__wcard:first-child { grid-template-columns: 1fr; } .nzm-dp__wcard:first-child .nzm-dp__ico { grid-row: auto; margin-bottom: .9rem; } }
 .nzm-dp__ico, .nzm-dp__chips li .nzm-dp__chipico { background: var(--and-coral-soft); }
 .nzm-dp__ico svg, .nzm-dp__chipico svg { stroke: var(--nzm-accent); }
+
+.and-pull__ico { line-height: 0; display: inline-flex; }

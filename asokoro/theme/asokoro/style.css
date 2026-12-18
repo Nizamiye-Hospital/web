@@ -1312,3 +1312,5 @@ h1, h2 { font-weight: 600; }
 .aso-ins__none { text-align: center; padding: 1.5rem; background: #fff; border-radius: 18px; color: var(--nzm-muted); margin-top: 1rem; }
 @media (max-width: 900px) { .aso-ins__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .aso-ins__grid { grid-template-columns: 1fr; } }
+
+.and-pull__ico { line-height: 0; display: inline-flex; }

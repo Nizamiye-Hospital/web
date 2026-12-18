@@ -815,3 +815,27 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .and-designed .entry-content > .and-section:first-child, .and-designed .wp-block-post-content > .and-section:first-child { margin-top: 0; }
 .and-designed .wp-block-post-content > * { margin-block-start: 0; }
 .and-net__here { position: static; display: inline-block; margin-bottom: .7rem; }
+
+/* Quality policy */
+.and-pledges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.and-pledge { position: relative; background: #fff; border-radius: 26px; padding: 1.6rem 1.5rem 1.5rem; box-shadow: 0 14px 40px -30px rgba(20, 42, 79, .45); transition: transform .2s, box-shadow .2s; }
+.and-pledge:hover { transform: translateY(-3px); box-shadow: 0 18px 44px -26px rgba(20, 42, 79, .45); }
+.and-pledge__ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 17px; background: #FCE6DF; margin-bottom: 1.1rem; }
+.and-pledge__ico svg { width: 26px; height: 26px; fill: none; stroke: var(--nzm-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.and-pledge:nth-child(even) .and-pledge__ico { background: #E3ECF8; }
+.and-pledge:nth-child(even) .and-pledge__ico svg { stroke: var(--nzm-blue); }
+.and-pledge__num { position: absolute; top: 1.3rem; right: 1.4rem; font-family: Fraunces, Georgia, serif; font-size: 1.6rem; font-weight: 600; color: var(--nzm-sand); line-height: 1; }
+.and-pledge h3 { font-family: Fraunces, Georgia, serif; font-size: 1.15rem !important; color: var(--nzm-navy); margin: 0 0 .45rem !important; line-height: 1.3; }
+.and-pledge p { margin: 0; color: var(--nzm-muted); font-size: .94rem; line-height: 1.6; }
+.and-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 1.75rem); }
+.and-quote { position: relative; overflow: hidden; margin: 0; background: var(--nzm-sand); border-radius: 32px; padding: clamp(2rem, 4vw, 3rem); }
+.and-quote__mark { position: absolute; right: 1.5rem; top: -1.2rem; font-family: Fraunces, Georgia, serif; font-size: 9rem; line-height: 1; color: var(--nzm-accent); opacity: .25; }
+.and-quote blockquote { position: relative; margin: 0 0 1rem; padding: 0; border: 0; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.25; color: var(--nzm-navy); }
+.and-quote figcaption { position: relative; color: var(--nzm-accent); font-weight: 700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+.and-quote--dark { background: linear-gradient(145deg, var(--nzm-navy) 0%, var(--nzm-blue) 100%); }
+.and-quote--dark blockquote { color: #fff; }
+.and-quote--dark figcaption { color: #FFC7B6; }
+.and-quote--dark .and-quote__mark { color: #fff; opacity: .12; }
+@media (max-width: 1000px) { .and-pledges { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 781px) { .and-quotes { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .and-pledges { grid-template-columns: 1fr; } }

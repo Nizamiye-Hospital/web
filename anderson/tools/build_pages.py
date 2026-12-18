@@ -99,6 +99,40 @@ mission = section(html('''<div class="and-feature">
      net('AFYA International Hospital', 'Malindi, Kenya', 'Advanced, caring treatment on the Kenyan coast.')])) +
    html('<p style="text-align:center;margin-top:1.75rem"><a class="nzm-btn nzm-btn--ghost" href="https://nizamiye.group/">Visit Nizamiye Group</a></p>'), 'and-section--white') + \
  section(html('<div class="nzm-cta alignwide"><h2>Your health is our priority</h2><p>Experience care without compromise. Call our patient team to book an appointment – emergencies are open 24/7.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/contact/">Contact us</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission)):
+I.update({
+ 'shield': '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ 'compass': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ 'hands': '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+ 'user': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ 'monitor': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M6.5 10h3l1.5-2.5 2 5 1.5-2.5h3"/>',
+ 'check': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+ 'team': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5"/>',
+ 'scale': '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+})
+pledges = [
+ ('shield', 'Full compliance', 'We comply fully with all legal and regulatory standards set by the state and the health authorities.'),
+ ('compass', 'Principled leadership', 'Financial gain never comes before patient welfare and ethical responsibility.'),
+ ('hands', 'Patients’ rights', 'We respect and protect every patient’s rights, with compassion, dignity and personal care.'),
+ ('user', 'Care the way you need it', 'Every patient’s needs and expectations are met with attention and professionalism.'),
+ ('monitor', 'Modern technology', 'Modern technology and reliable equipment for consistent, accurate, high-quality care.'),
+ ('check', 'Complete treatment', 'We discharge the illness, not the patient – treatment is thorough and complete.'),
+ ('team', 'Growing our people', 'Continuous staff development and a culture of teamwork, learning and excellence.'),
+ ('scale', 'Ethical and transparent', 'We keep improving our services and standards without compromising our core values.'),
+]
+def pledge(i, p): return '<div class="and-pledge">%s<span class="and-pledge__num">%02d</span><h3>%s</h3><p>%s</p></div>' % (ic(p[0], 'and-pledge__ico'), i + 1, p[1], p[2])
+quality = section(html('''<div class="and-feature">
+<div><p class="nzm-eyebrow">Our commitment</p><h2>Quality you can <em class="and-em">trust</em></h2>
+<p class="nzm-lead">At Anderson’s Hospital, quality is grounded in integrity, compassion and continuous improvement. These are the promises we make to every patient.</p>
+<p class="and-hero__btns"><a class="nzm-btn" href="%s">Book an Appointment</a><a class="nzm-btn nzm-btn--ghost" href="/mission-vision/">Mission &amp; Vision</a></p></div>
+<div class="and-feature__img"><img src="%sand-angio-suite.webp" alt="The angiography suite at Anderson’s Hospital" loading="lazy"></div>
+</div>''' % (TEL, P)), 'and-section--white') + \
+ section(html('<div class="and-head"><p class="nzm-eyebrow">Our quality policy</p><h2>Eight promises we keep</h2><p>We pledge to:</p></div>') +
+   html('<div class="and-pledges alignwide">%s</div>' % ''.join(pledge(i, p) for i, p in enumerate(pledges))), 'and-section--sand') + \
+ section(html('''<div class="and-quotes alignwide">
+<figure class="and-quote"><span class="and-quote__mark">“</span><blockquote>Receive care the way you need it.</blockquote><figcaption>How we deliver every service</figcaption></figure>
+<figure class="and-quote and-quote--dark"><span class="and-quote__mark">“</span><blockquote>Discharge the illness, not the patient.</blockquote><figcaption>How we approach every treatment</figcaption></figure>
+</div>'''), 'and-section--white') + \
+ section(html('<div class="nzm-cta alignwide"><h2>Building trust through quality</h2><p>For every patient, every time. Call our patient team to book an appointment – emergencies are open 24/7.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="/contact/">Contact us</a></p></div>' % TEL))
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

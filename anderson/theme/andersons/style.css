@@ -938,8 +938,8 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .and-prep { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .9rem; }
 .and-prep__item { display: flex; gap: 1rem; align-items: center; background: #fff; border-radius: 22px; padding: 1.1rem 1.2rem; box-shadow: 0 12px 34px -28px rgba(20, 42, 79, .5); }
 .and-prep__item .and-pledge__ico { margin: 0; flex: none; }
-.and-prep__item strong { display: block; color: var(--nzm-navy); font-weight: 700; line-height: 1.35; }
-.and-prep__item span { display: block; color: var(--nzm-muted); font-size: .92rem; }
+.and-prep__item div > strong { display: block; color: var(--nzm-navy); font-weight: 700; line-height: 1.35; }
+.and-prep__item div > span { display: block; color: var(--nzm-muted); font-size: .92rem; }
 .and-pk { display: grid; grid-template-columns: repeat(5, 1fr); gap: .9rem; margin-bottom: 3rem; }
 .and-pk__card { background: var(--nzm-sky-2); border: 1.5px solid #EFE4D6; border-radius: 24px; padding: 1.4rem 1.25rem; display: flex; flex-direction: column; }
 .and-pk__card--top { background: #fff; border-color: var(--nzm-accent); }
@@ -991,3 +991,4 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 .and-prep__item .and-pledge__ico { width: 68px; height: 68px; border-radius: 22px; }
 .and-prep__item .and-pledge__ico svg { width: 36px; height: 36px; stroke-width: 1.6; }
 @media (max-width: 520px) { .and-prep__item .and-pledge__ico { width: 60px; height: 60px; border-radius: 19px; } .and-prep__item .and-pledge__ico svg { width: 32px; height: 32px; } }
+.and-prep__item .and-pledge__ico { display: grid; place-items: center; }

@@ -986,3 +986,8 @@ a.and-net__item:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24
 	.and-cu__table thead th { font-size: .7rem; letter-spacing: 0; }
 	.and-cu__table thead th small { font-size: .6rem; letter-spacing: .02em; }
 }
+/* Check-up: bigger icons in "How to prepare" */
+.and-prep__item { gap: 1.1rem; padding: 1.2rem 1.3rem; }
+.and-prep__item .and-pledge__ico { width: 68px; height: 68px; border-radius: 22px; }
+.and-prep__item .and-pledge__ico svg { width: 36px; height: 36px; stroke-width: 1.6; }
+@media (max-width: 520px) { .and-prep__item .and-pledge__ico { width: 60px; height: 60px; border-radius: 19px; } .and-prep__item .and-pledge__ico svg { width: 32px; height: 32px; } }

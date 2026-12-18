@@ -35,10 +35,10 @@ return array(
 		'Diagnostics & Units' => array(
 			array( 'radiology', 'Radiology', '/units/radiology/', $u . 'Radiology.avif', 'Imaging and diagnostic radiology.' ),
 			array( 'laboratory', 'Laboratory', '/laboratory/', '', 'Accurate laboratory testing.' ),
-			array( 'cath-lab-2', 'Cath Lab', '/cath-lab-2/', '', 'Catheterisation laboratory.' ),
+			array( 'cath-lab-2', 'Cath Lab', '/cath-lab-2/', '', 'Heart and vessel imaging and treatment, 24/7.' ),
 			array( 'operating-theatres', 'Operating Theatres', '/operating-theatres/', '', 'Modern operating theatres.' ),
-			array( 'emergency-services', 'Emergency Services', '/emergency-services/', '', 'Emergency care when you need it.' ),
-			array( 'labor-delivery-rooms', 'Labour & Delivery Rooms', '/labor-delivery-rooms/', '', 'Comfortable, safe childbirth.' ),
+			array( 'emergency-services', 'Emergency Services', '/emergency-services/', '', 'Emergency care, 24/7.' ),
+			array( 'labor-delivery-rooms', 'Labor & Delivery Rooms', '/labor-delivery-rooms/', '', 'Comfortable, safe childbirth.' ),
 			array( 'pharmacy', 'Pharmacy', '/pharmacy/', '', 'In-hospital pharmacy services.' ),
 			array( 'physiotherapy', 'Physiotherapy', '/physiotherapy/', '', 'Rehabilitation and physiotherapy.' ),
 			array( 'checkup', 'Check-up Unit', '/checkup/', '', 'Health check-up packages.' ),

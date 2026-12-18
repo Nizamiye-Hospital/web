@@ -136,6 +136,7 @@ add_action( 'pre_get_posts', function ( $q ) {
 /* -------------------------------------------------------------------------
  * Departments data (single source for menus, grids and sidebars)
  * ---------------------------------------------------------------------- */
+require_once __DIR__ . '/inc/dept-directory.php';
 function nzm_departments() {
 	static $d = null;
 	if ( null === $d ) { $d = include __DIR__ . '/inc/departments.php'; }

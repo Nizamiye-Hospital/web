@@ -324,6 +324,36 @@ prights = section(html('''<div class="and-feature">
      ('speak', 'Speak up', 'If something does not feel right, tell us straight away.'),
      ('thanks', 'Share your thanks', 'Let us know when our care exceeds your expectations.')])), 'and-section--white') + \
  section(html('<div class="nzm-cta alignwide"><h2>Were your rights not respected?</h2><p>If you have a concern, a suggestion or feedback, fill in our feedback form or speak with our Patient Relations team.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="/feedback/">Give feedback</a><a class="nzm-btn nzm-btn--ghost-light" href="%s">Call +234 813 182 1516</a></p></div>' % TEL))
-for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms), ('visiting-hours', visiting), ('patients-right', prights)):
+# FAQ
+I['search'] = '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'
+I['shield2'] = '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'
+I['siren'] = '<path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/>'
+def chips(items): return '<ul class="and-faq__chips">%s</ul>' % ''.join('<li>%s</li>' % i for i in items)
+faq_items = [
+ ('Appointments and check-ups', [
+   ('Can I book an appointment?', '<p>We don’t have an appointment system yet – you can see the doctor on the day you visit. Every department has two or more doctors, so waiting times stay short.</p>'),
+   ('Can I do a check-up test today?', '<p>Yes – you can do a check-up test on the day you visit the hospital. <a href="/checkup/">See our check-up packages</a>.</p>')]),
+ ('Location and contact', [
+   ('Where is your hospital located?', '<p>We are at plot 113 Sector S, Cadastral Zone, Life Camp, Abuja, Nigeria. <a href="/contact/">Get directions</a>.</p>'),
+   ('What is your contact number?', '<p>Call or text Veno from public relations on <a href="tel:08166666023">0816 666 6023</a> or <a href="tel:08056339444">0805 633 9444</a>. You can also find all our details on the <a href="/contact/">Contact page</a>.</p>')]),
+ ('Insurance', [
+   ('Which insurance do you accept?', '<p><strong>International insurance</strong></p>' + chips(['BUPA', 'Allianz', 'Cigna', 'Henner', 'Aetna', 'Healix', 'NextCare Health', 'DavidShield', 'Eurocentre', 'MSH']) + '<p><strong>Local insurance</strong></p>' + chips(['United Health Care', 'Liberty Blue / Total Health Trust (GE, Ericsson and Elite staff only)', 'Precious Healthcare']))]),
+ ('Maternity', [
+   ('What is your antenatal and delivery rate?', '<p>Our antenatal and delivery rate at Anderson’s Hospital stands at 99%.</p>')]),
+]
+def faq_q(q, a): return '<details class="and-faq__item" data-and-faq-item><summary><span>%s</span><span class="and-faq__plus" aria-hidden="true"></span></summary><div class="and-faq__a">%s</div></details>' % (q, a)
+faq = section(html('''<div class="and-feature">
+<div><p class="nzm-eyebrow">Help centre</p><h2>Questions? <em class="and-em">We have answers</em></h2>
+<p class="nzm-lead">Find quick answers about appointments, check-ups, insurance and how to reach us.</p>
+<label class="and-dir__search and-faq__search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="screen-reader-text">Search the questions</span><input type="search" placeholder="Search questions, e.g. insurance" data-and-faq-search></label></div>
+<aside class="and-hours"><p class="and-hours__title">Opening hours</p>
+<div class="and-hours__row"><span>Monday – Friday</span><strong>9:00 AM – 5:00 PM</strong></div>
+<div class="and-hours__row"><span>Saturday</span><strong>9:00 AM – 2:00 PM</strong></div>
+<div class="and-hours__row"><span>Sunday</span><strong>Closed</strong></div>
+<div class="and-hours__em">%s<div><strong>Emergency: open 24/7</strong><span>Our emergency doctors and staff work around the clock.</span></div></div></aside>
+</div>''' % ic('siren', 'and-hours__ico')), 'and-section--white') + \
+ section(html('<div class="and-faq alignwide">%s<p class="and-dir__none" data-and-faq-none hidden>No question matches your search. Call us on <a href="%s">+234 813 182 1516</a> and we will help.</p></div>' % (''.join('<section class="and-faq__group" data-and-faq-group><h2>%s</h2>%s</section>' % (g, ''.join(faq_q(q, a) for q, a in items)) for g, items in faq_items), TEL)), 'and-section--sand') + \
+ section(html('<div class="nzm-cta alignwide"><h2>Still have a question?</h2><p>Our team is happy to help – call us, or send us a message on Instagram.</p><p class="nzm-cta__btns"><a class="nzm-btn" href="%s">Call +234 813 182 1516</a><a class="nzm-btn nzm-btn--ghost-light" href="https://www.instagram.com/andersonshospital/">Message us on Instagram</a></p></div>' % TEL))
+for slug, c in (('home', home), ('contact', contact), ('mission-vision', mission), ('our-quality-policy', quality), ('from-the-medical-director', director), ('all-departments', alldepts), ('checkup', checkup), ('rooms-and-suits', rooms), ('visiting-hours', visiting), ('patients-right', prights), ('faq', faq)):
     open(os.path.join(OUT, slug + '.html'), 'w').write(c)
 print('built')

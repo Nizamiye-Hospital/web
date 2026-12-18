@@ -400,3 +400,8 @@ require_once __DIR__ . '/inc/dept-directory.php';
 add_action( 'wp_footer', function () {
 	echo '<script>(function(){var r=document.documentElement;function m(){var h=document.querySelector(".wp-site-blocks > header");if(h){r.style.setProperty("--and-head-h",h.getBoundingClientRect().height+"px");}var t=document.querySelector(".and-cu__table thead");if(t){r.style.setProperty("--and-thead-h",t.getBoundingClientRect().height+"px");}}m();window.addEventListener("load",m);window.addEventListener("resize",m);})();</script>';
 }, 99 );
+
+/* FAQ search: filters questions on any page with [data-and-faq-search] */
+add_action( 'wp_footer', function () {
+	echo '<script>(function(){var i=document.querySelector("[data-and-faq-search]");if(!i)return;var items=[].slice.call(document.querySelectorAll("[data-and-faq-item]")),groups=[].slice.call(document.querySelectorAll("[data-and-faq-group]")),none=document.querySelector("[data-and-faq-none]");i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),any=false;items.forEach(function(d){var m=!q||d.textContent.toLowerCase().indexOf(q)>-1;d.hidden=!m;if(q&&m)d.open=true;if(!q)d.open=false;if(m)any=true;});groups.forEach(function(g){g.hidden=!g.querySelector("[data-and-faq-item]:not([hidden])");});if(none)none.hidden=any;});})();</script>';
+}, 99 );

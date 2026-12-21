@@ -22,6 +22,7 @@ I['sparkle'] = '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.
 I['leaf'] = '<path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16z"/><path d="M5 21l8-8"/>'
 I['lock'] = '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
 I['stetho'] = '<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>'
+I['insta'] = '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>'
 I['clock'] = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
 for k in ('chat', 'mail', 'pin', 'phone', 'calendar'):
     I.setdefault(k, dp['I'].get(k, ''))
@@ -154,6 +155,7 @@ contact = section(html('''<div class="and-contact alignwide">
    cinfo('chat', 'WhatsApp', '<a href="%s">%s</a>' % (WA, PHONE)),
    cinfo('phone', 'Phone', '<a href="%s">%s</a>' % (TEL, PHONE)),
    cinfo('mail', 'Email', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>'),
+   cinfo('insta', 'Instagram', '<a href="https://www.instagram.com/nizamiyebeauty/" rel="noopener">@nizamiyebeauty</a>'),
    cinfo('clock', 'Opening hours', 'Monday – Saturday, 8:00 AM – 8:00 PM<br>Sunday closed')]), WA, TEL, MAPS, P, ic('clock'))), 'and-section--white') + \
  html('<div class="nzm-map alignwide"><iframe data-nzm-map loading="lazy" title="Map to Nizamiye Beauty Clinic, Asokoro" src="https://maps.google.com/maps?q=Nizamiye%20Exclusive%20Clinic%20%26%20Beauty%20Center%2C%20129%20Yakubu%20Gowon%20Cres%2C%20Asokoro%2C%20Aso%20900103%2C%20Federal%20Capital%20Territory&amp;z=17&amp;output=embed" allowfullscreen></iframe></div>') + \
  section(html('<div class="and-head"><p class="nzm-eyebrow">Nizamiye Hospital</p><h2>Also part of our family</h2></div>') +

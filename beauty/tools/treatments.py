@@ -167,10 +167,10 @@ T['evolvex'] = dict(
     ('After a session', '<p>You can go straight back to your day. Muscles may feel like they had a workout. Drink plenty of water and stay active to support results.</p>')]),
   book_title='Plan your body contouring', book_text='Message us on WhatsApp – we will assess the areas and plan your sessions.')
 
-T['coolsculpting'] = dict(
-  name='CoolSculpting', tagline='Reduce stubborn fat by freezing – no surgery', featured='nb-cool-1',
+T['cold-lipolysis'] = dict(
+  name='Cold Lipolysis', tagline='Reduce stubborn fat by freezing – no surgery', featured='nb-cool-1',
   photos=ph('nb-cool-1', 'nb-cool-2', 'nb-cool-3'),
-  lead='CoolSculpting cools fat cells under the skin until they break down, and your body clears them naturally over the following weeks.',
+  lead='Cold Lipolysis cools fat cells under the skin until they break down, and your body clears them naturally over the following weeks.',
   intro=['A cup-shaped applicator draws in the area and cools it to a controlled temperature. The skin is protected with a gel pad. Results appear gradually, from about 4 weeks, with the full effect after 2 to 3 months.',
          'It targets pockets of fat that do not shift with diet and exercise. It is not a treatment for weight loss or for loose skin.'],
   chips=['About 35 to 75 minutes per area', 'No needles or cuts', 'Back to normal the same day'],
@@ -184,7 +184,7 @@ T['coolsculpting'] = dict(
   prep=dict(title='Good to know', items=[
     ('After your session', '<p>Redness, numbness, tingling or tenderness can last a few days to a few weeks. Rarely, the treated fat grows larger instead of smaller; we discuss this and other risks at consultation.</p>'),
     ('Who it is not for', '<p>People with cold-related conditions such as cryoglobulinaemia or cold agglutinin disease, and during pregnancy.</p>')]),
-  book_title='Is CoolSculpting right for you?', book_text='Message us on WhatsApp to book an assessment.')
+  book_title='Is Cold Lipolysis right for you?', book_text='Message us on WhatsApp to book an assessment.')
 
 T['velashape'] = dict(
   name='VelaShape', tagline='Smooth cellulite and reshape the body', featured='nb-vela-1',

@@ -16,7 +16,7 @@ return array(
 	),
 	'Body' => array(
 		array( 'evolvex', 'EvolveX body contouring', '/treatments/evolvex/', $u . 'nb-evx-1-800.webp', 'Tones muscle and tightens skin on tummy, arms and thighs.' ),
-		array( 'coolsculpting', 'CoolSculpting', '/treatments/coolsculpting/', $u . 'nb-cool-1-800.webp', 'Freezes stubborn fat without surgery.' ),
+		array( 'cold-lipolysis', 'Cold Lipolysis', '/treatments/cold-lipolysis/', $u . 'nb-cool-1-800.webp', 'Freezes stubborn fat without surgery.' ),
 		array( 'velashape', 'VelaShape', '/treatments/velashape/', $u . 'nb-vela-1-800.webp', 'Smooths cellulite and reshapes the body.' ),
 		array( 'pressotherapy', 'Pressotherapy', '/treatments/pressotherapy/', $u . 'nb-press-800.webp', 'Lymphatic drainage for light, less swollen legs.' ),
 		array( 'g5-massage', 'G5 massage', '/treatments/g5-massage/', $u . 'nb-g5-800.webp', 'Deep vibration massage for firmer-looking skin.' ),

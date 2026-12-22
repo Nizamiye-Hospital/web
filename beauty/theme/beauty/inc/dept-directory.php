@@ -11,7 +11,7 @@ function and_dept_icon( $slug ) {
 		'microneedling' => '<path d="M5 19l2.5-.5L18 8l-2-2L5.5 16.5z"/><path d="M14.5 4.5l5 5M19 2l3 3M3.5 20.5l1.5-1.5"/>',
 		'mesotherapy' => '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
 		'evolvex' => '<circle cx="12" cy="4.5" r="2"/><path d="M7.5 9h9l-1.5 5.5h-6zM9.5 14.5L8.5 21M14.5 14.5l1 6.5"/>',
-		'coolsculpting' => '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/>',
+		'cold-lipolysis' => '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/>',
 		'velashape' => '<path d="M3 7c3-2 6 2 9 0s6-2 9 0M3 12c3-2 6 2 9 0s6-2 9 0M3 17c3-2 6 2 9 0s6-2 9 0"/>',
 		'pressotherapy' => '<path d="M9 3h6v7l1.5 11h-4l-.5-6-.5 6h-4L9 10z"/><path d="M8 7h8M8 12h8"/>',
 		'g5-massage' => '<circle cx="12" cy="12" r="3.5"/><path d="M4 12a8 8 0 0 1 2.3-5.7M17.7 6.3A8 8 0 0 1 20 12M20 12a8 8 0 0 1-2.3 5.7M6.3 17.7A8 8 0 0 1 4 12"/>',
@@ -51,7 +51,7 @@ function and_dept_icon( $slug ) {
 add_shortcode( 'and_dept_directory', function () {
 	$groups = nzm_departments();
 	$arrow  = '<svg class="and-dcard__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-	$kw     = array( 'ultherapy' => 'lift sagging jowls neck brow tighten ultrasound', 'morpheus8' => 'acne scars pores tighten radiofrequency rf microneedling', 'anti-wrinkle-injections' => 'botox wrinkles lines frown forehead crow', 'dermal-fillers' => 'lips cheeks volume hyaluronic', 'hydra-facial' => 'facial glow cleanse blackheads hydration', 'medical-facials-peels' => 'peel pigmentation dark spots dull acne', 'microneedling' => 'dermapen scars pores collagen', 'mesotherapy' => 'hair loss glow vitamins', 'evolvex' => 'tummy belly arms thighs tone muscle tighten', 'coolsculpting' => 'fat freeze belly love handles', 'velashape' => 'cellulite thighs bum', 'pressotherapy' => 'legs swelling lymphatic drainage', 'g5-massage' => 'massage cellulite relax', 'laser-hair-removal' => 'hair removal laser underarm legs bikini beard', 'lumecca' => 'ipl pigmentation sun spots redness veins vasculaze', 'cosmetic-surgery' => 'surgery nose rhinoplasty tummy tuck liposuction breast facelift eyelid bbl' );
+	$kw     = array( 'ultherapy' => 'lift sagging jowls neck brow tighten ultrasound', 'morpheus8' => 'acne scars pores tighten radiofrequency rf microneedling', 'anti-wrinkle-injections' => 'botox wrinkles lines frown forehead crow', 'dermal-fillers' => 'lips cheeks volume hyaluronic', 'hydra-facial' => 'facial glow cleanse blackheads hydration', 'medical-facials-peels' => 'peel pigmentation dark spots dull acne', 'microneedling' => 'dermapen scars pores collagen', 'mesotherapy' => 'hair loss glow vitamins', 'evolvex' => 'tummy belly arms thighs tone muscle tighten', 'cold-lipolysis' => 'coolsculpting cryolipolysis fat freeze belly love handles', 'velashape' => 'cellulite thighs bum', 'pressotherapy' => 'legs swelling lymphatic drainage', 'g5-massage' => 'massage cellulite relax', 'laser-hair-removal' => 'hair removal laser underarm legs bikini beard', 'lumecca' => 'ipl pigmentation sun spots redness veins vasculaze', 'cosmetic-surgery' => 'surgery nose rhinoplasty tummy tuck liposuction breast facelift eyelid bbl' );
 	$active = isset( $_GET['group'] ) ? sanitize_title( wp_unslash( $_GET['group'] ) ) : '';
 	$slugs  = array_map( 'sanitize_title', array_keys( $groups ) );
 	if ( ! in_array( $active, $slugs, true ) ) { $active = ''; }

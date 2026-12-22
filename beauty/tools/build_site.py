@@ -66,7 +66,7 @@ home = section(html('''
  section(html('''<div class="and-feature and-feature--rev">
 <div class="and-feature__img"><img src="%snb-treat-1600.webp" alt="A Hydra Beauty Facial at Nizamiye Beauty Clinic" loading="lazy"></div>
 <div><p class="nzm-eyebrow">Medical care behind every treatment</p><h2>The safety of <em class="and-em">a hospital</em></h2><p>Nizamiye Beauty Clinic is the aesthetic clinic of Nizamiye Hospital. Injectables are given by doctors, devices are used by trained therapists, and a full hospital team is there if you ever need it.</p>
-<ul class="nzm-checks"><li>Doctor-led injectables and medical checks</li><li>Proven devices: Ultherapy, Morpheus8, EvolveX, CoolSculpting, VelaShape</li><li>Single-use needles and hospital-standard hygiene</li><li>Settings chosen with care for darker skin</li></ul></div>
+<ul class="nzm-checks"><li>Doctor-led injectables and medical checks</li><li>Proven devices: Ultherapy, Morpheus8, EvolveX, Cold Lipolysis, VelaShape</li><li>Single-use needles and hospital-standard hygiene</li><li>Settings chosen with care for darker skin</li></ul></div>
 </div>''' % P)) + \
  section(html('<div class="and-head"><p class="nzm-eyebrow">Inside the clinic</p><h2>Calm, bright and <em class="and-em">private</em></h2></div>') +
    html('<div class="nb-gallery alignwide">%s%s%s%s</div>' % (img('nb-room-1', 'Treatment room with a facial bed and Hydra facial machine'), img('nb-room-5', 'Treatment room with a chandelier', 800), img('nb-shelves', 'Skin care products in the clinic', 800), img('nb-room-6', 'A treatment room at Nizamiye Beauty Clinic', 800))), 'and-section--sand') + \

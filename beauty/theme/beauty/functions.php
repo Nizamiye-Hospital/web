@@ -435,3 +435,12 @@ add_action( 'wp_footer', function () {
 	if ( ! is_page( 'insurance' ) ) { return; }
 	echo '<script>(function(){var i=document.querySelector("[data-aso-ins-search]");if(!i)return;var it=[].slice.call(document.querySelectorAll("[data-aso-ins-item]")),n=document.querySelector(".aso-ins__none");i.addEventListener("input",function(){var q=i.value.trim().toLowerCase(),a=0;it.forEach(function(x){var m=!q||x.getAttribute("data-aso-ins-item").indexOf(q)>-1;x.hidden=!m;if(m)a++;});n.hidden=a>0;});})();</script>';
 } );
+
+// The CoolSculpting page was renamed Cold Lipolysis: send old links to the new address.
+add_action( 'template_redirect', function () {
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( 'treatments/coolsculpting' === $path || 'coolsculpting' === $path ) {
+		wp_safe_redirect( home_url( '/treatments/cold-lipolysis/' ), 301 );
+		exit;
+	}
+}, 1 );

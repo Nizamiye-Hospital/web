@@ -154,7 +154,7 @@ contact = section(html('''<div class="and-contact alignwide">
 </div>''' % (''.join([cinfo('pin', 'Address', '<a href="%s">%s</a>' % (MAPS, ADDR)),
    cinfo('chat', 'WhatsApp', '<a href="%s">%s</a>' % (WA, PHONE)),
    cinfo('phone', 'Phone', '<a href="%s">%s</a>' % (TEL, PHONE)),
-   cinfo('mail', 'Email', '<a href="mailto:info@nizamiye.ng">info@nizamiye.ng</a>'),
+   cinfo('mail', 'Email', '<a href="mailto:beauty@nizamiye.ng">beauty@nizamiye.ng</a>'),
    cinfo('insta', 'Instagram', '<a href="https://www.instagram.com/nizamiyebeauty/" rel="noopener">@nizamiyebeauty</a>'),
    cinfo('clock', 'Opening hours', 'Monday – Saturday, 8:00 AM – 8:00 PM<br>Sunday closed')]), WA, TEL, MAPS, P, ic('clock'))), 'and-section--white') + \
  html('<div class="nzm-map alignwide"><iframe data-nzm-map loading="lazy" title="Map to Nizamiye Beauty Clinic, Asokoro" src="https://maps.google.com/maps?q=Nizamiye%20Exclusive%20Clinic%20%26%20Beauty%20Center%2C%20129%20Yakubu%20Gowon%20Cres%2C%20Asokoro%2C%20Aso%20900103%2C%20Federal%20Capital%20Territory&amp;z=17&amp;output=embed" allowfullscreen></iframe></div>') + \
